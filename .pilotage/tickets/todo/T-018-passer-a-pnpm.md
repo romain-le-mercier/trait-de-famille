@@ -16,16 +16,16 @@ Avec npm, chaque projet garde sa propre copie de ses paquets : environ 15 Go de 
 
 ## Quoi
 
-- `corepack enable` (une fois), puis `corepack use pnpm@10` : écrit le champ `packageManager` dans `package.json`, pour que poste, Docker, CI et Coolify prennent la même version.
+- `corepack enable` (une fois), puis `corepack use pnpm@latest` (12.21 sur le poste le 2026-11-23) : écrit le champ `packageManager` dans `package.json`, pour que poste, Docker, CI et Coolify prennent la même version.
 - `pnpm import` : crée `pnpm-lock.yaml` depuis `package-lock.json`, **mêmes versions**. Puis supprimer `node_modules` et `package-lock.json`, et `pnpm install`.
-- **Scripts d'installation** : pnpm 10 les bloque. Ne pas lancer `pnpm approve-builds` (interactif) : écrire la liste dans `package.json`, `"pnpm": { "onlyBuiltDependencies": [...] }`, avec ce dont le projet a besoin (selon le cas `prisma`, `@prisma/client`, `@prisma/engines`, `sharp`, `esbuild`, `@tailwindcss/oxide`, `unrs-resolver`…). Un `postinstall` qui fait `prisma generate` doit toujours tourner.
+- **Scripts d'installation** : pnpm (depuis la 10) les bloque. Ne pas lancer `pnpm approve-builds` (interactif) : écrire l'autorisation dans un fichier versionné, sous la forme que **la version installée** documente (`onlyBuiltDependencies` ou `allowBuilds`, dans `package.json` ou `pnpm-workspace.yaml` : vérifier avec `pnpm help` / la doc de la version, ne pas supposer), avec ce dont le projet a besoin (selon le cas `prisma`, `@prisma/client`, `@prisma/engines`, `sharp`, `esbuild`, `@tailwindcss/oxide`, `unrs-resolver`…). Un `postinstall` qui fait `prisma generate` doit toujours tourner.
 - **Dépendances fantômes** : pnpm refuse qu'un fichier importe un paquet non déclaré dans `package.json`. Si le build casse pour ça, déclarer le paquet **à la version déjà résolue** dans l'ancien lock ; `public-hoist-pattern` ou `shamefully-hoist` seulement en dernier recours, dit dans le Retour dev.
 - **Déploiement sans Dockerfile** (Coolify Nixpacks ou équivalent) : il repère `pnpm-lock.yaml` et le champ `packageManager` ; rien à y changer, mais le premier déploiement fait foi (voir critère du chef).
 - **Consignes** : dans `CLAUDE.md`, `AGENTS.md`, `README`, les skills de `.claude/` du projet : `npm install` → `pnpm install`, `npm ci` → `pnpm install --frozen-lockfile`, `npm run X` → `pnpm X`, `npx X` → `pnpm exec X` (ou `pnpm dlx` pour un outil non installé).
 
 ## Critère de fin (vérifiable par le dev, seul)
 
-- [ ] `package-lock.json` supprimé, `pnpm-lock.yaml` versionné, `package.json` porte `packageManager` (`pnpm@10…`) et `pnpm.onlyBuiltDependencies`.
+- [ ] `package-lock.json` supprimé, `pnpm-lock.yaml` versionné, `package.json` porte `packageManager` (`pnpm@…`) et l'autorisation des scripts d'installation est versionnée.
 - [ ] `pnpm install --frozen-lockfile` sur un clone propre (sans `node_modules`) passe sans demande interactive ni « Ignored build scripts » pour un paquet utile.
 - [ ] `pnpm build` et la suite de tests existante passent (mêmes résultats qu'avant la bascule, chiffres avant/après dans le Retour dev).
 - [ ] `node_modules/.pnpm` existe et la taille propre du dossier tombe nettement (`du -sh node_modules` avant/après ; les fichiers sont des liens durs vers le magasin commun `~/.local/share/pnpm/store`).
@@ -45,7 +45,7 @@ Aucun. Node 24 et corepack sont sur le poste ; le magasin `~/.local/share/pnpm/s
 ## À consigner dans journal.md
 
 - Taille de `node_modules` avant / après (`du -sh`), durée de `pnpm install --frozen-lockfile` sur clone propre.
-- Les paquets ajoutés à `onlyBuiltDependencies` et toute dépendance fantôme déclarée.
+- Les paquets autorisés à lancer leurs scripts d'installation et toute dépendance fantôme déclarée.
 - Date et commit de mise en production vérifiés en ligne (le premier déploiement pnpm fait foi).
 
 ---
