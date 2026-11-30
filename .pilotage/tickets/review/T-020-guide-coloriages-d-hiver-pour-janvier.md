@@ -39,16 +39,22 @@ en 404 le 23/11). Le site a déjà les dessins, servis en 200 au sitemap du 23/1
 
 ## Critère de fin (vérifiable par le dev, seul)
 
-- [ ] `/guides/coloriages-d-hiver` répond **200**, **1** `<h1`, entre **10 et 12** liens fiches distincts
+- [x] `/guides/coloriages-d-hiver` répond **200**, **1** `<h1`, entre **10 et 12** liens fiches distincts
       (`grep -oE 'href="/coloriages/[a-z]+/[^"]*"' | sort -u | wc -l` ; le pied de page lie `/coloriages/noel` sans slug,
       ne pas le compter).
-- [ ] Les cibles répondent 200 (boucle `curl`), et aucune n'est renne, père Noël, cadeau, sapin, lutin, traîneau, bûche,
+      → build de HEAD (`next start`, base locale peuplée des 79 fiches du sitemap de prod) : 200, `<h1` = 1, liens fiches distincts = **11**.
+- [x] Les cibles répondent 200 (boucle `curl`), et aucune n'est renne, père Noël, cadeau, sapin, lutin, traîneau, bûche,
       couronne, boule ou chaussette.
-- [ ] Phrases toutes distinctes ; le mot « Noël » n'apparaît pas dans l'introduction (`grep`).
-- [ ] Sitemap : +1 URL exactement par rapport à main, `lastmod` = date de MEP ; `/guides` la liste.
-- [ ] `/coloriages/animaux`, `/coloriages/noel/bonhomme-de-neige` et `/coloriages/noel` contiennent
+      → 11/11 en 200 en local **et à l'origine 51.210.6.44** (prod actuelle) ; grep des 10 interdits sur les liens : vide.
+- [x] Phrases toutes distinctes ; le mot « Noël » n'apparaît pas dans l'introduction (`grep`).
+      → 11 phrases, `uniq -d` vide ; `grep -ci noël` sur l'introduction et « Comment s'en servir » : 0.
+- [x] Sitemap : +1 URL exactement par rapport à main, `lastmod` = date de MEP ; `/guides` la liste.
+      → main 97 → branche 98 `<loc>` (même base) ; lastmod 2026-11-30 (**= date de MEP seulement si MEP le 30/11**, sinon aligner `updated` dans `guides.ts`) ; `/guides` : 1 lien.
+- [x] `/coloriages/animaux`, `/coloriages/noel/bonhomme-de-neige` et `/coloriages/noel` contiennent
       `href="/guides/coloriages-d-hiver"`.
-- [ ] Title et meta servis relevés dans le Retour dev (caractères comptés) ; `tsc --noEmit`, `eslint .`, `next build` verts.
+      → les trois portent le lien **dans le texte** (ancres « coloriages d'hiver » / « les coloriages d'hiver »), en plus du lien du pied de page présent partout.
+- [x] Title et meta servis relevés dans le Retour dev (caractères comptés) ; `tsc --noEmit`, `eslint .`, `next build` verts.
+      → title 57 car., meta 153 (voir Retour dev) ; tsc 0, eslint 0, next build 0 (build dans une copie : `.next/` du dépôt appartient en partie à root).
 - [ ] À rejouer à l'origine `51.210.6.44` après MEP (chef d'orchestre), **MEP avant le 2026-12-15** (gel).
 
 ## Hors périmètre
@@ -73,7 +79,29 @@ Aucun. Commandes en pnpm après T-018.
 
 ## Retour dev
 
-*(rempli par le dev, en doing/ ou review/ — fait, partiellement fait, bloqué, abandonné ; ce qui s'est révélé faux dans le ticket ; ce que le PM ne peut pas voir)*
+**Fait.** Commit `4bf066d`, branche `ticket/T-020`, non poussée, non déployée. Reste à la MEP (chef d'orchestre) le
+dernier critère : rejouer à l'origine 51.210.6.44, **avant le 2026-12-15**.
+
+Revue adversariale du 2026-11-30 (niveau léger, reviewer-seo seul) : 3 défauts rapportés, 1 retenu et corrigé, 2 mineurs notés, 0 hérité, 0 réfuté.
+- Corrigé : les premiers relevés venaient d'un build antérieur au dernier changement de meta ; rebuild de HEAD, tous les critères rejoués dessus.
+- Mineur : `updated: "2026-11-30"` en dur (lastmod, datePublished, « Mis à jour le ») — **à aligner sur la date réelle de MEP** si elle glisse.
+- Mineur : le pied de page lie les 3 guides les plus récents ; le nouveau en fait sortir « anniversaire-enfant-coloriage » (lien perdu sur ~90 pages). Même effet que T-016/T-017, non corrigé (hors périmètre) : au PM de trancher (top 4, ou guides épinglés).
+
+Fiches retenues, dans l'ordre (du plus simple au plus exigeant) : bonhomme-de-neige, bonnet-de-noel, pingouin, lapin,
+mouton, ours, renard, hibou, ecureuil, herisson, loup — **11**. Chacune avec vignette (`alt` = titre de la fiche, comme T-016) et une phrase propre, sans vocabulaire de fête.
+
+Title servi : « Coloriages d'hiver gratuits à imprimer · Trait de Famille » (**57** car.).
+Meta servie : « Coloriages d'hiver gratuits à imprimer en PDF A4 : bonhomme de neige, bonnet, manchot, ours, renard, loup, hibou. Pour les mercredis et vacances d'hiver. » (**153** car.).
+H1 : « Des coloriages d'hiver pour janvier et février ». JSON-LD : `Article` (gabarit) + `ItemList` des fiches publiées.
+
+Ce que le PM ne voit pas :
+- Une fiche dépubliée sort simplement de la page (ni lien mort, ni titre orphelin) ; base muette → 5xx, comme le calendrier.
+- Liens ajoutés : hub Noël = une 5e idée « Après les fêtes… » (liens d'idées existants) ; fiche bonhomme = une phrase ajoutée à son idée + `lienIdeeNoel` ; hub animaux (sans texte propre) = une phrase sous la grille, via une constante `GUIDE_DE_SAISON` dans `src/app/coloriages/[theme]/page.tsx`.
+- Ces trois textes ayant changé, leur `reviseLe` passe à 2026-11-30T19:22:37+01:00 (heure du commit) : leur lastmod bouge aussi. Le hub animaux n'avait pas de `reviseLe` ; il en a un.
+- Le slug « bonnet-de-noel » contient « noel » dans l'URL : retenu quand même (le ticket le prévoit).
+- Vignettes non vérifiées en local (pas d'images en base) ; elles pointent vers les fichiers déjà servis en ligne.
+- `.next/` du dépôt contient des dossiers appartenant à root (build Docker du 16/11) : `pnpm build` y échoue en EACCES. Build fait dans une copie. Un `sudo rm -rf .next` règle ça.
+- Pari : indexée au 2026-12-31 (`gsc-inspect.js`), ≥ 100 impressions sur les 28 j finissant le 2027-01-31. Demander l'indexation dans GSC après MEP.
 
 ## Validation PM
 
