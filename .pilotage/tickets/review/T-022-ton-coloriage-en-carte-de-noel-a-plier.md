@@ -118,3 +118,22 @@ Revue adversariale du 2026-11-30 (niveau léger, reviewer-fiabilite seul) : 5 d�
 (carte comptée avant d'exister ; message d'erreur vers une page sans carte ; commentaire « daté » faux ; pluriel
 de la meta à 1), 0 mineur, 1 hérité remonté au PM (carte absente de « Mes coloriages »), 1 réfuté (débord non
 mesuré : mesuré, 390).
+
+## Validation PM
+
+**VALIDÉ** le 2026-11-30 par /valider (agent valideur), sur `ticket/T-022` @ 1ff6884. Reste en `review/` : passage en `done/`, merge, push et MEP au chef d'orchestre.
+
+Critères rejoués :
+- [atteint] PDF A4 paysage d'une page, placé comme la carte de T-017 : les trois PDF joints ont `/Count 1`, MediaBox 841,89 × 595,28 ; matrices `cm` identiques à la carte de bibliothèque (perso-u1 : 347,24 × 347,24 à 466,30 ; 124,02 ; perso-u2 paysage : 347,24 × 248,03 à 466,30 ; 173,62). `buildColoringCardPdf` appelée sans copie. Clic non rejoué en navigateur.
+- [atteint] Pas de bouton sans `debloque`, `download("carte")` refuse aussi ; `git diff main -- src/lib/server src/app/api | wc -l` → 0, aucune route.
+- [atteint] `carte-perso-telechargee` : `SuccessFlow.tsx:177` (sans donnée) et `analytics.ts:42` ; compté une fois la carte produite (écart déclaré).
+- [atteint] Ligne carte dans `UploadFlow` (/creer), `EtSiCetaitToi` et `OffreCreer`, limitée au thème Noël pour les deux derniers ; `curl` non rejoués (pas de serveur, Postgres requis).
+- [atteint] `tsc --noEmit` code 0, `eslint src` muet ; pas de suite de tests ; `next build` non relancé.
+- [non vérifiable avant MEP] Ligne à l'origine sur `/creer` et `carte-perso-telechargee` dans `conversions:` de `sites.yml` : au chef après déploiement.
+- [atteint] Ajouts 5 à 7 : origine `hub-encart` ; débord 390 px (mesure du dev, non rejouée) ; guide cartes limité aux publiés, meta/JSON-LD au nombre publié avec pluriel (non rejoué en base).
+
+Réserves du valideur (telles quelles) :
+- Une carte perso ne s'obtient que sur `/merci`. Elle n'est pas dans « Mes coloriages » (`GalleryFlow`), donc l'acheteur du 30/11 ou celui qui quitte la page ne peut plus la récupérer. Le dev le signale et propose un ticket. C'est à écrire avant la MEP, sinon la promesse affichée n'est pas tenue.
+- La ligne « Aussi en carte de Noël… » n'est pas datée. Il faut l'inscrire dans la ROADMAP pour la retirer après le 06/01 (`LIGNE_CARTE_NOEL` dans `pricing.ts`).
+- Le libellé du bouton (`libelleCarte`) dépend de l'horloge du navigateur de l'acheteur. Pas de gravité.
+- Pour le chef : `hub-encart` est une nouvelle valeur d'origine. Les tableaux de bord qui lisent `hub-coloriage` pour l'encart doivent l'ajouter.
