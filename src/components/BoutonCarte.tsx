@@ -65,6 +65,8 @@ export function BoutonCarte({
       // Un coloriage payé se reprend sur le serveur si la copie locale a disparu.
       const hd = (await getArtworkHd(id)) ?? (await reprendreOriginal(id));
       if (!hd) {
+        // Supprimée pendant la préparation : rien à dire.
+        if (!useAppStore.getState().items.some((i) => i.id === id)) return;
         // Réessayer ne changera rien ici : le dire, comme le bouton PDF.
         onErreur?.(
           "Ce coloriage n'a pas pu être retrouvé sur cet appareil. " +
@@ -82,7 +84,9 @@ export function BoutonCarte({
       // quelques cartes, un échec répété ne doit pas le valider. Rien qui
       // identifie l'œuvre ni la personne. Une carte par œuvre et par
       // navigateur : un acheteur qui clique cinq fois ne vaut pas cinq cartes.
-      if (premiereFois(`carte:${id}`)) suivre("carte-perso-telechargee", { origine });
+      // La clé ne se pose que si la sonde est là : sinon le prochain
+      // téléchargement, une fois Umami chargé, ne serait jamais compté.
+      if (window.umami && premiereFois(`carte:${id}`)) suivre("carte-perso-telechargee", { origine });
     } catch {
       onErreur?.("La carte n'a pas pu être préparée. Réessaie dans un instant.");
     } finally {
