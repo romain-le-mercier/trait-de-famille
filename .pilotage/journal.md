@@ -71,3 +71,4 @@ Ce que personne d'autre ne peut relever : la date exacte de mise en production, 
 | 2026-11-30 | T-022 | validé | 1ff6884 | — | Réserves : carte perso absente de « Mes coloriages » (ticket à écrire avant MEP) ; LIGNE_CARTE_NOEL à dater au ROADMAP (retrait après 06/01) ; hub-encart à ajouter aux tableaux de bord ; libellé selon horloge navigateur. |
 | 2026-11-30 | T-022 | déployé (chef) | 52542f2 | /creer, /merci, /guides/carte-de-noel-a-colorier en 200 ; guide : « 12 dessins » calculé depuis les fiches publiées ; cache Cloudflare vidé | |
 | 2026-11-30 | T-023 | pris | | | |
+| 2026-11-30 | T-023 | livré (fait) | 171d262, e070b32, 7026e2c | 0 carte perso (baseline) ; scrollWidth 390 à 390 px | Carte à plier dans « Mes coloriages » (composant BoutonCarte partagé avec /merci). carte-perso-telechargee : + origine (merci / mes-coloriages), compté une fois par œuvre et par navigateur (avant : par clic). L'origine n'est lue par aucun digest. Non poussé. |
