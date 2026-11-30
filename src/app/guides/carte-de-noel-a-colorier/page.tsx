@@ -35,7 +35,10 @@ const cartesPubliees = cache(async () => {
 
 /** La description du guide, avec le nombre de dessins réellement publiés. */
 function description(nombre: number): string {
-  return guide.description.replace("{nombre}", String(nombre));
+  return guide.description.replace(
+    "{nombre} dessins",
+    nombre > 1 ? `${nombre} dessins` : `${nombre} dessin`,
+  );
 }
 
 export async function generateMetadata(): Promise<Metadata> {

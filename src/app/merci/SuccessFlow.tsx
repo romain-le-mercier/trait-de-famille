@@ -152,12 +152,7 @@ export function SuccessFlow() {
 
   const download = async (kind: Kind) => {
     if (!artId) return;
-    if (kind === "carte") {
-      if (!debloque) return;
-      // Au clic, comme les téléchargements de la bibliothèque. Rien qui
-      // identifie l'œuvre ni la personne.
-      suivre("carte-perso-telechargee");
-    }
+    if (kind === "carte" && !debloque) return;
     setDownloading(kind);
     try {
       // Même filet qu'en galerie : un coloriage payé se reprend sur le
@@ -176,13 +171,22 @@ export function SuccessFlow() {
         if (kind === "carte") {
           const pdf = await buildColoringCardPdf(hd, dimensions);
           downloadBlob(pdf, `${name}-carte-a-plier.pdf`);
+          // Une fois la carte produite, pas au clic : le pari se juge sur
+          // quelques cartes, un échec répété ne doit pas le valider. Rien qui
+          // identifie l'œuvre ni la personne.
+          suivre("carte-perso-telechargee");
         } else {
           const pdf = await buildColoringPdf(hd, dimensions);
           downloadBlob(pdf, `${name}.pdf`);
         }
       }
     } catch {
-      setMessage("Le téléchargement a échoué. Réessaie depuis « Mes coloriages ».");
+      // « Mes coloriages » redonne le PDF et le PNG, pas la carte.
+      setMessage(
+        kind === "carte"
+          ? "La carte n'a pas pu être préparée. Réessaie dans un instant."
+          : "Le téléchargement a échoué. Réessaie depuis « Mes coloriages ».",
+      );
     } finally {
       setDownloading(null);
     }

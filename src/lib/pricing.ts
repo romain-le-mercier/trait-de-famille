@@ -51,10 +51,11 @@ export function unitPrice(pack: Pack): string {
 }
 
 /**
- * Ce que l'offre promet en plus du coloriage, du 1er novembre au 6 janvier :
- * le dessin acheté se télécharge aussi en carte à plier (`/merci`). Une seule
- * phrase, posée par l'encart des fiches Noël, le bloc avant/après et `/creer` :
- * la retirer ici la retire partout.
+ * Ce que l'offre promet en plus du coloriage : le dessin acheté se télécharge
+ * aussi en carte à plier (`/merci`, toute l'année). Une seule phrase, posée
+ * par l'encart des fiches Noël, le bloc avant/après et `/creer`. Elle n'est
+ * pas datée (`/creer` est rendue au build) : à retirer ici, ce qui la retire
+ * partout, au premier déploiement après le 6 janvier.
  */
 export const LIGNE_CARTE_NOEL =
   "Aussi en carte de Noël à plier, à colorier et à offrir.";
