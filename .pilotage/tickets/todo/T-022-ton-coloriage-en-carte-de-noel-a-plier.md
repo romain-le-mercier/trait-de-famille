@@ -33,6 +33,14 @@ sans nouveau prix.
 4. Le bouton reste visible jusqu'au 2027-01-06 au moins. Le dev dit s'il le laisse toute l'année (une carte de vœux
    sert aussi aux anniversaires) ou s'il le date : au choix du dev, à justifier.
 
+## Ajouts du 2026-11-30 (chef, réserves de T-021 et T-005)
+
+5. Origine `hub-encart` pour `creer-clique` : l'encart du hub Noël (T-021), distinct de `hub-coloriage` (bas de page).
+6. Le hub `/coloriages/noel` déborde à 390 px de large (scrollWidth 404, valideur de T-021) : le ramener à 390.
+7. `/guides/carte-de-noel-a-colorier` affiche aussi les sujets non publiés, sans lien, et sa meta porte « 12 dessins »
+   en dur (session T-005). Correction : n'afficher que les fiches publiées, et compter le nombre depuis la base.
+   Critère : avec un sujet en brouillon en local, il n'apparaît pas sur le guide, et le nombre de la meta suit.
+
 ## Critère de fin (vérifiable par le dev, seul)
 
 - [ ] En local, avec une œuvre débloquée (compte de test, ou crédit offert en base de dev), le bouton produit un PDF
