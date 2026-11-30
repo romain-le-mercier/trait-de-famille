@@ -3,14 +3,15 @@
 | | |
 |---|---|
 | Projet | `trait-de-famille` |
+| Type | **pari** : 8 à 10 fiches Noël de longue traîne publiées avant le 06/12 → ≥ 5 indexées au 2026-12-20 et ≥ 300 impressions cumulées sur ces URL du 01/12 au 31/12 (GSC) |
 | Chantier roadmap | Visites avant Noël (décision de Romain du 14/10 : « Focus visites ») |
 | KPI visé | Clics GSC 28 j (0 au 11/10) ; pages Noël indexées |
 | Créé le | 2026-10-15 par le PM, sur demande de Romain (« oui écris A et B ») |
 | Estimation | < 1 jour de dev, plus le temps de génération et de relecture de Romain |
 
-> **GELÉ le 2026-10-25 par pm-lead — ne pas prendre.** Aucun pari ne tient : publiées au 05/11, ces fiches
-> entreraient en index après le 20/11 au mieux, et les 12 premières fiches Noël sont encore à 0 / 13 indexées.
-> T-006 passe devant. Rouvert seulement si les pages Noël indexées atteignent 8 / 13 (voir ROADMAP).
+> **DÉGELÉ le 2026-11-30 par Romain** (« Je valide T-005 »). La condition de dégel est remplie : les pages Noël
+> sont indexées et rapportent du trafic (301 visites Google sur 28 j, Umami au 30/11 ; 13 clics GSC sur 7 j au 20/11).
+> **Les dates ci-dessous sont recalées** : le 05/11 est remplacé par « dès la MEP, avant le 06/12 ».
 
 ## Pourquoi
 
@@ -19,8 +20,8 @@ tenues par des sites installés qui proposent des dizaines de dessins par page :
 fiche n'y passera pas cette saison (déduit par pm-seo le 14/10, aucun outil de volume). Les requêtes où il peut
 se placer sont plus longues et moins servies : sujet rare, âge, usage précis.
 
-Butoir : le délai d'indexation mesuré sur ce site est de **8 à 14 jours** (T-002). Publiés le 05/11, les dessins
-entrent en index vers le 20/11, au début du pic des recherches de Noël.
+Butoir : le délai d'indexation mesuré sur ce site est de **8 à 14 jours** (T-002). Publiés vers le 06/12, les dessins
+entrent en index vers le 15-20/12, en plein pic des recherches de Noël (tard, assumé par Romain le 30/11).
 
 ## Quoi
 
@@ -28,7 +29,6 @@ Ajouter au thème `noel` de `src/lib/coloriages/themes.ts` **8 à 10 sujets** vi
 avec son `nom`, son `titre` et une `intro` propre. Liste indicative, à ajuster par le dev avec Romain :
 - lutin farceur ;
 - lettre au Père Noël à colorier ;
-- calendrier de l'Avent à colorier ;
 - mandala de Noël ;
 - étoile de Noël ;
 - ange de Noël ;
@@ -36,6 +36,9 @@ avec son `nom`, son `titre` et une `intro` propre. Liste indicative, à ajuster 
 - sapin de Noël facile pour 3 ans ;
 - crèche de Noël ;
 - pain d'épices.
+
+**Retiré de la liste le 30/11 : « calendrier de l'Avent »**, déjà servi par le guide `/guides/calendrier-de-l-avent-coloriage` (T-016) ; une fiche du même nom lui ferait concurrence.
+Les fiches existantes ont des sections rédigées après coup (T-007 : « Ce que montre le dessin », « Pour le colorier », « Une idée pour Noël ») ; elles décrivent l'image, que le dev ne verra qu'après génération. Les nouvelles fiches partent donc avec leur `intro` seule ; leur étoffage se fera par un ticket séparé après publication.
 
 Règles de T-002 à respecter : slugs suffixés (`-de-noel` ou équivalent, le slug est la clé primaire tous thèmes
 confondus) ; l'`intro` ne décrit rien d'absent du `nom` envoyé au modèle ; l'âge visé apparaît dans le `titre`
@@ -59,7 +62,7 @@ quand la requête le porte (« maternelle », « 3 ans »).
 ## Prérequis
 
 - T-002 clos (voir T-004).
-- **Romain** génère, relit et publie les dessins depuis `/admin/coloriages` **au plus tard le 05/11**.
+- **Romain** génère, relit et publie les dessins depuis `/admin/coloriages` **dès la MEP, au plus tard le 06/12** (carte dans `_pilotage/a-faire-romain.md`).
 
 ## À consigner dans journal.md
 
