@@ -5,7 +5,7 @@ Sans cible retenue, aucun statut de trajectoire n'est posé.
 
 | KPI | Source | Baseline | Période baseline | Cible proposée | Cible retenue | Échéance | Fréquence |
 |---|---|---|---|---|---|---|---|
-| Ventes Stripe 28 j (nb achats, € encaissés) — **KPI nord** | à créer : page `/admin/ventes` (agrégats Postgres `purchases`), relevée par Romain dans `retours-romain.md` | 0 / 0 € (aucune vente connue, aucune source) | au 2026-09-12 | 10 achats entre le 01/11 et le 15/12 | **10 achats — retenue par Romain le 2026-09-12, SUSPENDUE le 2026-09-14** | 2026-11-01 → 2026-12-15 (**inatteignable par construction, voir note**) | Hebdo à partir du 01/11 |
+| Ventes Stripe 28 j (nb achats, € encaissés) — **KPI nord** | à créer : page `/admin/ventes` (agrégats Postgres `purchases`), relevée par Romain dans `retours-romain.md` | 0 / 0 € (aucune vente connue, aucune source) | au 2026-09-12 | 10 achats entre le 01/11 et le 15/12 | **10 achats — retenue par Romain le 2026-09-12, suspendue le 2026-09-14, RÉACTIVÉE le 2026-11-30 (Stripe live, 1re vente)** | 2026-11-01 → 2026-12-15 (**inatteignable par construction, voir note**) | Hebdo à partir du 01/11 |
 | **Pages Noël indexées (13 URL) — chiffre objectif depuis le 2026-10-25** | `gsc-inspect.js` (API URL Inspection), verdict PASS | 0 / 13 | au 2026-10-25 | **8 / 13** | **8 / 13 — retenue par le conseil, D-007 du 2026-10-25** | 2026-11-20 | J+14 de T-006, puis le 20/11 |
 | Pages indexées | GSC Indexation > Pages | 24 / 76 connues (sitemap : 73 URL vérifiées en ligne le 2026-09-12) | relevé du 2026-09-04 | 60 / 90 (dont thème Noël) | **60 / 90 — retenue par Romain le 2026-09-12** ; **dénominateur corrigé le 2026-09-17, voir note** | 2026-11-15 | Hebdo |
 | Clics organiques 28 j | GSC Performance | 0 | 28 j au 2026-09-06 | | | | Hebdo |
@@ -126,3 +126,9 @@ Le plus récent en haut. Date de l'export lu, pas de la revue.
 | 2026-09-09 (Performance) | Clics 7 j | 0 (vs 0) | cible non définie | sous 10 clics/sem : pas de % | 14 jours de série (moins de 30 : pas de tendance). Impressions 7 j : 33 vs 5. |
 | 2026-09-09 (Performance) | Clics 28 j | 0 | cible non définie | | |
 | 2026-09-09 (Performance) | Position 28 j | 18.9 | | | 26 requêtes dans l'export, 7 jours à 0 impression. |
+
+**2026-11-30 — KPI nord réactivé.** Romain : « les paiements stripe sont bien réel en prod ». Première vente le
+2026-11-30 (Umami `paiement-reussi` 1, référent `checkout.stripe.com`). La cible retenue le 12/09 (10 achats entre le
+01/11 et le 15/12) reprend telle quelle et se juge au 15/12 : **1 / 10 au 2026-11-30**. Source jusqu'à mieux :
+`umami-digest.js` (`paiement-reussi`), recoupé par `/admin` (T-011). Pari en cours : T-021 (offre de création mise en
+avant sur les pages Noël, `photo-deposee` 1 → ≥ 10 sur 28 j au 27/12).

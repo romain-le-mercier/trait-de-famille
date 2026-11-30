@@ -46,6 +46,8 @@ elles répondaient en boucle, plus maintenant. C'est un candidat à la chute des
 
 ## Décidé par le conseil
 
+- 2026-11-30 — Romain : Stripe est live en production, première vente le 30/11. Le KPI nord (10 achats au 15/12) est réactivé ; « la saison se fait sans offre payante » ne tient plus. T-021 lancé (offre près du téléchargement, MEP avant le 12/12) ; T-019 absorbé.
+
 - 2026-10-25 — D-007 : T-006 confirmé en tête de file. Cible retenue : 8/13 pages Noël indexées au 2026-11-20 ; gel : 0/13 au 20/11 ⇒ plus aucun ticket cette saison ; < 10 clics/semaine au 15/12 ⇒ gel jusqu'à l'été 2027. T-003 et T-005 hors file. Révision au 2026-11-20.
 
 ## À trancher par le conseil (2026-10-25)
