@@ -38,8 +38,11 @@ type Evenement =
    * Mesure ce qui fait entrer dans le tunnel, et depuis où.
    */
   | "creer-clique"
-  /** `/merci` : le coloriage acheté téléchargé en carte à plier. Sans donnée. */
+  /** Le coloriage acheté téléchargé en carte à plier (`origine`). */
   | "carte-perso-telechargee";
+
+/** D'où part une carte à plier perso. Ensemble fermé, comme `OrigineCreer`. */
+export type OrigineCarte = "merci" | "mes-coloriages";
 
 /** D'où part un clic vers `/creer`. Ensemble fermé : rien de libre ne sort. */
 export type OrigineCreer =

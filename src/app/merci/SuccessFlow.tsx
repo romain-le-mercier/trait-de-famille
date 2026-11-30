@@ -8,7 +8,6 @@ import {
   BookOpen,
   Download,
   FileImage,
-  Mail,
   Palette,
   Printer,
   Share2,
@@ -20,24 +19,15 @@ import { Card, Scribble } from "@/components/ui/Card";
 import { premiereFois, suivre } from "@/lib/analytics";
 import { reprendreOriginal, unlockArtwork } from "@/lib/artworks";
 import { downloadBlob, loadBitmap, slugDate } from "@/lib/image";
-import { buildColoringCardPdf, buildColoringPdf } from "@/lib/pdf";
+import { buildColoringPdf } from "@/lib/pdf";
 import { useAccount, useAppStore, useHydrated } from "@/lib/store";
 import { getArtworkHd, getArtworkThumb } from "@/lib/storage";
+import { BoutonCarte } from "@/components/BoutonCarte";
 import { BoutonCreer } from "@/components/BoutonCreer";
 
 type Status = "working" | "ready" | "credits-only" | "error";
+// « carte » : posé par `BoutonCarte`, qui grise les autres boutons pendant.
 type Kind = "pdf" | "png" | "carte";
-
-/**
- * La carte à plier sert toute l'année (anniversaire, fête des grands-mères) :
- * le bouton reste, seul son nom change. « de Noël » du 1er novembre au
- * 6 janvier, la fenêtre où l'offre le promet.
- */
-function libelleCarte(date = new Date()): string {
-  const mois = date.getMonth();
-  const saison = mois >= 10 || (mois === 0 && date.getDate() <= 6);
-  return saison ? "Carte de Noël à plier (PDF)" : "Carte à plier (PDF)";
-}
 
 const PRINT_TIPS = [
   "Imprime en A4, à 100% (sans « ajuster à la page »)",
@@ -57,11 +47,6 @@ export function SuccessFlow() {
   const [artId, setArtId] = useState<string | null>(null);
   const [downloading, setDownloading] = useState<null | Kind>(null);
   const [shared, setShared] = useState(false);
-  // La carte n'est offerte qu'à un coloriage payé : `/merci?id=` peut aussi
-  // afficher un essai verrouillé, dont le fichier local est l'aperçu filigrané.
-  const debloque = useAppStore(
-    (state) => !!artId && !!state.items.find((i) => i.id === artId)?.unlocked,
-  );
 
   const started = useRef(false);
   const urlsRef = useRef<string[]>([]);
@@ -152,7 +137,6 @@ export function SuccessFlow() {
 
   const download = async (kind: Kind) => {
     if (!artId) return;
-    if (kind === "carte" && !debloque) return;
     setDownloading(kind);
     try {
       // Même filet qu'en galerie : un coloriage payé se reprend sur le
@@ -166,27 +150,11 @@ export function SuccessFlow() {
         const bitmap = await loadBitmap(hd);
         const dimensions = { width: bitmap.width, height: bitmap.height };
         bitmap.close?.();
-        // La carte reprend exactement la mise en page de celle de la
-        // bibliothèque : même fonction, pas de copie.
-        if (kind === "carte") {
-          const pdf = await buildColoringCardPdf(hd, dimensions);
-          downloadBlob(pdf, `${name}-carte-a-plier.pdf`);
-          // Une fois la carte produite, pas au clic : le pari se juge sur
-          // quelques cartes, un échec répété ne doit pas le valider. Rien qui
-          // identifie l'œuvre ni la personne.
-          suivre("carte-perso-telechargee");
-        } else {
-          const pdf = await buildColoringPdf(hd, dimensions);
-          downloadBlob(pdf, `${name}.pdf`);
-        }
+        const pdf = await buildColoringPdf(hd, dimensions);
+        downloadBlob(pdf, `${name}.pdf`);
       }
     } catch {
-      // « Mes coloriages » redonne le PDF et le PNG, pas la carte.
-      setMessage(
-        kind === "carte"
-          ? "La carte n'a pas pu être préparée. Réessaie dans un instant."
-          : "Le téléchargement a échoué. Réessaie depuis « Mes coloriages ».",
-      );
+      setMessage("Le téléchargement a échoué. Réessaie depuis « Mes coloriages ».");
     } finally {
       setDownloading(null);
     }
@@ -295,16 +263,15 @@ export function SuccessFlow() {
               <FileImage className="h-4 w-4" strokeWidth={2.2} />
               {downloading === "png" ? "Préparation…" : "Télécharger l'image (PNG)"}
             </Button>
-            {debloque && (
-              <Button
-                variant="ink"
+            {artId && (
+              <BoutonCarte
+                id={artId}
+                origine="merci"
                 full
-                onClick={() => download("carte")}
                 disabled={downloading !== null}
-              >
-                <Mail className="h-4 w-4" strokeWidth={2.2} />
-                {downloading === "carte" ? "Préparation…" : libelleCarte()}
-              </Button>
+                onOccupe={(occupe) => setDownloading(occupe ? "carte" : null)}
+                onErreur={setMessage}
+              />
             )}
           </div>
 

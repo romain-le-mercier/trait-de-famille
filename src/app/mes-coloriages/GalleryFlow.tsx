@@ -20,6 +20,7 @@ import { DETAIL_LABELS, STROKE_LABELS } from "@/lib/lineart/types";
 import { buildColoringPdf } from "@/lib/pdf";
 import { useAccount, useAppStore, useHydrated } from "@/lib/store";
 import { getArtworkHd, getArtworkThumb } from "@/lib/storage";
+import { BoutonCarte } from "@/components/BoutonCarte";
 import { BoutonCreer } from "@/components/BoutonCreer";
 
 const dateFormat = new Intl.DateTimeFormat("fr-FR", {
@@ -267,6 +268,23 @@ export function GalleryFlow() {
                   <Trash2 className="h-4 w-4" strokeWidth={2.2} />
                 </Button>
               </div>
+              {/* Rien pour un essai : le composant ne rend qu'une œuvre payée. */}
+              <BoutonCarte
+                id={item.id}
+                origine="mes-coloriages"
+                size="sm"
+                full
+                libelleOccupe="…"
+                // Le libellé saisonnier est long pour une colonne étroite : il
+                // passe à la ligne plutôt que de déborder de la carte.
+                className="h-auto! min-h-10 whitespace-normal! py-2 text-center"
+                disabled={busyId === item.id}
+                onOccupe={(occupe) => {
+                  setBusyId(occupe ? item.id : null);
+                  if (occupe) setError(null);
+                }}
+                onErreur={setError}
+              />
             </Card>
           ))}
         </ul>
