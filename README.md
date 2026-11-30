@@ -7,7 +7,7 @@ gratuit filigrané, paywall et téléchargement PDF A4.
 
 ```bash
 nvm use            # Node 20.9+ requis (voir .nvmrc)
-corepack enable     # une fois : pnpm à la version de `packageManager`
+corepack enable     # une fois ; pnpm 12 exige corepack ≥ 0.34.5 (sinon : npm i -g corepack@latest)
 pnpm install
 
 # Une base est nécessaire, même en local : c'est là que vivent les crédits.
