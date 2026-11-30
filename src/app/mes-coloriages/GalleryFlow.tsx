@@ -280,7 +280,11 @@ export function GalleryFlow() {
                 className="h-auto! min-h-10 whitespace-normal! py-2 text-center"
                 disabled={busyId === item.id}
                 onOccupe={(occupe) => {
-                  setBusyId(occupe ? item.id : null);
+                  // Ne libère que son propre verrou : un PDF d'une autre
+                  // œuvre a pu le prendre entre-temps.
+                  setBusyId((cur) =>
+                    occupe ? item.id : cur === item.id ? null : cur,
+                  );
                   if (occupe) setError(null);
                 }}
                 onErreur={setError}

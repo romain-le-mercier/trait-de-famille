@@ -3,7 +3,7 @@
 import { useState, type ComponentProps } from "react";
 import { Mail } from "lucide-react";
 import { Button } from "@/components/ui/Button";
-import { suivre, type OrigineCarte } from "@/lib/analytics";
+import { premiereFois, suivre, type OrigineCarte } from "@/lib/analytics";
 import { reprendreOriginal } from "@/lib/artworks";
 import { downloadBlob, loadBitmap, slugDate } from "@/lib/image";
 import { buildColoringCardPdf } from "@/lib/pdf";
@@ -64,7 +64,14 @@ export function BoutonCarte({
     try {
       // Un coloriage payé se reprend sur le serveur si la copie locale a disparu.
       const hd = (await getArtworkHd(id)) ?? (await reprendreOriginal(id));
-      if (!hd) throw new Error("introuvable");
+      if (!hd) {
+        // Réessayer ne changera rien ici : le dire, comme le bouton PDF.
+        onErreur?.(
+          "Ce coloriage n'a pas pu être retrouvé sur cet appareil. " +
+            "Reconnecte-toi et réessaie : il est payé, il ne se perd pas.",
+        );
+        return;
+      }
       const bitmap = await loadBitmap(hd);
       const dimensions = { width: bitmap.width, height: bitmap.height };
       bitmap.close?.();
@@ -73,8 +80,9 @@ export function BoutonCarte({
       downloadBlob(pdf, `trait-de-famille-${slugDate()}-carte-a-plier.pdf`);
       // Une fois la carte produite, pas au clic : le pari se juge sur
       // quelques cartes, un échec répété ne doit pas le valider. Rien qui
-      // identifie l'œuvre ni la personne.
-      suivre("carte-perso-telechargee", { origine });
+      // identifie l'œuvre ni la personne. Une carte par œuvre et par
+      // navigateur : un acheteur qui clique cinq fois ne vaut pas cinq cartes.
+      if (premiereFois(`carte:${id}`)) suivre("carte-perso-telechargee", { origine });
     } catch {
       onErreur?.("La carte n'a pas pu être préparée. Réessaie dans un instant.");
     } finally {
