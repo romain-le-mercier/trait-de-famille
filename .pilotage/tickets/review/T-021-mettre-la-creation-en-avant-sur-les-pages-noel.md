@@ -126,7 +126,7 @@ Le desktop et les autres thèmes ne changent pas (dino vérifié : image à 192,
 - /home/romain/.cache/claude-tmp/claude-1000/-home-romain-LM-Phoenix-trait-de-famille/96119b11-b36b-4d38-a201-98ae921d03be/scratchpad/mobile-hub.png
 - /home/romain/.cache/claude-tmp/claude-1000/-home-romain-LM-Phoenix-trait-de-famille/96119b11-b36b-4d38-a201-98ae921d03be/scratchpad/desktop-fiche.png
 
-**Question au PM.** Sur le hub, l'encart et `EtSiCetaitToi` envoient tous deux `hub-coloriage`, car l'ensemble d'origines est fixé par le ticket. Pour distinguer l'encart du bas de page, il faudrait une valeur `hub-encart`.
+**Question au PM.** Sur le hub, l'encart et `EtSiCetaitToi` envoient tous deux `hub-coloriage`, car l'ensemble d'origines est fixé par le ticket. Pour distinguer l'encart du bas de page, il faudrait une valeur `hub-encart`. **Réponse du chef d'orchestre (2026-11-30)** : oui, `hub-encart`. Ce n'est pas en place, et ce n'est pas relivré ici : ça passe avec T-022.
 
 **Préexistants, non corrigés (hors périmètre)** :
 - sur mobile, le bouton PDF de la fiche est écrasé à 28 px de haut (`flex-1` dans un `flex-col`) ;
