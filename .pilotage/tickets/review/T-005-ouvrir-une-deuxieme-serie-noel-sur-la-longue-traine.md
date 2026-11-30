@@ -46,13 +46,17 @@ quand la requête le porte (« maternelle », « 3 ans »).
 
 ## Critère de fin (vérifiable par le dev, seul)
 
-- [ ] `themes.ts` : au moins 20 sujets `noel` ; aucune `intro`, aucun `titre`, aucun `slug` dupliqué sur tout le
+- [x] `themes.ts` : au moins 20 sujets `noel` ; aucune `intro`, aucun `titre`, aucun `slug` dupliqué sur tout le
       fichier (commande `sort | uniq -d` vide jointe).
-- [ ] Aucun slug existant ne change (diff limité à l'ajout).
+      Preuve : 21 sujets dans `const NOEL` (12 + 9). `for k in slug titre intro titreRecherche descriptionRecherche; do grep -A1 -E "^\s+$k:" src/lib/coloriages/themes.ts | grep -oE '"[^"]+"' | sort | uniq -d; done` → sortie vide. `tsc --noEmit` et `eslint` OK.
+- [x] Aucun slug existant ne change (diff limité à l'ajout).
+      Preuve : `git diff main...HEAD --stat -- src` → `themes.ts | 102 +++`, 0 ligne retirée.
 - [ ] En production, `/admin/coloriages` liste les nouveaux sujets avec un dessin en brouillon pour chacun
       (décompte consigné).
+      **Ouvert — après MEP (chef d'orchestre)** : attendu 21 sujets Noël dont 9 nouveaux sans dessin, à générer par Romain.
 - [ ] Après publication par Romain : `curl -s https://trait-de-famille.fr/sitemap.xml` contient au moins 20 URL
       `/coloriages/noel/` ; chaque nouvelle URL répond 200 avec title et meta description uniques.
+      **Ouvert — après publication par Romain.** Avant publication, les 9 fiches répondent 404 (voulu : `notFound()` sans dessin publié) et ne sont pas au sitemap.
 
 ## Hors périmètre
 
@@ -74,7 +78,32 @@ quand la requête le porte (« maternelle », « 3 ans »).
 
 ## Retour dev
 
-*(rempli par le dev)*
+**Fait** (code) ; MEP et publication des dessins restent à faire (chef d'orchestre, puis Romain).
+
+- 9 sujets ajoutés au thème `noel`, chacun avec `nom`, `titre`, `intro`, `titreRecherche` (≤ 63 car.) et
+  `descriptionRecherche` (≤ 155 car.), au standard T-013 ; pas de `reviseLe` (le sitemap prend la date de publication) :
+  `lutin-farceur-de-noel` (5 ans), `lettre-au-pere-noel` (3 ans), `mandala-de-noel` (8 ans), `etoile-de-noel` (3 ans),
+  `ange-de-noel` (5 ans), `pere-noel-maternelle` (3 ans, « maternelle » au titre), `sapin-de-noel-facile` (« 3 ans » au
+  titre), `creche-de-noel` (5 ans), `pain-d-epices-de-noel` (3 ans). Liste du ticket prise telle quelle, sans
+  « calendrier de l'Avent ». Total Noël : 21.
+- Aucun texte d'image demandé au modèle : la lettre est une feuille à frise avec des lignes vides, sans « Cher Père
+  Noël » écrit (le modèle déforme les lettres).
+- Ambiguïté signalée : « étoile de Noël » désigne aussi la plante (poinsettia). La fiche vise l'étoile du sapin ; si
+  Romain veut la plante, c'est le `nom` à changer avant génération.
+- Pour Romain, à la génération : relire l'image contre l'`intro` (règle T-002). Les intros ne décrivent que le `nom`,
+  mais un dessin qui s'en écarte se rejette ou se régénère.
+
+Revue adversariale du 2026-11-30 (niveau léger, reviewer-seo seul) : 4 défauts rapportés, 2 retenus et corrigés, 1 mineur noté, 1 hérité remonté au PM, 0 réfuté.
+- Corrigé : le titre « Lettre au Père Noël à colorier et à imprimer » était coupé en « … à colorier et » par `nomCourt`
+  du guide des cartes (libellé, alt, JSON-LD) → titre « Lettre au Père Noël à colorier ».
+- Corrigé : l'intro de l'ange parlait de plumes absentes du `nom` → « ailes de plumes » ajouté au `nom`.
+- Mineur : `pere-noel` et `pere-noel-maternelle` sont tous deux « dès 3 ans » ; la meta de `pere-noel` (« Traits épais
+  et grandes zones, dès 3 ans ») chevauche la nouvelle. Non touché (fiche existante, diff limité à l'ajout).
+- **Hérité (PM)** : `/guides/carte-de-noel-a-colorier` liste tous les sujets Noël, y compris non publiés (nom sans lien
+  ni image, choix de T-017). Entre la MEP et la publication, 9 noms nus y apparaissent, et un dessin refusé y reste
+  pour toujours. Sa meta et son excerpt (`src/lib/guides.ts:94-96`) disent « 12 dessins » / « Douze » en dur : faux dès
+  la publication. Ticket à écrire : n'afficher que les publiés, retirer le nombre en dur. **Conseil au chef :
+  enchaîner MEP et génération par Romain le même jour pour réduire la fenêtre.**
 
 ## Validation PM
 
