@@ -6,9 +6,10 @@ gratuit filigrané, paywall et téléchargement PDF A4.
 ## Démarrer
 
 ```bash
-nvm use            # Node 20.9+ requis (voir .nvmrc)
-corepack enable     # une fois ; pnpm 12 exige corepack ≥ 0.34.5 (sinon : npm i -g corepack@latest)
+nvm use            # Node 22 (voir .nvmrc)
+corepack enable     # une fois ; pnpm 12 exige corepack ≥ 0.34.5 (sinon : npm i -g corepack@^0.34.5)
 pnpm install
+# pnpm : `packageManager` et `engines.pnpm` (package.json) se montent ensemble.
 
 # Une base est nécessaire, même en local : c'est là que vivent les crédits.
 docker run -d --name traitdefamille-pg --restart unless-stopped \
