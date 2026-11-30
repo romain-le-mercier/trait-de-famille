@@ -4,7 +4,7 @@
  *
  * La base n'est joignable que depuis le réseau interne de l'hébergeur : les
  * migrations ne peuvent donc pas être lancées depuis un poste de dev. Elles
- * tournent ici, juste avant le serveur, dans `npm start`.
+ * tournent ici, juste avant le serveur, dans `pnpm start`.
  *
  * Trois garanties :
  *   - un verrou consultatif Postgres, pour que deux instances qui démarrent

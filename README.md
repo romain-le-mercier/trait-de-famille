@@ -7,7 +7,8 @@ gratuit filigrané, paywall et téléchargement PDF A4.
 
 ```bash
 nvm use            # Node 20.9+ requis (voir .nvmrc)
-npm install
+corepack enable     # une fois : pnpm à la version de `packageManager`
+pnpm install
 
 # Une base est nécessaire, même en local : c'est là que vivent les crédits.
 docker run -d --name traitdefamille-pg --restart unless-stopped \
@@ -17,13 +18,13 @@ docker run -d --name traitdefamille-pg --restart unless-stopped \
   -p 55432:5432 -v traitdefamille-pgdata:/var/lib/postgresql/data \
   postgres:16-alpine
 
-npm run dev        # applique les migrations, puis http://localhost:3000
+pnpm dev           # applique les migrations, puis http://localhost:3000
 ```
 
 Scripts : `dev`, `build`, `start`, `migrate`, `lint`, `typecheck`.
 `dev` et `start` appliquent les migrations avant de démarrer.
 
-> Ne pas lancer `npm run build` pendant que `npm run dev` tourne : les deux
+> Ne pas lancer `pnpm build` pendant que `pnpm dev` tourne : les deux
 > écrivent dans `.next` et le serveur de dev renvoie alors des erreurs 500.
 
 ## Variables d'environnement
@@ -126,7 +127,7 @@ sûreté vient du schéma plutôt que du code applicatif :
 - une contrainte `CHECK (credits >= 0)` interdit un solde négatif même en cas
   de bug applicatif.
 
-**Les migrations s'appliquent au démarrage**, dans `npm start`, avant
+**Les migrations s'appliquent au démarrage**, dans `pnpm start`, avant
 `next start` (`scripts/migrate.mjs`). C'est nécessaire parce que la base de
 production n'est joignable que depuis le réseau interne de l'hébergeur : on ne
 peut pas migrer depuis un poste de dev. Le script prend un verrou consultatif
