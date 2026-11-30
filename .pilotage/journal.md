@@ -69,3 +69,4 @@ Ce que personne d'autre ne peut relever : la date exacte de mise en production, 
 | 2026-11-30 | T-022 | pris | | | |
 | 2026-11-30 | T-022 | livré (fait) | 08990f4, 5fb4792 | baseline paiement-reussi 1 au 30/11, 0 carte perso | Carte à plier du coloriage acheté sur /merci (fonction de T-017), ligne carte sur offre Noël et /creer, hub-encart, hub 404→390 px, guide cartes publiés seuls. Non poussé ; MEP au chef avant le 12/12. Ligne carte à retirer après le 06/01. |
 | 2026-11-30 | T-022 | validé | 1ff6884 | — | Réserves : carte perso absente de « Mes coloriages » (ticket à écrire avant MEP) ; LIGNE_CARTE_NOEL à dater au ROADMAP (retrait après 06/01) ; hub-encart à ajouter aux tableaux de bord ; libellé selon horloge navigateur. |
+| 2026-11-30 | T-022 | déployé (chef) | 52542f2 | /creer, /merci, /guides/carte-de-noel-a-colorier en 200 ; guide : « 12 dessins » calculé depuis les fiches publiées ; cache Cloudflare vidé | |

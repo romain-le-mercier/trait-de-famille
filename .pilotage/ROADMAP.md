@@ -45,6 +45,7 @@ elles répondaient en boucle, plus maintenant. C'est un candidat à la chute des
 18/10), non prouvé. Rien à faire côté dev.
 
 ## Décidé par le conseil
+- 2026-11-30 — chef : la ligne « carte de Noël » (LIGNE_CARTE_NOEL, T-022) se retire au premier déploiement après le 06/01/2027 ; l'origine hub-encart (T-022) est à lire dans les tableaux de bord avec les autres origines de creer-clique.
 
 - 2026-11-30 — Romain : Stripe est live en production, première vente le 30/11. Le KPI nord (10 achats au 15/12) est réactivé ; « la saison se fait sans offre payante » ne tient plus. T-021 lancé (offre près du téléchargement, MEP avant le 12/12) ; T-019 absorbé.
 
