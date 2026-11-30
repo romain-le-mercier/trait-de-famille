@@ -75,3 +75,7 @@ Aucun (T-018 pnpm est en file : si elle est passée, commandes en pnpm).
 ## Validation PM
 
 *(rempli par pm-lead au passage en done/ ou au renvoi en todo/)*
+
+## Clos par le chef (2026-11-30)
+
+Absorbé par T-021 (événement creer-clique avec origines, en ligne le 30/11, 131a6b6). Aucun code propre à ce ticket.
