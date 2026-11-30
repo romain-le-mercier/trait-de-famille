@@ -138,3 +138,22 @@ Le desktop et les autres thèmes ne changent pas (dino vérifié : image à 192,
 - Le `.next` d'origine du poste (appartenant à root) a été mis de côté pendant le build, puis remis à l'identique.
 - Après MEP (chef) : encart sur 3 fiches + hub à l'origine, `creer-clique` dans Umami sous 48 h, ajout de `creer-clique` aux `conversions:` de `sites.yml`.
 
+
+## Validation PM
+
+**VALIDÉ** le 2026-11-30 par /valider (agent valideur). Le ticket reste en `review/` : le passage en `done/`, le merge, le push et la MEP reviennent au chef d'orchestre.
+
+Critères rejoués par le valideur (build de la branche, `next start` sur un Postgres jetable seedé avec 73 sujets) :
+- [atteint] Premier `href="/creer"` du `<main>` avant « Conseils d'impression » sur la fiche (offset 6143 contre 9722) et avant la grille sur le hub (5907 contre 6458). Les offsets diffèrent de ceux du Retour dev, l'ordre est le même.
+- [atteint] Mobile 390 × 844 sans scroll : le bouton de la fiche va de 698 à 746 px, celui du hub de 622 à 670 px, les deux dans le pli.
+- [atteint] Le clic PDF télécharge `coloriage-traineau-du-pere-noel-a-imprimer.pdf` et affiche « Ton coloriage se télécharge ». Le H1 reste à 190 px avant et après.
+- [atteint] `creer-clique` : une occurrence dans le type (`analytics.ts:40`) et un seul appel (`BoutonCreer.tsx:17`). Les liens `/creer` non instrumentés sont exactement ceux que le Retour dev déclare.
+- [atteint] Sans `window.umami`, et avec un `track` qui lève une exception, le clic arrive bien sur `/creer`.
+- [atteint] `src/lib/coloriages/themes.ts` n'est pas touché.
+- [atteint] `tsc --noEmit` OK, `eslint src` OK, `npm run build` OK. Le projet n'a pas de script de test.
+- [NON VÉRIFIABLE] Après MEP : encart à l'origine sur 3 fiches et sur le hub, `creer-clique` dans Umami, ajout à `conversions:` de `sites.yml`. Ce critère revient au chef d'orchestre.
+
+Réserves du valideur, recopiées telles quelles :
+- Sur le hub à 390 px, la page déborde (scrollWidth 404). Le ticket la déclare préexistante, et je ne l'ai pas contrôlée sur main.
+- L'origine `hub-encart` demandée par le chef est reportée à T-022. Pour l'instant, l'encart du hub et `EtSiCetaitToi` envoient tous deux `hub-coloriage`, et le Retour dev le dit.
+- Les chemins de captures cités dans le Retour dev sont dans un scratchpad éphémère.
