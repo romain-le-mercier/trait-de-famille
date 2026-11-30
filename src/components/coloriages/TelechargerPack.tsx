@@ -34,13 +34,13 @@ export function TelechargerPack({
   offre?: boolean;
 }) {
   const [enCours, setEnCours] = useState<number | null>(null);
+  // La relance ne s'affiche qu'après un téléchargement réussi.
   const [telecharge, setTelecharge] = useState(false);
   const [erreur, setErreur] = useState<string | null>(null);
 
   const telecharger = async () => {
     // Compté au clic, comme le bouton d'une fiche : c'est l'intention qu'on mesure.
     suivre("coloriage-telecharge", { format: "pack", slug: theme });
-    setTelecharge(true);
     setEnCours(0);
     setErreur(null);
     // Renseigné seulement quand c'est une image qui manque : une panne de
@@ -64,6 +64,7 @@ export function TelechargerPack({
         }
       });
       downloadBlob(pdf, `${nomFichier}.pdf`);
+      setTelecharge(true);
     } catch (cause) {
       console.error("[pack PDF]", cause);
       setErreur(

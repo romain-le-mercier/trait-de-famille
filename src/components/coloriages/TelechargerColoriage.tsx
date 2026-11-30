@@ -39,6 +39,7 @@ export function TelechargerColoriage({
   offre?: { theme: string };
 }) {
   const [enCours, setEnCours] = useState<null | Format>(null);
+  // La relance ne s'affiche qu'après un téléchargement réussi.
   const [telecharge, setTelecharge] = useState(false);
   const [erreur, setErreur] = useState<string | null>(null);
 
@@ -48,13 +49,13 @@ export function TelechargerColoriage({
       format: format === "image" ? extension : format,
       slug,
     });
-    setTelecharge(true);
     setEnCours(format);
     setErreur(null);
     try {
       const image = await (await fetch(src)).blob();
       if (format === "image") {
         downloadBlob(image, `${nomFichier}.${extension}`);
+        setTelecharge(true);
         return;
       }
       const bitmap = await loadBitmap(image);
@@ -63,10 +64,12 @@ export function TelechargerColoriage({
       if (format === "carte") {
         const pdf = await buildColoringCardPdf(image, dimensions);
         downloadBlob(pdf, `${nomFichier}-carte-a-plier.pdf`);
+        setTelecharge(true);
         return;
       }
       const pdf = await buildColoringPdf(image, dimensions);
       downloadBlob(pdf, `${nomFichier}.pdf`);
+      setTelecharge(true);
     } catch {
       setErreur("Le téléchargement a échoué. Réessaie dans un instant.");
     } finally {
