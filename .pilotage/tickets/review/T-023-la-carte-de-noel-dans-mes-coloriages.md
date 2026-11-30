@@ -52,3 +52,19 @@ Revue adversariale du 2026-11-30 (niveau léger, reviewer-fiabilite, deux tours)
 - Hérité : umami-digest/conversions ne lisent pas `origine` (voir plus haut).
 - Hérité : changement de règle de comptage en cours de pari T-022 à noter dans `tests.md`.
 
+
+## Validation PM
+
+**VALIDÉ** le 2026-11-30 par /valider (agent valideur), sur 8122588. Le ticket reste en review/ : le passage en done/, le merge et la MEP reviennent au chef d'orchestre.
+
+Critères rejoués :
+- Œuvre payée → carte proposée, PDF identique à /merci : atteint par lecture (BoutonCarte partagé, même `buildColoringCardPdf`, même nom de fichier ; posé pour chaque œuvre dans GalleryFlow). Rendu et PDF de 41 998 octets non rejoués.
+- Œuvre non payée → pas de carte, diff serveur nul : atteint (BoutonCarte renvoie null hors `unlocked` ; `git diff main...ticket/T-023 -- src/app/api src/lib` ne touche que analytics.ts, client).
+- `origine: mes-coloriages` : atteint par lecture (`suivre("carte-perso-telechargee", { origine })`) ; interception de `window.umami` non rejouée.
+- Pas de débordement à 390 px : NON VÉRIFIABLE par le valideur (pas de navigateur) ; `whitespace-normal` + bouton pleine largeur vont dans le sens annoncé.
+- tsc / lint : atteints (0 erreur). `next build` non rejoué (réseau TLS bloqué côté valideur, récupération de polices).
+
+Réserves du valideur (recopiées) :
+- Les preuves navigateur (PDF identique, événement, 390 px) et le build complet reposent sur le dev. Je les ai seulement recoupées avec le code. Un `curl` ou un rejeu en ligne après la MEP les confirmera.
+- Pour le PM, comme le dit le dev : le compteur `carte-perso-telechargee` change de règle à cette MEP (une fois par œuvre et par navigateur, avant : à chaque clic). Aucun digest ne lit `origine`, et le pari T-022 (≥ 3 au 20/12) se mélange donc avec T-023 (≥ 5 au 27/12). À noter dans `tests.md`.
+- `.next/` appartient à root dans le dépôt, donc `npm run build` y échoue en EACCES. Hors périmètre.
