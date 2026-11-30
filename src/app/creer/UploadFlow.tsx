@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { suivre } from "@/lib/analytics";
 import { loadBitmap, photoFingerprint } from "@/lib/image";
+import { LIGNE_CARTE_NOEL } from "@/lib/pricing";
 import { makeId, newDraftSettings, useAppStore } from "@/lib/store";
 import { clearDraft, saveDraftPhoto } from "@/lib/storage";
 
@@ -98,6 +99,7 @@ export function UploadFlow() {
         <p className="mt-2 text-muted">
           Une photo nette et bien éclairée donne le plus beau résultat.
         </p>
+        <p className="mt-1 text-sm font-semibold">{LIGNE_CARTE_NOEL}</p>
 
         <div className="mt-6">
           <Dropzone

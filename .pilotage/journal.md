@@ -66,3 +66,4 @@ Ce que personne d'autre ne peut relever : la date exacte de mise en production, 
 | 2026-11-30 | T-005 | livré (fait) | 9db713c, 4c74b94 | Noël : 12 → 21 sujets (9 nouveaux, sans dessin) | Pari : ≥ 5 indexées au 20/12, ≥ 300 impressions 01-31/12. Aucune valeur remplacée. Non poussé ; MEP au chef, puis génération/publication par Romain avant le 06/12. Hérité : guide cartes liste les non publiés + « 12 dessins » en dur. |
 | 2026-11-30 | T-005 | validé | 4c74b94 | — | Critères 3-4 (admin, sitemap) à rejouer en ligne après MEP + publication ; revue légère ; guide cartes « 12 dessins » en dur + noms nus (ticket PM) ; « étoile de Noël » à trancher avant génération. |
 | 2026-11-30 | T-005 | déployé (chef) | cce869c | 9 fiches Noël au code, non publiées (404 tant que Romain ne les a pas générées/publiées) ; /, /coloriages/noel, /creer, /sitemap.xml en 200 ; cache Cloudflare vidé | |
+| 2026-11-30 | T-022 | pris | | | |

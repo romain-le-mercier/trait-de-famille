@@ -3,7 +3,7 @@ import { BoutonCreer } from "@/components/BoutonCreer";
 import { Card } from "@/components/ui/Card";
 import { BeforeAfter } from "@/components/BeforeAfter";
 import type { OrigineCreer } from "@/lib/analytics";
-import { formatPrice, PACKS } from "@/lib/pricing";
+import { formatPrice, LIGNE_CARTE_NOEL, PACKS } from "@/lib/pricing";
 
 /**
  * L'accroche des pages de bibliothèque.
@@ -37,6 +37,9 @@ export function EtSiCetaitToi({
             trait, prêt à imprimer en A4. L&apos;aperçu est gratuit, tu ne paies
             que si le dessin te plaît — {formatPrice(PACKS[0].amount)}.
           </p>
+          {theme === "noel" && (
+            <p className="mt-2 font-semibold">{LIGNE_CARTE_NOEL}</p>
+          )}
           <BoutonCreer
             origine={origine}
             theme={theme}

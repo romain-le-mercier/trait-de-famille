@@ -49,3 +49,12 @@ export function formatPrice(amountInCents: number): string {
 export function unitPrice(pack: Pack): string {
   return `${formatPrice(Math.round(pack.amount / pack.credits))} l'unité`;
 }
+
+/**
+ * Ce que l'offre promet en plus du coloriage, du 1er novembre au 6 janvier :
+ * le dessin acheté se télécharge aussi en carte à plier (`/merci`). Une seule
+ * phrase, posée par l'encart des fiches Noël, le bloc avant/après et `/creer` :
+ * la retirer ici la retire partout.
+ */
+export const LIGNE_CARTE_NOEL =
+  "Aussi en carte de Noël à plier, à colorier et à offrir.";

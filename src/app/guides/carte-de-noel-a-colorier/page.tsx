@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { cache } from "react";
 import Link from "next/link";
 import { GuideArticle } from "@/components/guides/GuideArticle";
 import { getTheme, nomFichierImage } from "@/lib/coloriages/themes";
@@ -8,11 +9,43 @@ import { absoluteUrl } from "@/lib/site";
 
 const guide = getGuide("carte-de-noel-a-colorier")!;
 
-export const metadata: Metadata = {
-  title: guide.title,
-  description: guide.description,
-  alternates: { canonical: `/guides/${guide.slug}` },
-};
+/**
+ * Les cartes de Noël publiées, dans l'ordre du thème. Un sujet encore en
+ * brouillon n'existe pas pour ce guide : ni vignette, ni nom, ni compte.
+ * Lu une fois par requête, pour la meta et pour la page.
+ */
+const cartesPubliees = cache(async () => {
+  // Base muette : l'erreur remonte (5xx), comme pour le hub et les fiches.
+  const publies = new Map(
+    (await listerPublies("noel")).map((d) => [d.slug, d.mime]),
+  );
+  return (getTheme("noel")?.sujets ?? []).flatMap((sujet) => {
+    const mime = publies.get(sujet.slug);
+    if (mime === undefined) return [];
+    return [
+      {
+        slug: sujet.slug,
+        nom: nomCourt(sujet.titre),
+        href: `/coloriages/noel/${sujet.slug}`,
+        image: `/coloriages/image/${nomFichierImage(sujet.slug, mime)}`,
+      },
+    ];
+  });
+});
+
+/** La description du guide, avec le nombre de dessins réellement publiés. */
+function description(nombre: number): string {
+  return guide.description.replace("{nombre}", String(nombre));
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const cartes = await cartesPubliees();
+  return {
+    title: guide.title,
+    description: description(cartes.length),
+    alternates: { canonical: `/guides/${guide.slug}` },
+  };
+}
 
 // Les vignettes et les liens dépendent des dessins publiés, lus en base à
 // l'exécution : un dessin dépublié ne doit pas devenir un lien mort.
@@ -28,24 +61,7 @@ function nomCourt(titre: string): string {
 }
 
 export default async function Page() {
-  // Base muette : l'erreur remonte (5xx), comme pour le hub et les fiches.
-  const publies = new Map(
-    (await listerPublies())
-      .filter((d) => d.theme === "noel")
-      .map((d) => [d.slug, d.mime]),
-  );
-
-  const cartes = (getTheme("noel")?.sujets ?? []).map((sujet) => {
-    const mime = publies.get(sujet.slug);
-    return {
-      slug: sujet.slug,
-      nom: nomCourt(sujet.titre),
-      href: `/coloriages/noel/${sujet.slug}`,
-      lie: mime !== undefined,
-      image: mime ? `/coloriages/image/${nomFichierImage(sujet.slug, mime)}` : null,
-    };
-  });
-  const liees = cartes.filter((carte) => carte.lie);
+  const liees = await cartesPubliees();
 
   const itemList = {
     "@context": "https://schema.org",
@@ -61,7 +77,7 @@ export default async function Page() {
   };
 
   return (
-    <GuideArticle guide={guide}>
+    <GuideArticle guide={{ ...guide, description: description(liees.length) }}>
       <p>
         Une carte de vœux que l&apos;enfant colorie lui-même vaut toutes les
         cartes du commerce, surtout pour des grands-parents. Chacun des{" "}
@@ -134,38 +150,25 @@ export default async function Page() {
         grands enfants ; chaque fiche dit à partir de quel âge.
       </p>
       <ul className="!list-none !pl-0 grid gap-4 sm:grid-cols-3">
-        {cartes.map((carte) => {
-          const contenu = (
-            <>
-              {carte.image && (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={carte.image}
-                  alt={`${carte.nom} — carte de Noël à colorier`}
-                  loading="lazy"
-                  width={96}
-                  height={96}
-                  className="h-24 w-24 shrink-0 rounded-tile border-2 border-line bg-white object-contain"
-                />
-              )}
+        {liees.map((carte) => (
+          <li key={carte.slug} className="!mt-0">
+            <Link
+              href={carte.href}
+              className="flex flex-col items-start gap-2 hover:underline"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={carte.image}
+                alt={`${carte.nom} — carte de Noël à colorier`}
+                loading="lazy"
+                width={96}
+                height={96}
+                className="h-24 w-24 shrink-0 rounded-tile border-2 border-line bg-white object-contain"
+              />
               <span className="font-display font-bold text-ink">{carte.nom}</span>
-            </>
-          );
-          return (
-            <li key={carte.slug} className="!mt-0">
-              {carte.lie ? (
-                <Link
-                  href={carte.href}
-                  className="flex flex-col items-start gap-2 hover:underline"
-                >
-                  {contenu}
-                </Link>
-              ) : (
-                <div className="flex flex-col items-start gap-2">{contenu}</div>
-              )}
-            </li>
-          );
-        })}
+            </Link>
+          </li>
+        ))}
       </ul>
 
       <h2>Et pour patienter jusqu&apos;au 25</h2>

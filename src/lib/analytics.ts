@@ -37,7 +37,9 @@ type Evenement =
    * Un lien vers `/creer` cliqué (`origine`, et `theme` sur la bibliothèque).
    * Mesure ce qui fait entrer dans le tunnel, et depuis où.
    */
-  | "creer-clique";
+  | "creer-clique"
+  /** `/merci` : le coloriage acheté téléchargé en carte à plier. Sans donnée. */
+  | "carte-perso-telechargee";
 
 /** D'où part un clic vers `/creer`. Ensemble fermé : rien de libre ne sort. */
 export type OrigineCreer =
@@ -49,6 +51,8 @@ export type OrigineCreer =
   | "fiche-bas"
   /** Le hub d'un thème ou l'index de la bibliothèque. */
   | "hub-coloriage"
+  /** L'encart sous le pack d'un hub (T-021), distinct du bloc de bas de page. */
+  | "hub-encart"
   | "guide"
   | "header"
   | "accueil"

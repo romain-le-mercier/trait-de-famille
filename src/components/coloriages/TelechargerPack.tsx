@@ -79,15 +79,20 @@ export function TelechargerPack({
 
   return (
     <div className="flex flex-col items-center">
+      {/* Le libellé passe à la ligne sous 400 px : insécable, il faisait
+          déborder le hub à 390 px de large. */}
       <Button
         size="lg"
+        className="max-w-full text-center"
         onClick={() => void telecharger()}
         disabled={enCours !== null}
       >
-        <Download className="h-5 w-5" strokeWidth={2.2} />
-        {enCours !== null
-          ? `Préparation… ${enCours} / ${dessins.length}`
-          : `Télécharger les ${dessins.length} coloriages (PDF A4)`}
+        <Download className="h-5 w-5 shrink-0" strokeWidth={2.2} />
+        <span className="whitespace-normal">
+          {enCours !== null
+            ? `Préparation… ${enCours} / ${dessins.length}`
+            : `Télécharger les ${dessins.length} coloriages (PDF A4)`}
+        </span>
       </Button>
       {erreur && (
         <p role="alert" className="mt-2 text-sm font-semibold text-error">
@@ -99,7 +104,7 @@ export function TelechargerPack({
           <OffreCreer
             theme={theme}
             relance={telecharge}
-            origine="hub-coloriage"
+            origine="hub-encart"
           />
         </div>
       )}

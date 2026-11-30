@@ -3,7 +3,7 @@
 import { ArrowRight } from "lucide-react";
 import { BoutonCreer } from "@/components/BoutonCreer";
 import type { OrigineCreer } from "@/lib/analytics";
-import { formatPrice, PACKS } from "@/lib/pricing";
+import { formatPrice, LIGNE_CARTE_NOEL, PACKS } from "@/lib/pricing";
 
 /**
  * L'offre payante, posée juste sous les boutons de téléchargement.
@@ -49,6 +49,9 @@ export function OffreCreer({
             : `Envoie une photo, on la dessine au trait. Aperçu gratuit, puis ${prix} si le dessin te plaît.`}
         </p>
       </div>
+      {theme === "noel" && (
+        <p className="mt-1 text-sm font-semibold">{LIGNE_CARTE_NOEL}</p>
+      )}
       <BoutonCreer
         origine={relance ? "apres-telechargement" : origine}
         theme={theme}
