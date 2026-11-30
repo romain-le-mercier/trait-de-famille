@@ -11,6 +11,7 @@ import {
   ageConseille,
   getTheme,
   nomFichierImage,
+  type LienDansTexte,
 } from "@/lib/coloriages/themes";
 import type { DetailLevel } from "@/lib/lineart/types";
 import { listerPublies } from "@/lib/server/coloriages";
@@ -27,6 +28,18 @@ const THEMES_EN_PACK = new Set(["noel"]);
  */
 const AUTRES_THEMES: Record<string, string[]> = {
   noel: ["dinosaures", "animaux"],
+};
+
+/**
+ * Une phrase qui mène d'un hub à un guide de saison (pari T-020 : le guide
+ * hiver, lié depuis le hub animaux qui n'a pas de texte propre).
+ */
+const GUIDE_DE_SAISON: Record<string, { texte: string; lien: LienDansTexte }> = {
+  animaux: {
+    texte:
+      "En janvier et février, le manchot, l'ours, le renard, le loup, le hibou et les autres animaux du froid sont réunis avec le bonhomme de neige dans nos coloriages d'hiver.",
+    lien: { ancre: "coloriages d'hiver", href: "/guides/coloriages-d-hiver" },
+  },
 };
 
 export const dynamic = "force-dynamic";
@@ -107,6 +120,7 @@ export default async function ThemePage({ params }: Params) {
     .map((slug) => getTheme(slug))
     .filter((autre): autre is NonNullable<typeof autre> => !!autre);
 
+  const saison = GUIDE_DE_SAISON[theme.slug];
   const guide = theme.guide;
   const parAge = guide
     ? NIVEAUX.map((niveau) => ({
@@ -198,6 +212,12 @@ export default async function ThemePage({ params }: Params) {
           </Card>
         ))}
       </ul>
+
+      {saison && (
+        <p className="mx-auto mt-10 max-w-2xl text-center text-muted">
+          <TexteAvecLien texte={saison.texte} lien={saison.lien} />
+        </p>
+      )}
 
       {guide && (
         <div className="mt-14 grid gap-10 md:grid-cols-2">

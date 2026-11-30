@@ -97,6 +97,18 @@ export const GUIDES: Guide[] = [
     updated: "2026-11-16",
     readingMinutes: 4,
   },
+  {
+    slug: "coloriages-d-hiver",
+    title: "Coloriages d'hiver gratuits à imprimer",
+    heading: "Des coloriages d'hiver pour janvier et février",
+    description:
+      "Coloriages d'hiver gratuits à imprimer en PDF A4 : bonhomme de neige, bonnet, manchot, ours, renard, loup, hibou. Pour les mercredis et vacances d'hiver.",
+    excerpt:
+      "Le bonhomme de neige, le bonnet et les animaux du froid : de quoi colorier au chaud pendant les mercredis et les vacances d'hiver.",
+    // Date de mise en ligne : à aligner sur la MEP réelle si elle glisse.
+    updated: "2026-11-30",
+    readingMinutes: 4,
+  },
 ];
 
 export function getGuide(slug: string): Guide | undefined {

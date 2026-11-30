@@ -661,13 +661,17 @@ const NOEL: Sujet[] = [
     intro:
       "Un bonhomme de neige en trois boules, avec son écharpe, son chapeau et sa carotte en guise de nez. Presque tout reste blanc : l'enfant ne colorie que les accessoires, et le dessin est fini en dix minutes.",
     difficulte: "tout-petit",
-    reviseLe: "2026-11-15T21:45:03+01:00", // T-013
+    reviseLe: "2026-11-30T19:22:37+01:00", // T-020
     dessin:
       "Le bonhomme est fait de trois boules posées dans la neige, la plus grosse en bas. Il porte un chapeau haut-de-forme cerclé d'un ruban, une écharpe dont un pan retombe sur le ventre, et deux gros boutons. Ses yeux et sa bouche sont des ronds de charbon, son nez une carotte striée, et ses bras deux branches levées, comme s'il saluait.",
     colorier:
       "Les contours sont épais et très espacés : il n'y a presque rien à manquer, d'où l'âge annoncé, dès trois ans. Noir ou bleu nuit pour le chapeau, une couleur vive pour l'écharpe et le ruban, orange pour la carotte, marron pour les bras. Les boules peuvent rester blanches ou prendre une ombre bleu pâle sur les bords ; le fond vide se prête à un ciel bleu semé de flocons.",
     ideeNoel:
-      "Colorié puis découpé, il se colle sur une vitre et se voit depuis la rue. Les plus petits peuvent aussi coller du coton sur les boules au lieu de les colorier : une neige qu'on touche.",
+      "Colorié puis découpé, il se colle sur une vitre et se voit depuis la rue. Les plus petits peuvent aussi coller du coton sur les boules au lieu de les colorier : une neige qu'on touche. Après les fêtes, il reste de saison tout l'hiver, avec nos autres coloriages d'hiver.",
+    lienIdeeNoel: {
+      ancre: "coloriages d'hiver",
+      href: "/guides/coloriages-d-hiver",
+    },
   },
   {
     slug: "cadeau-de-noel",
@@ -927,6 +931,7 @@ export const THEMES: Theme[] = [
     excerpt:
       "Du chat de salon à la baleine : des dessins au trait, à imprimer et à colorier tout de suite.",
     sujets: ANIMAUX,
+    reviseLe: "2026-11-30T19:22:37+01:00", // T-020
   },
   {
     slug: "dinosaures",
@@ -950,7 +955,7 @@ export const THEMES: Theme[] = [
     excerpt:
       "Du sapin décoré au traîneau chargé de cadeaux : des dessins au trait pour patienter jusqu'au 25.",
     sujets: NOEL,
-    reviseLe: "2026-11-15T21:45:03+01:00", // T-013
+    reviseLe: "2026-11-30T19:22:37+01:00", // T-020
     guide: {
       parAge: {
         "tout-petit":
@@ -969,6 +974,7 @@ export const THEMES: Theme[] = [
           "Le sapin à remplir : affiché sur la porte de la chambre début décembre, il reçoit une boule coloriée chaque soir, comme un calendrier de l'Avent fait main.",
           "Des cartes de vœux : chaque fiche donne aussi le dessin en carte de Noël à colorier, à imprimer et plier en deux, l'intérieur libre pour un mot aux grands-parents.",
           "La table du réveillon : une feuille sous l'assiette de chaque enfant pour patienter jusqu'au dessert, la bûche coloriée en guise de menu, une chaussette marquée au prénom de chacun.",
+          "Après les fêtes : le bonhomme de neige, le bonnet et les animaux du froid restent de saison jusqu'en février, réunis dans les coloriages d'hiver.",
         ],
         liens: [
           {
@@ -978,6 +984,10 @@ export const THEMES: Theme[] = [
           {
             ancre: "carte de Noël à colorier",
             href: "/guides/carte-de-noel-a-colorier",
+          },
+          {
+            ancre: "les coloriages d'hiver",
+            href: "/guides/coloriages-d-hiver",
           },
         ],
       },
