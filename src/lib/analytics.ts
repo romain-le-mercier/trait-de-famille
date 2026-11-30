@@ -32,7 +32,27 @@ type Evenement =
   /** Bibliothèque : un coloriage gratuit téléchargé (`format`, `slug`). */
   | "coloriage-telecharge"
   /** Bibliothèque : un bouton de partage cliqué (`canal`, `slug`). */
-  | "coloriage-partage";
+  | "coloriage-partage"
+  /**
+   * Un lien vers `/creer` cliqué (`origine`, et `theme` sur la bibliothèque).
+   * Mesure ce qui fait entrer dans le tunnel, et depuis où.
+   */
+  | "creer-clique";
+
+/** D'où part un clic vers `/creer`. Ensemble fermé : rien de libre ne sort. */
+export type OrigineCreer =
+  /** Encart sous les boutons de téléchargement d'une fiche. */
+  | "fiche-encart"
+  /** Le même encart, une fois le téléchargement lancé (fiche ou pack du hub). */
+  | "apres-telechargement"
+  /** Le bloc avant/après en bas d'une fiche. */
+  | "fiche-bas"
+  /** Le hub d'un thème ou l'index de la bibliothèque. */
+  | "hub-coloriage"
+  | "guide"
+  | "header"
+  | "accueil"
+  | "autre";
 
 type Donnees = Record<string, string | number | boolean>;
 

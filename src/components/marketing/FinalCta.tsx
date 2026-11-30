@@ -1,6 +1,6 @@
 import { Palette } from "lucide-react";
-import { ButtonLink } from "@/components/ui/Button";
 import { Sparkle } from "@/components/illustrations/Scene";
+import { BoutonCreer } from "@/components/BoutonCreer";
 
 export function FinalCta() {
   return (
@@ -23,10 +23,10 @@ export function FinalCta() {
         <p className="mt-4 text-lg text-muted">
           L&apos;aperçu est gratuit. Tu ne paies que si le dessin te plaît.
         </p>
-        <ButtonLink href="/creer" size="lg" className="mt-8">
+        <BoutonCreer origine="accueil" size="lg" className="mt-8">
           <Palette className="h-5 w-5" strokeWidth={2.2} />
           Créer mon coloriage
-        </ButtonLink>
+        </BoutonCreer>
       </div>
     </section>
   );

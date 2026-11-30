@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Download, FileImage, Mail } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { OffreCreer } from "@/components/coloriages/OffreCreer";
 import { suivre } from "@/lib/analytics";
 import { downloadBlob, loadBitmap } from "@/lib/image";
 import { buildColoringCardPdf, buildColoringPdf } from "@/lib/pdf";
@@ -24,6 +25,7 @@ export function TelechargerColoriage({
   nomFichier,
   extension,
   carte = false,
+  offre,
 }: {
   /** Pour la mesure : quel coloriage de la bibliothèque est téléchargé. */
   slug: string;
@@ -33,8 +35,11 @@ export function TelechargerColoriage({
   extension: string;
   /** Propose aussi la carte à plier (thème Noël seulement). */
   carte?: boolean;
+  /** Pose l'offre `/creer` sous les boutons, pour ce thème. */
+  offre?: { theme: string };
 }) {
   const [enCours, setEnCours] = useState<null | Format>(null);
+  const [telecharge, setTelecharge] = useState(false);
   const [erreur, setErreur] = useState<string | null>(null);
 
   const telecharger = async (format: Format) => {
@@ -43,6 +48,7 @@ export function TelechargerColoriage({
       format: format === "image" ? extension : format,
       slug,
     });
+    setTelecharge(true);
     setEnCours(format);
     setErreur(null);
     try {
@@ -106,6 +112,15 @@ export function TelechargerColoriage({
         <p role="alert" className="mt-2 text-sm font-semibold text-error">
           {erreur}
         </p>
+      )}
+      {offre && (
+        <div className="mt-3">
+          <OffreCreer
+            theme={offre.theme}
+            relance={telecharge}
+            origine="fiche-encart"
+          />
+        </div>
       )}
     </div>
   );

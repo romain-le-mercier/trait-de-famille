@@ -3,9 +3,9 @@
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Eye, Palette, Printer, Sparkles, WalletMinimal } from "lucide-react";
-import { ButtonLink } from "@/components/ui/Button";
 import { Scene } from "@/components/illustrations/Scene";
 import { Scribble } from "@/components/ui/Card";
+import { BoutonCreer } from "@/components/BoutonCreer";
 
 const REASSURANCES = [
   { icon: Eye, label: "Aperçu gratuit" },
@@ -73,10 +73,10 @@ export function Hero({ noel }: { noel?: ReactNode }) {
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
-            <ButtonLink href="/creer" size="lg">
+            <BoutonCreer origine="accueil" size="lg">
               <Palette className="h-5 w-5" strokeWidth={2.2} />
               Créer mon coloriage
-            </ButtonLink>
+            </BoutonCreer>
             <a
               href="#exemples"
               className="font-semibold text-grape underline decoration-2 underline-offset-4 hover:text-grape-dark"

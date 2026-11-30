@@ -4,10 +4,10 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, Palette, X } from "lucide-react";
-import { ButtonLink } from "@/components/ui/Button";
 import { AccountMenu, CreditsBadge } from "@/components/AccountMenu";
 import { cx } from "@/lib/cx";
 import { Logo } from "./Logo";
+import { BoutonCreer } from "@/components/BoutonCreer";
 
 /**
  * Quatre entrées, pas plus.
@@ -74,10 +74,10 @@ export function SiteHeader() {
           {/* Enveloppe volontaire : appliquer `hidden` directement sur le bouton
               entrerait en conflit avec son `inline-flex` de base. */}
           <span className="hidden xl:block">
-            <ButtonLink href="/creer" size="sm">
+            <BoutonCreer origine="header" size="sm">
               <Palette className="h-4 w-4" strokeWidth={2.2} />
               Créer
-            </ButtonLink>
+            </BoutonCreer>
           </span>
           <button
             type="button"
@@ -110,10 +110,10 @@ export function SiteHeader() {
               </li>
             ))}
           </ul>
-          <ButtonLink href="/creer" full className="mt-4" onClick={() => setOpen(false)}>
+          <BoutonCreer origine="header" full className="mt-4" onClick={() => setOpen(false)}>
             <Palette className="h-4 w-4" strokeWidth={2.2} />
             Créer mon coloriage
-          </ButtonLink>
+          </BoutonCreer>
         </nav>
       )}
     </header>

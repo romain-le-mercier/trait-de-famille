@@ -1,7 +1,7 @@
-import { ButtonLink } from "@/components/ui/Button";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { Scene } from "@/components/illustrations/Scene";
+import { BoutonCreer } from "@/components/BoutonCreer";
 
 export default function NotFound() {
   return (
@@ -16,9 +16,9 @@ export default function NotFound() {
           Elle n&apos;existe pas (ou plus). Reprenons depuis le début : une photo,
           un coloriage.
         </p>
-        <ButtonLink href="/creer" size="lg">
+        <BoutonCreer origine="autre" size="lg">
           Créer mon coloriage
-        </ButtonLink>
+        </BoutonCreer>
       </main>
       <SiteFooter />
     </div>

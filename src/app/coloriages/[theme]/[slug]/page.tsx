@@ -22,6 +22,7 @@ import {
   type FicheNoel,
   type FicheTheme,
 } from "@/lib/server/coloriages";
+import { cx } from "@/lib/cx";
 import { absoluteUrl, SITE_NAME } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
@@ -204,6 +205,9 @@ export default async function ColoriagePage({ params }: Params) {
     ],
   };
 
+  // L'offre `/creer` sous les téléchargements : thème Noël seulement (T-021).
+  const offre = theme.slug === "noel";
+
   return (
     <div className="mx-auto max-w-5xl">
       <script
@@ -226,7 +230,16 @@ export default async function ColoriagePage({ params }: Params) {
         <span className="font-semibold text-ink">{sujet.titre}</span>
       </nav>
 
-      <div className="grid gap-8 md:grid-cols-[1.2fr_1fr]">
+      {/* Avec l'offre, sur mobile, la colonne de droite se dissout (`contents`)
+          pour que le titre, les téléchargements et l'offre passent avant le
+          dessin : en A4 portrait, il ferait à lui seul plus d'un écran et
+          l'offre ne serait jamais vue. L'ordre du HTML ne change pas. */}
+      <div
+        className={cx(
+          "grid md:grid-cols-[1.2fr_1fr]",
+          offre ? "gap-6 md:gap-8" : "gap-8",
+        )}
+      >
         <div className="overflow-hidden rounded-card border-2 border-ink bg-white">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -238,29 +251,32 @@ export default async function ColoriagePage({ params }: Params) {
           />
         </div>
 
-        <div>
-          <h1 className="font-display text-3xl font-bold sm:text-4xl">
-            {sujet.titre}
-          </h1>
-          <div className="mt-3 flex flex-wrap gap-2">
-            <Badge tone="ink">{ageConseille(sujet.difficulte)}</Badge>
-            <Badge tone="success">Gratuit</Badge>
-            <Badge tone="grape">Format A4</Badge>
+        <div className={offre ? "contents md:block" : undefined}>
+          <div className={offre ? "order-first md:order-none" : undefined}>
+            <h1 className="font-display text-3xl font-bold sm:text-4xl">
+              {sujet.titre}
+            </h1>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <Badge tone="ink">{ageConseille(sujet.difficulte)}</Badge>
+              <Badge tone="success">Gratuit</Badge>
+              <Badge tone="grape">Format A4</Badge>
+            </div>
+
+            <p className="mt-4 text-muted">{sujet.intro}</p>
+
+            <div className="mt-6">
+              <TelechargerColoriage
+                slug={slug}
+                src={src}
+                nomFichier={fichier.replace(/\.[a-z]+$/, "")}
+                extension={fichier.replace(/^.*\./, "")}
+                carte={theme.slug === "noel"}
+                offre={offre ? { theme: theme.slug } : undefined}
+              />
+            </div>
           </div>
 
-          <p className="mt-4 text-muted">{sujet.intro}</p>
-
-          <div className="mt-6">
-            <TelechargerColoriage
-              slug={slug}
-              src={src}
-              nomFichier={fichier.replace(/\.[a-z]+$/, "")}
-              extension={fichier.replace(/^.*\./, "")}
-              carte={theme.slug === "noel"}
-            />
-          </div>
-
-          <div className="mt-4">
+          <div className={offre ? "md:mt-4" : "mt-4"}>
             <PartagerColoriage
               slug={slug}
               titre={sujet.titre}
@@ -269,7 +285,10 @@ export default async function ColoriagePage({ params }: Params) {
             />
           </div>
 
-          <Card tone="soft" className="mt-6 bg-paper p-4">
+          <Card
+            tone="soft"
+            className={cx("bg-paper p-4", offre ? "md:mt-6" : "mt-6")}
+          >
             <h2 className="flex items-center gap-2 font-display font-bold">
               <Printer className="h-4 w-4 text-grape" strokeWidth={2} />
               Conseils d&apos;impression
@@ -382,7 +401,7 @@ export default async function ColoriagePage({ params }: Params) {
       )}
 
       <div className="mt-14">
-        <EtSiCetaitToi />
+        <EtSiCetaitToi origine="fiche-bas" theme={theme.slug} />
       </div>
     </div>
   );

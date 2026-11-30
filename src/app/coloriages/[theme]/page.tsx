@@ -163,10 +163,11 @@ export default async function ThemePage({ params }: Params) {
       />
 
       {THEMES_EN_PACK.has(theme.slug) && (
-        <div className="mb-8 flex justify-center">
+        <div className="mx-auto mb-8 max-w-xl">
           <TelechargerPack
             theme={theme.slug}
             nomFichier={`coloriages-${theme.slug}-a-imprimer`}
+            offre={theme.slug === "noel"}
             dessins={sujets.map((sujet) => ({
               src: `/coloriages/image/${sujet.fichier}`,
               titre: sujet.titre,
@@ -268,7 +269,7 @@ export default async function ThemePage({ params }: Params) {
       )}
 
       <div className="mt-12">
-        <EtSiCetaitToi />
+        <EtSiCetaitToi origine="hub-coloriage" theme={theme.slug} />
       </div>
     </div>
   );

@@ -100,7 +100,7 @@ export default async function ColoriagesPage() {
       </Card>
 
       <div className="mt-10">
-        <EtSiCetaitToi />
+        <EtSiCetaitToi origine="hub-coloriage" />
       </div>
     </div>
   );

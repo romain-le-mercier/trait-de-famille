@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { ButtonLink } from "@/components/ui/Button";
 import { FAQ_ITEMS } from "@/components/marketing/Faq";
 import { Accordion } from "@/components/ui/Accordion";
+import { BoutonCreer } from "@/components/BoutonCreer";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -22,9 +22,9 @@ export default function ContactPage() {
       <div className="mt-6">
         <Accordion items={FAQ_ITEMS} />
       </div>
-      <ButtonLink href="/creer" className="mt-8">
+      <BoutonCreer origine="autre" className="mt-8">
         Créer mon coloriage
-      </ButtonLink>
+      </BoutonCreer>
     </>
   );
 }

@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowLeft, Palette } from "lucide-react";
-import { ButtonLink } from "@/components/ui/Button";
 import { dateFormat, type Guide } from "@/lib/guides";
 import { absoluteUrl, SITE_NAME } from "@/lib/site";
+import { BoutonCreer } from "@/components/BoutonCreer";
 
 /**
  * Habillage commun des guides : titre, date de révision, styles de texte,
@@ -62,10 +62,10 @@ export function GuideArticle({
           <p className="mt-2 text-muted">
             L&apos;aperçu est gratuit : tu vois le dessin avant de décider.
           </p>
-          <ButtonLink href="/creer" size="lg" className="mt-5">
+          <BoutonCreer origine="guide" size="lg" className="mt-5">
             <Palette className="h-5 w-5" strokeWidth={2.2} />
             Créer mon coloriage
-          </ButtonLink>
+          </BoutonCreer>
         </aside>
       </article>
 

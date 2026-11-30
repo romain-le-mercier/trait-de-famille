@@ -22,6 +22,7 @@ import { downloadBlob, loadBitmap, slugDate } from "@/lib/image";
 import { buildColoringPdf } from "@/lib/pdf";
 import { useAccount, useAppStore, useHydrated } from "@/lib/store";
 import { getArtworkHd, getArtworkThumb } from "@/lib/storage";
+import { BoutonCreer } from "@/components/BoutonCreer";
 
 type Status = "working" | "ready" | "credits-only" | "error";
 
@@ -204,10 +205,10 @@ export function SuccessFlow() {
               {message}
             </p>
           )}
-          <ButtonLink href="/creer" size="lg" className="mt-6">
+          <BoutonCreer origine="autre" size="lg" className="mt-6">
             <Palette className="h-5 w-5" strokeWidth={2.2} />
             Créer mon coloriage
-          </ButtonLink>
+          </BoutonCreer>
           <Link
             href="/mes-coloriages"
             className="mt-4 block text-sm font-semibold text-grape underline decoration-2 underline-offset-4"
@@ -299,10 +300,10 @@ export function SuccessFlow() {
             <p className="mt-1 flex-1 text-sm text-muted">
               Les packs reviennent moins cher — et les crédits n&apos;expirent pas.
             </p>
-            <ButtonLink href="/creer" full className="mt-4">
+            <BoutonCreer origine="autre" full className="mt-4">
               <Palette className="h-4 w-4" strokeWidth={2.2} />
               Créer un autre coloriage
-            </ButtonLink>
+            </BoutonCreer>
           </Card>
 
           <Card className="flex flex-col p-5">

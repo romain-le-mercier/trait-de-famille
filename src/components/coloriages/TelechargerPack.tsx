@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Download } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { OffreCreer } from "@/components/coloriages/OffreCreer";
 import { suivre } from "@/lib/analytics";
 import { downloadBlob, loadBitmap } from "@/lib/image";
 import { buildColoringPackPdf } from "@/lib/pdf";
@@ -22,19 +23,24 @@ export function TelechargerPack({
   theme,
   dessins,
   nomFichier,
+  offre = false,
 }: {
   /** Pour la mesure : quel thème est téléchargé en pack. */
   theme: string;
   /** Dans l'ordre de la grille. */
   dessins: { src: string; titre: string }[];
   nomFichier: string;
+  /** Pose l'offre `/creer` sous le bouton. */
+  offre?: boolean;
 }) {
   const [enCours, setEnCours] = useState<number | null>(null);
+  const [telecharge, setTelecharge] = useState(false);
   const [erreur, setErreur] = useState<string | null>(null);
 
   const telecharger = async () => {
     // Compté au clic, comme le bouton d'une fiche : c'est l'intention qu'on mesure.
     suivre("coloriage-telecharge", { format: "pack", slug: theme });
+    setTelecharge(true);
     setEnCours(0);
     setErreur(null);
     // Renseigné seulement quand c'est une image qui manque : une panne de
@@ -71,7 +77,7 @@ export function TelechargerPack({
   };
 
   return (
-    <div>
+    <div className="flex flex-col items-center">
       <Button
         size="lg"
         onClick={() => void telecharger()}
@@ -86,6 +92,15 @@ export function TelechargerPack({
         <p role="alert" className="mt-2 text-sm font-semibold text-error">
           {erreur}
         </p>
+      )}
+      {offre && (
+        <div className="mt-3 w-full">
+          <OffreCreer
+            theme={theme}
+            relance={telecharge}
+            origine="hub-coloriage"
+          />
+        </div>
       )}
     </div>
   );

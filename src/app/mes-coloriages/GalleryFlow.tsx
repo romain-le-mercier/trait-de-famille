@@ -20,6 +20,7 @@ import { DETAIL_LABELS, STROKE_LABELS } from "@/lib/lineart/types";
 import { buildColoringPdf } from "@/lib/pdf";
 import { useAccount, useAppStore, useHydrated } from "@/lib/store";
 import { getArtworkHd, getArtworkThumb } from "@/lib/storage";
+import { BoutonCreer } from "@/components/BoutonCreer";
 
 const dateFormat = new Intl.DateTimeFormat("fr-FR", {
   day: "numeric",
@@ -162,10 +163,10 @@ export function GalleryFlow() {
             <Coins className="h-4 w-4" strokeWidth={2.2} />
             Acheter des crédits
           </ButtonLink>
-          <ButtonLink href="/creer">
+          <BoutonCreer origine="autre">
             <Palette className="h-4 w-4" strokeWidth={2.2} />
             Nouveau coloriage
-          </ButtonLink>
+          </BoutonCreer>
         </div>
       </div>
 
@@ -199,10 +200,10 @@ export function GalleryFlow() {
           <p className="font-display text-xl font-semibold">
             Pas encore de coloriage. Ajoute ta première photo !
           </p>
-          <ButtonLink href="/creer" size="lg">
+          <BoutonCreer origine="autre" size="lg">
             <Palette className="h-5 w-5" strokeWidth={2.2} />
             Créer mon coloriage
-          </ButtonLink>
+          </BoutonCreer>
         </Card>
       ) : (
         <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
