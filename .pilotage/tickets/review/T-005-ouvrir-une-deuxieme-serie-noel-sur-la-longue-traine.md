@@ -107,4 +107,18 @@ Revue adversariale du 2026-11-30 (niveau léger, reviewer-seo seul) : 4 défauts
 
 ## Validation PM
 
-*(rempli au passage en done/ ou au renvoi en todo/)*
+**VALIDÉ** le 2026-11-30 par /valider (agent valideur). Reste en `review/` : passage en `done/`, merge, push et MEP au chef d'orchestre.
+
+Critères rejoués :
+- [atteint] `themes.ts` : 21 sujets `noel` ; `grep | sort | uniq -d` sur slug, titre, intro, titreRecherche, descriptionRecherche : sorties vides ; `tsc --noEmit` passe (eslint non relancé).
+- [atteint] Aucun slug existant ne change : `git diff main...ticket/T-005 -- src` sans ligne retirée ; 9 slugs nouveaux.
+- [NON VÉRIFIABLE] `/admin/coloriages` liste les nouveaux sujets en brouillon en prod : admin protégé, MEP non faite.
+- [NON VÉRIFIABLE] Sitemap ≥ 20 URL `/coloriages/noel/`, 200 avec title et meta uniques : dépend de la publication par Romain ; `curl -sI …/coloriages/noel/mandala-de-noel` → 404 aujourd'hui, comme annoncé.
+
+Périmètre respecté : `themes.ts` (+102/−0), le ticket, `journal.md`.
+
+Réserves du valideur :
+- Les deux critères ouverts ne se rejouent qu'après la MEP puis la publication par Romain. Il faudra les rejouer en ligne à ce moment-là.
+- La revue n'a été faite qu'au niveau léger, avec un seul reviewer. Ce choix est déclaré dans le ticket.
+- Le dev a signalé un défaut hérité : `/guides/carte-de-noel-a-colorier` listera 9 noms sans lien entre la MEP et la publication. Le même guide affiche « 12 dessins » en dur (`src/lib/guides.ts:94-96`). Je n'ai pas relu ce fichier. Un ticket PM est à écrire. Le dev conseille d'enchaîner la MEP et la génération des dessins le même jour.
+- L'ambiguïté « étoile de Noël » (l'étoile du sapin ou la plante) est signalée au dev et reste à trancher par Romain avant la génération.
