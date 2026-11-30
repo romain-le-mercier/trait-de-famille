@@ -830,7 +830,7 @@ const NOEL: Sujet[] = [
   {
     slug: "lettre-au-pere-noel",
     nom: "une feuille de lettre encadrée d'une frise de houx, de sucres d'orge et d'étoiles, le Père Noël qui sourit dans le coin du haut, de grandes lignes horizontales vides au centre pour écrire",
-    titre: "Lettre au Père Noël à colorier et à imprimer",
+    titre: "Lettre au Père Noël à colorier",
     titreRecherche: "Lettre au Père Noël à colorier, gratuite à imprimer",
     descriptionRecherche:
       "Lettre au Père Noël gratuite en PDF A4 : une frise de houx, de sucres d'orge et d'étoiles à colorier, et de grandes lignes pour écrire sa liste. Dès 3 ans.",
@@ -862,7 +862,7 @@ const NOEL: Sujet[] = [
   },
   {
     slug: "ange-de-noel",
-    nom: "un ange de Noël debout, grandes ailes déployées, longue robe, auréole au-dessus de la tête, tenant une petite étoile entre ses mains",
+    nom: "un ange de Noël debout, grandes ailes de plumes déployées, longue robe, auréole au-dessus de la tête, tenant une petite étoile entre ses mains",
     titre: "Coloriage ange de Noël à imprimer",
     titreRecherche: "Coloriage ange de Noël gratuit à imprimer · Trait de Famille",
     descriptionRecherche:
