@@ -106,3 +106,20 @@ Ce que le PM ne voit pas :
 ## Validation PM
 
 *(rempli par pm-lead au passage en done/ ou au renvoi en todo/)*
+
+**VALIDÉ** le 2026-11-30 par /valider (agent valideur). Reste en `review/` : passage en `done/`, merge, push et MEP au chef d'orchestre.
+
+Critères rejoués :
+- 200, 1 `<h1`, 10 à 12 liens fiches : atteint par lecture (11 entrées distinctes dans `DESSINS`, 1 `<h1` dans `GuideArticle.tsx`) ; rendu complet non rejoué faute de base locale.
+- Cibles en 200, aucune fiche interdite : atteint. À l'origine (`--resolve` 51.210.6.44), pingouin, ours, renard, hibou en 200 ; via Cloudflare 7 en 200 d'emblée, renard et hibou 403 puis 200, pingouin et ours 403 deux fois (Cloudflare, pas l'origine). Aucun des 10 mots interdits dans les slugs.
+- Phrases distinctes, pas de « Noël » dans l'intro : atteint (`grep -ci noël` = 0 sur intro et « Comment s'en servir »).
+- Sitemap +1 : atteint par lecture (`sitemap.ts` dérive de `GUIDES`, lastmod 2026-11-30) ; décompte 97 → 98 non rejoué.
+- Trois liens (hub animaux, fiche bonhomme, hub Noël) : atteint (diff).
+- Title 57 car., meta 153 car. : atteint ; `tsc --noEmit` 0, `eslint .` 0 ; `next build` non rejoué.
+- Rejeu à l'origine après MEP avant le 2026-12-15 : NON VÉRIFIABLE (MEP non faite).
+
+Réserves du valideur (recopiées) :
+- `updated: "2026-11-30"` est écrit en dur. Si la MEP glisse, il faut l'aligner dessus (lastmod, datePublished).
+- Le pied de page lie les 3 guides les plus récents. Le nouveau en fait sortir `anniversaire-enfant-coloriage`, qui perd son lien depuis ~90 pages. C'est au PM de trancher.
+- Les 403 intermittents de Cloudflare sur des fiches existantes sont à surveiller à la MEP, car ils gêneraient le crawl.
+- Les vignettes ne sont pas vérifiées. Les noms de fichier suivent la convention déjà utilisée par T-016.
