@@ -813,6 +813,108 @@ const NOEL: Sujet[] = [
     ideeNoel:
       "Le revers vide attend un prénom : une chaussette par enfant, accrochée au manteau de la cheminée ou à la porte de la chambre, et chacun reconnaît la sienne le matin de Noël.",
   },
+  // T-005 : deuxième série, sur la longue traîne (sujet rare, âge, usage précis).
+  // Partie avec l'`intro` seule : « dessin », « colorier » et « ideeNoel »
+  // s'écrivent d'après l'image publiée, par un ticket séparé.
+  {
+    slug: "lutin-farceur-de-noel",
+    nom: "un lutin farceur assis au bord d'une étagère, jambes pendantes, bonnet pointu, grand sourire malicieux, un rouleau de papier toilette déroulé à côté de lui",
+    titre: "Coloriage lutin farceur à imprimer",
+    titreRecherche: "Coloriage lutin farceur de Noël gratuit à imprimer",
+    descriptionRecherche:
+      "Coloriage gratuit du lutin farceur en PDF A4 : assis sur une étagère, sourire malicieux, un rouleau de papier toilette déroulé à côté. Dès 5 ans.",
+    intro:
+      "Le lutin farceur assis au bord d'une étagère, les jambes dans le vide, à côté du rouleau de papier toilette qu'il vient de dérouler. Le dessin qui va avec ses bêtises de décembre.",
+    difficulte: "enfant",
+  },
+  {
+    slug: "lettre-au-pere-noel",
+    nom: "une feuille de lettre encadrée d'une frise de houx, de sucres d'orge et d'étoiles, le Père Noël qui sourit dans le coin du haut, de grandes lignes horizontales vides au centre pour écrire",
+    titre: "Lettre au Père Noël à colorier et à imprimer",
+    titreRecherche: "Lettre au Père Noël à colorier, gratuite à imprimer",
+    descriptionRecherche:
+      "Lettre au Père Noël gratuite en PDF A4 : une frise de houx, de sucres d'orge et d'étoiles à colorier, et de grandes lignes pour écrire sa liste. Dès 3 ans.",
+    intro:
+      "Une feuille de lettre bordée d'une frise de houx, de sucres d'orge et d'étoiles, le Père Noël dans le coin du haut. Le centre est fait de grandes lignes vides : on colorie le cadre, on écrit sa liste au milieu.",
+    difficulte: "tout-petit",
+  },
+  {
+    slug: "mandala-de-noel",
+    nom: "un mandala de Noël circulaire et symétrique, fait de flocons, de petits sapins, de boules et d'étoiles disposés en anneaux autour d'une étoile centrale",
+    titre: "Coloriage mandala de Noël à imprimer",
+    titreRecherche: "Coloriage mandala de Noël gratuit à imprimer · Trait de Famille",
+    descriptionRecherche:
+      "Coloriage gratuit d'un mandala de Noël en PDF A4 : flocons, sapins, boules et étoiles en anneaux autour d'une étoile. Pour les grands, dès 8 ans.",
+    intro:
+      "Un mandala rond où flocons, petits sapins, boules et étoiles tournent en anneaux autour d'une étoile centrale. Les motifs se répètent : on choisit une couleur par anneau, et le dessin se colorie en plusieurs soirées.",
+    difficulte: "ado",
+  },
+  {
+    slug: "etoile-de-noel",
+    nom: "une grande étoile de Noël à cinq branches, bordée d'un double contour, entourée de petites étoiles et de points brillants",
+    titre: "Coloriage étoile de Noël à imprimer",
+    titreRecherche: "Coloriage étoile de Noël gratuit à imprimer · Trait de Famille",
+    descriptionRecherche:
+      "Coloriage gratuit d'une étoile de Noël en PDF A4 : une grande étoile à cinq branches entourée de petites étoiles. Grandes zones, dès 3 ans.",
+    intro:
+      "Une grande étoile à cinq branches au double contour, entourée de petites étoiles et de points qui brillent. Une seule grande forme : un premier coloriage de Noël, et une étoile à découper pour le haut du sapin.",
+    difficulte: "tout-petit",
+  },
+  {
+    slug: "ange-de-noel",
+    nom: "un ange de Noël debout, grandes ailes déployées, longue robe, auréole au-dessus de la tête, tenant une petite étoile entre ses mains",
+    titre: "Coloriage ange de Noël à imprimer",
+    titreRecherche: "Coloriage ange de Noël gratuit à imprimer · Trait de Famille",
+    descriptionRecherche:
+      "Coloriage gratuit d'un ange de Noël en PDF A4 : grandes ailes ouvertes, longue robe, auréole et une petite étoile entre les mains. Dès 5 ans.",
+    intro:
+      "Un ange debout, les ailes grandes ouvertes, l'auréole au-dessus de la tête et une petite étoile entre les mains. La robe est une grande zone, les plumes des ailes demandent un feutre plus fin.",
+    difficulte: "enfant",
+  },
+  {
+    slug: "pere-noel-maternelle",
+    nom: "le Père Noël en gros plan, la tête et le haut du corps seulement, qui fait coucou de la main, bonnet à pompon, barbe ronde, contours très épais et très peu de détails",
+    titre: "Coloriage Père Noël facile pour la maternelle",
+    titreRecherche: "Coloriage Père Noël facile maternelle, gratuit à imprimer",
+    descriptionRecherche:
+      "Coloriage gratuit d'un Père Noël facile pour la maternelle, en PDF A4 : en gros plan, il fait coucou. Contours très épais, très peu de détails, dès 3 ans.",
+    intro:
+      "Le Père Noël en gros plan, qui fait coucou de la main sous son bonnet à pompon. Contours très épais, presque pas de détails : de quoi le colorier seul en petite ou moyenne section.",
+    difficulte: "tout-petit",
+  },
+  {
+    slug: "sapin-de-noel-facile",
+    nom: "un sapin de Noël très simple fait de trois triangles empilés, une grosse étoile au sommet, cinq grosses boules rondes, un tronc carré, contours très épais",
+    titre: "Coloriage sapin de Noël facile pour 3 ans",
+    titreRecherche: "Coloriage sapin de Noël facile 3 ans, gratuit à imprimer",
+    descriptionRecherche:
+      "Coloriage gratuit d'un sapin de Noël facile pour 3 ans, en PDF A4 : trois triangles, une grosse étoile, cinq grosses boules. Contours très épais.",
+    intro:
+      "Un sapin en trois triangles empilés, une grosse étoile au sommet et cinq grosses boules rondes. Les contours sont très épais : à trois ans, on le colorie seul, avec des craies grasses.",
+    difficulte: "tout-petit",
+  },
+  {
+    slug: "creche-de-noel",
+    nom: "la crèche de Noël sous une étable en bois : Marie, Joseph, l'enfant Jésus couché dans la mangeoire, un bœuf et un âne, une étoile au-dessus du toit",
+    titre: "Coloriage crèche de Noël à imprimer",
+    titreRecherche: "Coloriage crèche de Noël gratuit à imprimer · Trait de Famille",
+    descriptionRecherche:
+      "Coloriage gratuit de la crèche de Noël en PDF A4 : Marie, Joseph, l'enfant Jésus dans la mangeoire, le bœuf et l'âne sous l'étable. Dès 5 ans.",
+    intro:
+      "La crèche sous son étable en bois : Marie, Joseph, l'enfant Jésus dans la mangeoire, le bœuf et l'âne, et l'étoile au-dessus du toit. Toute la scène tient sur une page, à colorier personnage par personnage.",
+    difficulte: "enfant",
+  },
+  {
+    slug: "pain-d-epices-de-noel",
+    nom: "un bonhomme en pain d'épices souriant, bras écartés, glaçage en zigzags aux poignets et aux chevilles, trois boutons en bonbons, un nœud papillon",
+    titre: "Coloriage bonhomme pain d'épices à imprimer",
+    titreRecherche: "Coloriage bonhomme pain d'épices gratuit à imprimer",
+    descriptionRecherche:
+      "Coloriage gratuit d'un bonhomme pain d'épices en PDF A4 : bras écartés, glaçage en zigzags, boutons en bonbons et nœud papillon. Dès 3 ans.",
+    intro:
+      "Un bonhomme en pain d'épices, bras écartés, le glaçage en zigzags aux poignets et aux chevilles, trois bonbons pour boutons. Un seul brun pour le biscuit, et toutes les couleurs pour les bonbons.",
+    difficulte: "tout-petit",
+  },
 ];
 
 export const THEMES: Theme[] = [
