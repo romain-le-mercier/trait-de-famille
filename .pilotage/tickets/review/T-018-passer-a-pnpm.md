@@ -76,3 +76,19 @@ Revue adversariale du 2026-11-30 (niveau léger, reviewer-fiabilite, 2 tours) : 
 ## Validation PM
 
 
+**VALIDÉ** le 2026-11-30 par /valider (agent valideur, sur clone propre de `ticket/T-018` à 88d8073). Reste en `review/` : passage en `done/`, merge, push et MEP reviennent au chef d'orchestre.
+
+Critères rejoués :
+- [atteint] `package-lock.json` supprimé, `pnpm-lock.yaml` versionné, `packageManager` = `pnpm@12.23.0+sha512…`, `engines.pnpm` 12.23.0, `allowBuilds` versionné (sharp, unrs-resolver true ; core-js false).
+- [atteint] `pnpm install --frozen-lockfile` sur clone propre : exit 0, « Done in 805ms using pnpm v12.23.0 », aucune question ni « Ignored build scripts » bloquant.
+- [atteint] `pnpm typecheck` 0, `pnpm lint` 0, `pnpm build` 0, First Load JS shared 103 kB (pas de script de test). État avant npm et comparaison des 446 versions non rejoués.
+- [atteint] `node_modules/.pnpm` présent (371 entrées), 544M apparents ; les 31M propres non rejoués.
+- [atteint] Plus de consigne `npm ci/install/run` active (grep élargi `npx`, `.json`, `.mjs`, `.example`, hors `tickets/done`).
+- [non vérifiable] Critère du chef à la MEP (déploiement, 200, RestartCount stable) : rien en ligne.
+
+Périmètre respecté (`.env.example`, `README.md`, `package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`, commentaire de `scripts/migrate.mjs`, ticket, journal).
+
+Réserves du valideur :
+- Railpack chez Coolify : sa version est inconnue. Le Retour dev le signale lui-même. À la MEP, il faut vérifier que le log affiche bien pnpm 12.23.0, puis un 200 et un RestartCount stable.
+- Les scripts `start` et `dev` appellent `pnpm migrate`, donc pnpm doit être présent au runtime.
+- Dans la preuve du ticket, la formule « 31M propres » n'est pas rejouée de mon côté.
