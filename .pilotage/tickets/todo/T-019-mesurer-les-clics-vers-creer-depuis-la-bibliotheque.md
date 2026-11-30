@@ -1,5 +1,7 @@
 # T-019 — Mesurer les clics vers /creer depuis la bibliothèque, par origine
 
+> **Absorbé par T-021 le 2026-11-30** (chef d'orchestre) : l'événement `creer-clique` par origine y est posé. Ne pas prendre ce ticket ; à clore à la validation de T-021.
+
 | | |
 |---|---|
 | Projet | `trait-de-famille` |
