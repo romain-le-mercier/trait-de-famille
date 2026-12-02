@@ -91,3 +91,20 @@ Revue adversariale du 2026-12-02 (complet) : 18 défauts rapportés, 3 retenus e
 **Ce que le PM ne voit pas :** la page de confidentialité contenait déjà des « [à compléter] » (prestataire, mesure d'audience, contact, responsable) avant ce ticket : non touchés, à traiter avant de s'y fier. `pnpm build` dans le dépôt échoue en EACCES : `.next/` contient des fichiers appartenant à root (16/11), non supprimés ; builds faits dans une copie.
 
 ## Validation PM
+
+**VALIDÉ** le 2026-12-02 par /valider (agent valideur), sur aafff12. Reste en review/ : done/, merge, push et MEP au chef d'orchestre.
+
+Critères rejoués :
+- [atteint] Sans DSN : `pnpm test` 15/15 verts ; `pnpm build` (export `git archive` de la branche, install --frozen-lockfile) exit 0, First Load JS shared 104 kB ; `tests/observability-sans-dsn.test.ts` dans la suite verte.
+- [atteint] Récepteur local : `tests/observability-recepteur.test.ts` passe (SDK réel contre `tests/recepteur.ts`), sans cookie, en-tête, query string, IP, photo ni URL signée. Bout en bout `next start` non rejoué.
+- [atteint] Sonde `démarrage` une fois au boot : test récepteur vert ; `demarrerServeur(Sentry)` appelé dans le seul runtime Node.
+- [atteint] DSN absent des logs (test qui espionne console/stdout/stderr) ; `/api/health` n'existe pas sur ce site.
+- [atteint] `/confidentialite` : section « Journal technique des erreurs », texte identique à la ligne du journal.
+- Périmètre respecté ; signalements identité/quota/déblocage déclarés dans « Retour dev ».
+
+Réserves du valideur (telles quelles) :
+- NON VÉRIFIABLE : la réception réelle dans GlitchTip et l'envoi depuis le navigateur dépendent du DSN posé à la MEP. Rien n'est en ligne. `NEXT_PUBLIC_GLITCHTIP_DSN` doit être une Build Variable Coolify suivie d'un rebuild, sinon le site reste muet.
+- La page de confidentialité contient déjà des « [à compléter] » qui précèdent ce ticket.
+- Le chunk Sentry côté navigateur pèse environ 153 kB gzip. Il est asynchrone et n'est chargé qu'avec un DSN.
+- Le SDK serveur se charge au boot même sans DSN, pour environ 50 Mo de mémoire.
+- `pnpm build` échoue dans le dépôt à cause de fichiers root dans `.next/` (EACCES), un problème d'environnement sans lien avec le code.
