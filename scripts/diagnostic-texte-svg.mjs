@@ -6,7 +6,8 @@
 //
 // 0,00 % ⇒ le texte ne s'est pas dessiné, sans erreur. Aucun réseau, aucune écriture.
 import sharp from "sharp";
-import { existsSync, readdirSync } from "node:fs";
+import { existsSync, readdirSync, realpathSync, statSync } from "node:fs";
+import { join } from "node:path";
 
 const L = 800;
 const H = 400;
@@ -28,14 +29,20 @@ for (let i = 0; i < data.length; i += info.channels) {
   if (data[i] < 250 || data[i + 1] < 250 || data[i + 2] < 250) colores += 1;
 }
 
-// Fichiers de police là où fontconfig les cherche par défaut, lus sur le disque.
-let polices = 0;
+// Fichiers de police réels (liens résolus et dédoublonnés) dans les dossiers par
+// défaut de fontconfig. Indicatif : c'est la mesure en pixels qui fait foi.
+const fichiers = new Set();
 for (const dir of ["/usr/share/fonts", "/usr/local/share/fonts"]) {
   if (!existsSync(dir)) continue;
   for (const f of readdirSync(dir, { recursive: true })) {
-    if (/\.(ttf|otf|ttc|pfb)$/i.test(String(f))) polices += 1;
+    if (!/\.(ttf|otf|ttc|pfb)$/i.test(String(f))) continue;
+    try {
+      const reel = realpathSync(join(dir, String(f)));
+      if (statSync(reel).isFile()) fichiers.add(reel);
+    } catch {}
   }
 }
+const polices = fichiers.size;
 
 console.log(
   JSON.stringify({

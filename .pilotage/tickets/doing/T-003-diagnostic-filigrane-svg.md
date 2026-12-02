@@ -52,51 +52,59 @@ Le filigrane mesuré sur l'aperçu servi est passé de 10,68 % de pixels filigra
 
 **2026-12-02 — fait (diagnostic). Couverture en production : non prouvée, et c'est écrit comme tel.**
 
-**Cause : l'image d'exécution de production ne contient aucun fichier de police.** Coolify construit le site avec
+**Cause : l'image d'exécution que Railpack produit pour ce dépôt ne contient aucun fichier de police.** Coolify construit le site avec
 **Railpack** (`coolify.js info` : `build_pack railpack`). Le plan Railpack de ce dépôt (`railpack plan .`, v0.44.0) pose
 le conteneur final sur `ghcr.io/railwayapp/railpack-runtime:mise-2026.11.12` (Debian 13 trixie) et n'y ajoute qu'un
 paquet apt, `libatomic1`. Cette image n'a ni `/usr/share/fonts`, ni `/etc/fonts`, ni `fc-list`. sharp 0.34.5 embarque
 sa propre libvips 8.17.3 + librsvg 2.61.2 + fontconfig, mais pas de police : sans aucun fichier de police, librsvg
-dessine le `<text>` à vide, ne lève aucune erreur, et sharp composite un calque transparent. Seule trace :
-`Fontconfig error: Cannot load default config file` sur stderr. Ni sharp, ni le code, ni une variable d'environnement
-n'y sont pour quelque chose : c'est l'image.
+dessine le `<text>` à vide, ne lève aucune erreur, et sharp composite un calque transparent. Le message
+`Fontconfig error: Cannot load default config file` sur stderr n'est **pas** une signature du défaut : il signale
+l'absence de `/etc/fonts`, et sort aussi quand une police est présente et que le texte rend (ligne 3 du tableau).
+Ni sharp, ni le code n'y sont pour quelque chose : c'est l'image. Aucune variable `RAILPACK_*` côté Coolify
+(`coolify.js envs`, 13 variables, noms seuls) : rien n'ajoute de paquet au plan.
 
 **Cas isolé** : `scripts/diagnostic-texte-svg.mjs` (un `<text>` seul composité par sharp sur fond blanc, même police
-demandée que le filigrane). Mêmes `node_modules`, Node 22 :
+demandée que le filigrane). Mêmes `node_modules`, Node 22. « Fichiers de police » = fichiers réels comptés par le
+script (liens résolus, dédoublonnés) — indicatif, c'est la colonne pixels qui fait foi :
 
 | Environnement | fichiers de police | pixels du texte |
 |---|---|---|
-| WSL local | 46 | **5,02 %** |
-| `railpack-runtime:mise-2026.11.12` + libatomic1 (= prod) | aucune | **0,00 %** + `Fontconfig error` |
+| WSL local | 32 | **5,02 %** |
+| `railpack-runtime:mise-2026.11.12` + libatomic1 (image du plan) | 0 | **0,00 %** |
 | idem + `/etc/fonts` seul (config, aucune police) | 0 | **0,00 %** |
-| idem + `/usr/share/fonts` seul (polices, sans config) | 46 | **5,02 %** |
-| idem + `fonts-dejavu-core` par apt | 8 (fc-list, 1er passage) | **5,02 %** |
+| idem + `/usr/share/fonts` seul (polices, sans config ; `Fontconfig error` affiché) | 32 | **5,02 %** |
+| idem + `fonts-dejavu-core` seul par apt (sans config ; `Fontconfig error` affiché) | 8 | **5,02 %** |
 
 Ce qui manque, c'est **un fichier de police**, pas la configuration fontconfig.
 
 **Le vrai `construireApercu` (filigrane.ts actuel) sur une page blanche 3508×2337**, aperçu 1400×933 : **41,72 %** en
-local, **30,41 %** dans l'image de prod reproduite, **41,72 %** dans cette image avec des polices. Ça recoupe les
-30,19 % (bandes seules, mesure locale du 13/09) et les « 41 % si le texte rend » de la ROADMAP. **Lecture : en
-production aujourd'hui, le mot ne se dessine toujours pas ; seules les bandes protègent.**
+local, **30,41 %** dans l'image du plan Railpack, **41,72 %** dans cette image avec des polices. Ça recoupe les
+30,19 % (bandes seules, mesure locale du 13/09) et les « 41 % si le texte rend » de la ROADMAP. **Lecture : si le
+conteneur en marche est bien cette image — tout l'indique, rien ne l'a observé —, le mot ne se dessine toujours pas
+en production et seules les bandes protègent.**
 
 **Couverture en production : NON PROUVÉE.** La mesurer exige de générer un aperçu en ligne (POST `/api/generate`,
 appel payant au modèle, quota consommé) : c'est une action en ligne qui écrit, interdite à cette session. 30,41 % est
-une simulation sur l'image de prod, pas une mesure en ligne. Contrôle à portée du chef sans rien écrire : après la
-prochaine génération réelle, `coolify.js logs trait-de-famille 2000 | grep -c Fontconfig` ≥ 1 confirme le même
-défaut sur le conteneur en marche (0 occurrence au 02/12 12:xx : aucun aperçu généré depuis le redémarrage de 11:58).
+une simulation sur l'image que construit le plan Railpack local (v0.44.0), pas une mesure en ligne : **la cause est
+reproduite sur cette image, elle n'a pas été observée dans le conteneur qui tourne** (cette session n'a pas d'accès
+au serveur). Contrôle à portée de qui a l'accès, sans rien écrire ni rien payer : après MEP de ce ticket,
+`docker exec <conteneur trait-de-famille> node scripts/diagnostic-texte-svg.mjs` → `"polices":0,"pixelsTexte":"0.00 %"`
+confirme ; avant MEP, `docker exec <conteneur> ls /usr/share/fonts /usr/local/share/fonts` (absents = même défaut).
+Ne pas se fier à `grep Fontconfig` dans les logs : ce message sort aussi quand le texte rend.
 
-**Le correctif à bandes (T-000) reste nécessaire.** Le texte ne rend pas en prod, aujourd'hui encore ; les bandes sont
+**Le correctif à bandes (T-000) reste nécessaire.** Le texte ne rend pas dans l'image de prod reproduite ; les bandes sont
 la seule chose qui protège l'aperçu (≈ 30 %), et elles ne dépendent d'aucune police — elles restent même si on
 restaure le texte. **Restaurer le texte** ne demande pas de code : installer une police dans l'image, p. ex. variable
 Coolify `RAILPACK_DEPLOY_APT_PACKAGES=fonts-dejavu-core` (geste console, hors périmètre, non fait) ; couverture
-attendue alors ≈ 41,7 %. Alternative sans console : embarquer un `.ttf` dans le dépôt et le déclarer à fontconfig —
-plus de code, à ne faire que sur ticket. Sans l'un ou l'autre, **tout texte ajouté à une image par sharp/SVG côté
+attendue alors ≈ 41,7 % (vérifié : `fonts-dejavu-core` seul suffit, ligne 4 du tableau). Alternative sans console :
+embarquer un `.ttf` dans le dépôt et le rendre visible de fontconfig — plus de code, à ne faire que sur ticket. Sans l'un ou l'autre, **tout texte ajouté à une image par sharp/SVG côté
 serveur sera vide en production** (carte de Noël, PDF, vignettes : à vérifier par qui y touche).
 
-**Différences d'environnement local / prod trouvées** : base Debian 13 trixie slim (prod) contre WSL avec 105 polices ;
+**Différences d'environnement local / prod trouvées** : base Debian 13 trixie slim (prod) contre WSL avec 32 fichiers de police (105 entrées `fc-list`) ;
 aucun paquet police ni fontconfig en prod ; Node 22 (`.nvmrc`) en prod, 24 en local ; même sharp/libvips/librsvg
 (prébuilts npm identiques). **Non établi** : le pack de build en septembre (Nixpacks ou Railpack) — les logs de build
-détaillés sont masqués par Coolify (83 lignes sur 107). La cause tient aujourd'hui quoi qu'il en soit.
+détaillés sont masqués par Coolify (83 lignes sur 107). La cause de la régression du 13/09 est donc **inférée**
+(même symptôme, même mécanisme), pas prouvée ; celle d'aujourd'hui est reproduite sur l'image du plan.
 
 **Ce qui s'est révélé faux dans le ticket** : la liste des candidats pensait à une bibliothèque de rendu différente ;
 c'est la même (prébuilts sharp identiques), seule la présence d'une police diffère. Le prérequis « ne se construit
