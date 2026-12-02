@@ -56,7 +56,15 @@ const REQUETE_DANS_URL = /((?:https?:\/\/|\/)[^\s"'<>?#]*)[?#][^\s"'<>]*/gi;
 const EMAIL = /[\p{L}\p{N}_.+-]+@[\p{L}\p{N}_-]+(?:\.[\p{L}\p{N}_-]+)*\.\p{L}{2,}\b/giu;
 
 /** Tout ce qui ressemble à une donnée envoyée par le visiteur, retiré d'un texte. */
+/**
+ * Au-delà, une chaîne est coupée avant les expressions régulières : certaines
+ * reparcourent le texte, et un chemin de 16 Ko figerait le serveur à chaque
+ * erreur. Un message plus long ne se lit de toute façon pas.
+ */
+const LONGUEUR_MAX = 2000;
+
 export function nettoyerChaine(texte: string): string {
+  if (texte.length > LONGUEUR_MAX) texte = `${texte.slice(0, LONGUEUR_MAX)}…[tronqué]`;
   // NFC : un accent décomposé (é = e + ◌́) n'est pas une lettre pour \p{L}.
   return texte
     .normalize("NFC")
@@ -227,6 +235,9 @@ export function optionsCommunes(dsn: string) {
     // Sans cible, le SDK ajoute `baggage` (clé publique, release) à tout appel
     // sortant : Stripe, Google, le moteur d'images n'ont pas à la recevoir.
     tracePropagationTargets: [],
+    // Les « client reports » comptent ce que le SDK a jeté, à chaque appel
+    // sortant : un envoi sans erreur, donc hors de ce que promet le journal.
+    sendClientReports: false,
     ignoreErrors: IGNOREES,
     denyUrls: URLS_REFUSEES,
     beforeSend: <E extends EvenementMinimal>(evenement: E) => nettoyerEvenement(evenement),

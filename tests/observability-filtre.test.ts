@@ -99,6 +99,16 @@ describe("fils HTTP du SDK et e-mails accentués", () => {
   });
 });
 
+describe("chaînes très longues", () => {
+  it("coupe avant les expressions régulières, sans figer le serveur", () => {
+    const debut = Date.now();
+    const propre = nettoyerChaine("/".repeat(64_000) + "a.".repeat(32_000));
+    expect(Date.now() - debut).toBeLessThan(200);
+    expect(propre.length).toBeLessThan(2100);
+    expect(propre.endsWith("…[tronqué]")).toBe(true);
+  });
+});
+
 describe("intégrations du navigateur", () => {
   it("retire la session par page vue et la mesure de navigation, garde le reste", () => {
     const noms = ["InboundFilters", "BrowserSession", "GlobalHandlers", "BrowserTracing", "Dedupe"];

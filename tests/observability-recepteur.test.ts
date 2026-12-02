@@ -129,7 +129,7 @@ describe("avec un récepteur local", () => {
     expect(brut).toContain('"zone":"generate"');
   });
 
-  it("des requêtes servies sans erreur n'envoient aucune session", async () => {
+  it("des requêtes servies sans erreur n'envoient ni session ni client report", async () => {
     const site = createServer((_req, res) => res.end("ok"));
     await new Promise<void>((ok) => site.listen(0, "127.0.0.1", ok));
     const { port } = site.address() as AddressInfo;
@@ -138,7 +138,7 @@ describe("avec un récepteur local", () => {
     // Le décompte des sessions part au flush (sinon toutes les 60 s).
     await Sentry.flush(5000);
     const sessions = recepteur.recues.flatMap((e) =>
-      e.elements.filter((x) => x.type === "sessions" || x.type === "session"),
+      e.elements.filter((x) => ["sessions", "session", "client_report"].includes(String(x.type))),
     );
     expect(JSON.stringify(sessions)).toBe("[]");
   });
