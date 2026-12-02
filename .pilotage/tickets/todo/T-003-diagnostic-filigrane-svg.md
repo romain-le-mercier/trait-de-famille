@@ -3,6 +3,7 @@
 | | |
 |---|---|
 | Projet | `trait-de-famille` |
+| Type | **mesure** (requalifié le 2026-12-02 par le chef : la condition de D-007 « rien à dissuader tant qu'aucun achat n'est possible » est tombée, Stripe vend depuis le 30/11, paiement-reussi 1 → ≥ 10 au 15/12). Rend lisible la couverture du filigrane de l'aperçu gratuit, jamais mesurée en production ; décide si l'aperçu gratuit dispense d'acheter (filigrane à renforcer ou non avant le pic du 15/12) |
 | Chantier roadmap | H0 — Offre payante en ligne / régression filigrane trouvée en production |
 | KPI visé | Aucun KPI chiffré (dissuasion de l'aperçu gratuit, pas un KPI suivi) |
 | Créé le | 2026-09-13 par pm-lead |
