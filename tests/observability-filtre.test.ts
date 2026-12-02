@@ -95,6 +95,7 @@ describe("fils HTTP du SDK et e-mails accentués", () => {
 
   it("retire une adresse e-mail accentuée en entier", () => {
     expect(nettoyerChaine("refusé pour élodie.martin@orange.fr")).toBe("refusé pour [filtré]");
+    expect(nettoyerChaine("contact@société.fr".normalize("NFD"))).toBe("[filtré]");
   });
 });
 

@@ -1,3 +1,5 @@
+import { createServer } from "node:http";
+import type { AddressInfo } from "node:net";
 import * as Sentry from "@sentry/nextjs";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { MESSAGE_DEMARRAGE, demarrerServeur } from "@/lib/observability";
@@ -18,6 +20,9 @@ const sorties: string[] = [];
 beforeAll(async () => {
   recepteur = await demarrerRecepteur();
   process.env.NEXT_PUBLIC_GLITCHTIP_DSN = `http://${CLE}@127.0.0.1:${recepteur.port}/1`;
+  // Sans release, le SDK jette les sessions de lui-même : le test des
+  // sessions ne prouverait rien. Coolify pose SOURCE_COMMIT en production.
+  process.env.SOURCE_COMMIT = "commit-de-test";
   // Tout ce que le processus imprime pendant le test, pour y chercher le DSN.
   for (const nom of ["log", "info", "warn", "error", "debug"] as const) {
     vi.spyOn(console, nom).mockImplementation((...args: unknown[]) => {
@@ -122,6 +127,20 @@ describe("avec un récepteur local", () => {
     // L'erreur reste lisible : on corrige ce qu'on peut lire.
     expect(brut).toContain("Le moteur a refusé");
     expect(brut).toContain('"zone":"generate"');
+  });
+
+  it("des requêtes servies sans erreur n'envoient aucune session", async () => {
+    const site = createServer((_req, res) => res.end("ok"));
+    await new Promise<void>((ok) => site.listen(0, "127.0.0.1", ok));
+    const { port } = site.address() as AddressInfo;
+    for (let i = 0; i < 3; i++) await (await fetch(`http://127.0.0.1:${port}/`)).text();
+    await new Promise<void>((ok) => site.close(() => ok()));
+    // Le décompte des sessions part au flush (sinon toutes les 60 s).
+    await Sentry.flush(5000);
+    const sessions = recepteur.recues.flatMap((e) =>
+      e.elements.filter((x) => x.type === "sessions" || x.type === "session"),
+    );
+    expect(JSON.stringify(sessions)).toBe("[]");
   });
 
   it("le DSN ne s'imprime nulle part (journaux, stdout, stderr)", () => {

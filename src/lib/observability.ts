@@ -57,7 +57,9 @@ const EMAIL = /[\p{L}\p{N}_.+-]+@[\p{L}\p{N}_-]+(?:\.[\p{L}\p{N}_-]+)*\.\p{L}{2,
 
 /** Tout ce qui ressemble à une donnée envoyée par le visiteur, retiré d'un texte. */
 export function nettoyerChaine(texte: string): string {
+  // NFC : un accent décomposé (é = e + ◌́) n'est pas une lettre pour \p{L}.
   return texte
+    .normalize("NFC")
     .replace(URI_DONNEES, FILTRE)
     .replace(BASE64_LONG, FILTRE)
     .replace(EMAIL, FILTRE)
@@ -235,8 +237,17 @@ export function optionsCommunes(dsn: string) {
 /** Le message de la sonde, cherché tel quel dans GlitchTip. */
 export const MESSAGE_DEMARRAGE = "démarrage";
 
+type Integration = { name: string };
 type SdkServeur = {
-  init(options: ReturnType<typeof optionsCommunes>): unknown;
+  init(
+    options: ReturnType<typeof optionsCommunes> & {
+      integrations: (defaut: Integration[]) => Integration[];
+    },
+  ): unknown;
+  httpIntegration(options: {
+    disableIncomingRequestSpans: boolean;
+    trackIncomingRequestsAsSessions: boolean;
+  }): Integration;
   captureMessage(message: string, contexte: { level: "info"; fingerprint: string[] }): string;
 };
 
@@ -257,7 +268,17 @@ export function demarrerServeur(sdk: SdkServeur, sonde = true): "inactif" | "act
   if (global[DRAPEAU]) return "déjà actif";
   global[DRAPEAU] = true;
 
-  sdk.init(optionsCommunes(dsn));
+  sdk.init({
+    ...optionsCommunes(dsn),
+    // @sentry/nextjs compte chaque requête entrante comme une « session » et
+    // en envoie le décompte toutes les minutes (Http), plus une session pour
+    // le processus lui-même (ProcessSession), erreur ou pas. Même règle que
+    // dans le navigateur : hors la sonde, rien ne part tant que rien ne plante.
+    integrations: (defaut: Integration[]) => [
+      ...defaut.filter((integration) => !["Http", "ProcessSession"].includes(integration.name)),
+      sdk.httpIntegration({ disableIncomingRequestSpans: true, trackIncomingRequestsAsSessions: false }),
+    ],
+  });
   console.log(
     `[observability] GlitchTip actif (environment=${process.env.NODE_ENV ?? "-"})`,
   );
