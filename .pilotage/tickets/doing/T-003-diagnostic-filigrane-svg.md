@@ -50,6 +50,58 @@ Le filigrane mesuré sur l'aperçu servi est passé de 10,68 % de pixels filigra
 
 *(rempli par le dev, en doing/ ou review/ — fait, partiellement fait, bloqué, abandonné ; ce qui s'est révélé faux dans le ticket ; ce que le PM ne peut pas voir)*
 
+**2026-12-02 — fait (diagnostic). Couverture en production : non prouvée, et c'est écrit comme tel.**
+
+**Cause : l'image d'exécution de production ne contient aucun fichier de police.** Coolify construit le site avec
+**Railpack** (`coolify.js info` : `build_pack railpack`). Le plan Railpack de ce dépôt (`railpack plan .`, v0.44.0) pose
+le conteneur final sur `ghcr.io/railwayapp/railpack-runtime:mise-2026.11.12` (Debian 13 trixie) et n'y ajoute qu'un
+paquet apt, `libatomic1`. Cette image n'a ni `/usr/share/fonts`, ni `/etc/fonts`, ni `fc-list`. sharp 0.34.5 embarque
+sa propre libvips 8.17.3 + librsvg 2.61.2 + fontconfig, mais pas de police : sans aucun fichier de police, librsvg
+dessine le `<text>` à vide, ne lève aucune erreur, et sharp composite un calque transparent. Seule trace :
+`Fontconfig error: Cannot load default config file` sur stderr. Ni sharp, ni le code, ni une variable d'environnement
+n'y sont pour quelque chose : c'est l'image.
+
+**Cas isolé** : `scripts/diagnostic-texte-svg.mjs` (un `<text>` seul composité par sharp sur fond blanc, même police
+demandée que le filigrane). Mêmes `node_modules`, Node 22 :
+
+| Environnement | polices | pixels du texte |
+|---|---|---|
+| WSL local | 105 (fc-list) | **5,02 %** |
+| `railpack-runtime:mise-2026.11.12` + libatomic1 (= prod) | aucune | **0,00 %** + `Fontconfig error` |
+| idem + `/etc/fonts` seul (config, aucune police) | 0 | **0,00 %** |
+| idem + `/usr/share/fonts` seul (polices, sans config) | DejaVu… | **5,02 %** |
+| idem + `fonts-dejavu-core` par apt | 8 | **5,02 %** |
+
+Ce qui manque, c'est **un fichier de police**, pas la configuration fontconfig.
+
+**Le vrai `construireApercu` (filigrane.ts actuel) sur une page blanche 3508×2337**, aperçu 1400×933 : **41,72 %** en
+local, **30,41 %** dans l'image de prod reproduite, **41,72 %** dans cette image avec des polices. Ça recoupe les
+30,19 % (bandes seules, mesure locale du 13/09) et les « 41 % si le texte rend » de la ROADMAP. **Lecture : en
+production aujourd'hui, le mot ne se dessine toujours pas ; seules les bandes protègent.**
+
+**Couverture en production : NON PROUVÉE.** La mesurer exige de générer un aperçu en ligne (POST `/api/generate`,
+appel payant au modèle, quota consommé) : c'est une action en ligne qui écrit, interdite à cette session. 30,41 % est
+une simulation sur l'image de prod, pas une mesure en ligne. Contrôle à portée du chef sans rien écrire : après la
+prochaine génération réelle, `coolify.js logs trait-de-famille 2000 | grep -c Fontconfig` ≥ 1 confirme le même
+défaut sur le conteneur en marche (0 occurrence au 02/12 12:xx : aucun aperçu généré depuis le redémarrage de 11:58).
+
+**Le correctif à bandes (T-000) reste nécessaire.** Le texte ne rend pas en prod, aujourd'hui encore ; les bandes sont
+la seule chose qui protège l'aperçu (≈ 30 %), et elles ne dépendent d'aucune police — elles restent même si on
+restaure le texte. **Restaurer le texte** ne demande pas de code : installer une police dans l'image, p. ex. variable
+Coolify `RAILPACK_DEPLOY_APT_PACKAGES=fonts-dejavu-core` (geste console, hors périmètre, non fait) ; couverture
+attendue alors ≈ 41,7 %. Alternative sans console : embarquer un `.ttf` dans le dépôt et le déclarer à fontconfig —
+plus de code, à ne faire que sur ticket. Sans l'un ou l'autre, **tout texte ajouté à une image par sharp/SVG côté
+serveur sera vide en production** (carte de Noël, PDF, vignettes : à vérifier par qui y touche).
+
+**Différences d'environnement local / prod trouvées** : base Debian 13 trixie slim (prod) contre WSL avec 105 polices ;
+aucun paquet police ni fontconfig en prod ; Node 22 (`.nvmrc`) en prod, 24 en local ; même sharp/libvips/librsvg
+(prébuilts npm identiques). **Non établi** : le pack de build en septembre (Nixpacks ou Railpack) — les logs de build
+détaillés sont masqués par Coolify (83 lignes sur 107). La cause tient aujourd'hui quoi qu'il en soit.
+
+**Ce qui s'est révélé faux dans le ticket** : la liste des candidats pensait à une bibliothèque de rendu différente ;
+c'est la même (prébuilts sharp identiques), seule la présence d'une police diffère. Le prérequis « ne se construit
+qu'en `node:20` » n'a pas servi : aucun build nécessaire.
+
 ## Validation PM
 
 *(rempli par pm-lead au passage en done/ ou au renvoi en todo/)*
