@@ -3,6 +3,7 @@ import Stripe from "stripe";
 import { auth } from "@/auth";
 import { getPack } from "@/lib/pricing";
 import { grantCredits } from "@/lib/server/accounts";
+import { signaler } from "@/lib/server/signaler";
 
 /**
  * Vérifie auprès de Stripe qu'une session est payée, puis crédite le compte.
@@ -89,6 +90,7 @@ export async function POST(request: Request) {
     });
   } catch (error) {
     console.error("[checkout/verify]", error);
+    signaler(error, "checkout-verify");
     return NextResponse.json(
       { message: "Vérification impossible pour le moment." },
       { status: 502 },

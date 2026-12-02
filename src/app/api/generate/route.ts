@@ -17,6 +17,7 @@ import {
   restant,
 } from "@/lib/server/quotas";
 import { ecrire, supprimer as supprimerFichier } from "@/lib/server/stockage";
+import { signaler } from "@/lib/server/signaler";
 import { identifier } from "@/lib/server/visiteur";
 
 /**
@@ -220,6 +221,7 @@ export async function POST(request: Request) {
       `[generate] échec après ${((Date.now() - startedAt) / 1000).toFixed(1)}s`,
       error,
     );
+    signaler(error, "generate");
     // Le modèle n'a rien rendu : le visiteur ne perd pas son tour.
     if (cle) await rendre(cle).catch(() => {});
     // « fetch failed » ne veut rien dire pour un visiteur, et le code réseau

@@ -49,6 +49,17 @@ export default function ConfidentialitePage() {
         qu&apos;aucun traceur n&apos;est déposé.]
       </p>
 
+      <h2>Journal technique des erreurs</h2>
+      <p>
+        Quand une page ou un service du site plante (une génération qui
+        échoue, un paiement qui ne démarre pas), un rapport technique est
+        enregistré pour que nous puissions corriger : le message d&apos;erreur,
+        la page concernée sans ses paramètres, le navigateur et l&apos;heure.
+        Ce journal est hébergé par nous, sur nos propres serveurs (GlitchTip).
+        Il ne dépose aucun cookie, n&apos;enregistre pas ton adresse IP et ne
+        contient jamais ta photo, ni ton adresse e-mail.
+      </p>
+
       <h2>Tes droits</h2>
       <p>
         Tu peux demander l&apos;accès, la rectification ou l&apos;effacement des

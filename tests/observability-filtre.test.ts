@@ -1,0 +1,66 @@
+import { describe, expect, it } from "vitest";
+import { nettoyerChaine, nettoyerEvenement, nettoyerFil, nettoyerUrl } from "@/lib/observability";
+
+const PHOTO = "data:image/jpeg;base64," + "A".repeat(500);
+
+describe("nettoyerChaine", () => {
+  it("retire une photo encodée, une URL signée, une adresse e-mail", () => {
+    const texte = `échec ${PHOTO} sur https://cdn.exemple.fr/o/abc.png?X-Amz-Signature=deadbeef pour jean@exemple.fr`;
+    const propre = nettoyerChaine(texte);
+    expect(propre).not.toContain("base64");
+    expect(propre).not.toContain("Signature");
+    expect(propre).not.toContain("jean@");
+    expect(propre).toContain("https://cdn.exemple.fr/o/abc.png");
+  });
+
+  it("laisse lisibles un chemin de pile et une version de paquet", () => {
+    const pile = "at x (/app/node_modules/.pnpm/@sentry+nextjs@10.78.0/node_modules/a.js:1:2)";
+    expect(nettoyerChaine(pile)).toBe(pile);
+  });
+});
+
+describe("nettoyerUrl", () => {
+  it("garde le chemin, retire requête, fragment et identifiants", () => {
+    expect(nettoyerUrl("https://u:p@trait-de-famille.fr/merci?session_id=cs_123#x")).toBe(
+      "https://trait-de-famille.fr/merci",
+    );
+    expect(nettoyerUrl("/apercu?photo=1")).toBe("/apercu");
+    expect(nettoyerUrl("blob:https://trait-de-famille.fr/1234")).toBe("[filtré]");
+  });
+});
+
+describe("nettoyerEvenement", () => {
+  it("ne laisse ni cookie, ni en-tête, ni corps, ni requête, ni utilisateur, ni variable locale", () => {
+    const evenement = nettoyerEvenement({
+      request: {
+        url: "https://trait-de-famille.fr/api/generate?sig=abc",
+        query_string: "sig=abc",
+        cookies: { tdf_visiteur: "xyz" },
+        headers: { cookie: "tdf_visiteur=xyz", referer: "https://trait-de-famille.fr/creer?a=1" },
+        data: { photo: PHOTO },
+        method: "POST",
+      },
+      user: { ip_address: "203.0.113.9" },
+      breadcrumbs: [
+        { category: "console", message: `[litellm] 400 ${PHOTO}` },
+        { category: "fetch", data: { url: "/api/checkout/verify?session_id=cs_1" } },
+        { category: "navigation", data: { from: "/merci?session_id=cs_1", to: "/mes-coloriages?x=1" } },
+      ],
+      exception: {
+        values: [{ value: `boom ${PHOTO}`, stacktrace: { frames: [{ vars: { bytes: PHOTO } }] } }],
+      },
+    });
+    const brut = JSON.stringify(evenement);
+    for (const interdit of ["cookie", "tdf_visiteur", "referer", "203.0.113.9", "ip_address", "base64", "?", "session_id", "vars", "headers"]) {
+      expect(brut, interdit).not.toContain(interdit);
+    }
+    expect(evenement.request?.url).toBe("https://trait-de-famille.fr/api/generate");
+    expect(evenement.request?.method).toBe("POST");
+    expect(evenement.breadcrumbs).toHaveLength(2);
+  });
+
+  it("refuse les fils d'Ariane de console au moment où ils sont pris", () => {
+    expect(nettoyerFil({ category: "console", message: "x" })).toBeNull();
+    expect(nettoyerFil({ category: "fetch", data: { url: "/a?b=c" } })?.data?.url).toBe("/a");
+  });
+});

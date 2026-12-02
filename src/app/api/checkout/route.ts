@@ -3,6 +3,7 @@ import Stripe from "stripe";
 import { auth, authConfigured } from "@/auth";
 import { getPack } from "@/lib/pricing";
 import { paiementOuvert } from "@/lib/server/paiement";
+import { signaler } from "@/lib/server/signaler";
 
 /** Indique au client si le paiement réel et le SSO sont configurés. */
 export async function GET() {
@@ -86,6 +87,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ url: checkout.url });
   } catch (error) {
     console.error("[checkout]", error);
+    signaler(error, "checkout");
     return NextResponse.json(
       { message: "Le paiement n'a pas pu démarrer. Réessaie dans un instant." },
       { status: 502 },

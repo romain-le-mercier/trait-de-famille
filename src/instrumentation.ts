@@ -1,9 +1,24 @@
+import * as Sentry from "@sentry/nextjs";
+import { demarrerServeur } from "@/lib/observability";
+
 /**
  * Exécuté une fois au démarrage du serveur, avant toute requête.
  */
 export async function register() {
+  /**
+   * Journal des erreurs (GlitchTip), le plus tôt possible pour que
+   * l'instrumentation automatique s'accroche. Inerte sans DSN. La sonde
+   * `démarrage` ne part que du runtime Node : un message par processus.
+   */
+  if (process.env.NEXT_RUNTIME === "edge") {
+    demarrerServeur(Sentry, false);
+    return;
+  }
+
   // Seul le runtime Node a une pile DNS ; l'edge n'a rien à régler ici.
   if (process.env.NEXT_RUNTIME !== "nodejs") return;
+
+  demarrerServeur(Sentry);
 
   // `webpackIgnore` est indispensable : ce fichier est aussi compilé pour le
   // runtime edge, où webpack essaie de résoudre « node:dns » et fait échouer
@@ -61,3 +76,10 @@ export async function register() {
     );
   }
 }
+
+/**
+ * Erreurs levées en rendant une page ou une route et non rattrapées : elles
+ * finissaient dans les journaux du conteneur, que personne ne lit. Sans DSN,
+ * le SDK n'est pas initialisé et l'appel ne fait rien.
+ */
+export const onRequestError = Sentry.captureRequestError;

@@ -2,3 +2,5 @@ allowBuilds:
   core-js: false
   sharp: true
   unrs-resolver: true
+  # Binaire d'envoi des source maps : on ne s'en sert pas (pas de withSentryConfig, pas de jeton). T-024.
+  '@sentry/cli': false
