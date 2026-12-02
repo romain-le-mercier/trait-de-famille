@@ -10,6 +10,15 @@ import * as Sentry from "@sentry/nextjs";
  * ou la session Stripe : le filtre de `observability.ts` repasse derrière.
  * Sans DSN, le SDK n'est pas initialisé et l'appel ne fait rien.
  */
-export function signaler(error: unknown, zone: "generate" | "checkout" | "checkout-verify"): void {
+/** Où l'erreur a été rattrapée : le tag qu'on filtre dans GlitchTip. */
+export type Zone =
+  | "generate"
+  | "identite"
+  | "quota"
+  | "checkout"
+  | "checkout-verify"
+  | "debloquer";
+
+export function signaler(error: unknown, zone: Zone): void {
   Sentry.captureException(error, { tags: { zone } });
 }

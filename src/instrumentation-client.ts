@@ -1,4 +1,4 @@
-import { lireDsn, optionsCommunes } from "@/lib/observability";
+import { lireDsn, optionsCommunes, sansIntegrationsDeVisite } from "@/lib/observability";
 
 /**
  * Journal des erreurs côté navigateur (GlitchTip). T-024.
@@ -14,6 +14,7 @@ import { lireDsn, optionsCommunes } from "@/lib/observability";
 const dsn = process.env.NEXT_PUBLIC_GLITCHTIP_DSN ? lireDsn() : undefined;
 if (dsn) {
   void import("@sentry/nextjs").then((Sentry) => {
-    Sentry.init(optionsCommunes(dsn));
+    // Ni session à chaque page vue, ni mesure de navigation : des erreurs.
+    Sentry.init({ ...optionsCommunes(dsn), integrations: sansIntegrationsDeVisite });
   });
 }

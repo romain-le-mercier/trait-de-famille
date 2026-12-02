@@ -53,7 +53,7 @@ const REQUETE_DANS_URL = /((?:https?:\/\/|\/)[^\s"'<>?#]*)[?#][^\s"'<>]*/gi;
 /** Une adresse e-mail (message d'erreur Stripe ou de la base). */
 // Domaine fini par des lettres : `nextjs@10.78.0`, dans un chemin de pile,
 // n'en est pas une.
-const EMAIL = /[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}\b/gi;
+const EMAIL = /[\p{L}\p{N}_.+-]+@[\p{L}\p{N}_-]+(?:\.[\p{L}\p{N}_-]+)*\.\p{L}{2,}\b/giu;
 
 /** Tout ce qui ressemble à une donnée envoyée par le visiteur, retiré d'un texte. */
 export function nettoyerChaine(texte: string): string {
@@ -115,6 +115,20 @@ type EvenementMinimal = {
 
 /** Clés d'un fil d'Ariane qui portent une URL. */
 const CLES_URL = ["url", "from", "to"];
+/**
+ * Requête et fragment qu'un fil HTTP du SDK range à part de son URL
+ * (`add-outgoing-request-breadcrumb` de @sentry/core) : une signature d'URL
+ * y passerait en clair.
+ */
+const CLES_REQUETE = ["http.query", "http.fragment"];
+
+function nettoyerDonneesFil(fil: Fil): void {
+  if (!fil.data) return;
+  for (const cle of CLES_REQUETE) delete fil.data[cle];
+  for (const cle of CLES_URL) {
+    if (cle in fil.data) fil.data[cle] = nettoyerUrl(fil.data[cle]);
+  }
+}
 
 /**
  * Dernier filtre avant l'envoi, sur le serveur comme dans le navigateur.
@@ -142,11 +156,7 @@ export function nettoyerEvenement<T extends EvenementMinimal>(evenement: T): T {
     // Une ligne de console peut contenir n'importe quoi de ce qu'on a
     // journalisé (le corps d'erreur du proxy, par exemple) : elle ne part pas.
     evenement.breadcrumbs = evenement.breadcrumbs.filter((fil) => fil.category !== "console");
-    for (const fil of evenement.breadcrumbs) {
-      for (const cle of CLES_URL) {
-        if (fil.data && cle in fil.data) fil.data[cle] = nettoyerUrl(fil.data[cle]);
-      }
-    }
+    for (const fil of evenement.breadcrumbs) nettoyerDonneesFil(fil);
   }
 
   // Les variables locales d'un cadre de pile, ce serait le tampon de la photo.
@@ -161,9 +171,7 @@ export function nettoyerEvenement<T extends EvenementMinimal>(evenement: T): T {
 /** Fils d'Ariane : même filtre, au moment où ils sont pris. */
 export function nettoyerFil<T extends Fil>(fil: T): T | null {
   if (fil.category === "console") return null;
-  for (const cle of CLES_URL) {
-    if (fil.data && cle in fil.data) fil.data[cle] = nettoyerUrl(fil.data[cle]);
-  }
+  nettoyerDonneesFil(fil);
   return nettoyerProfond(fil) as T;
 }
 
@@ -188,6 +196,19 @@ const URLS_REFUSEES = [
   /^safari-(web-)?extension:\/\//i,
 ];
 
+/**
+ * Intégrations du navigateur qui écrivent sans qu'une erreur ait eu lieu :
+ * `BrowserSession` envoie une « session » à chaque page vue (le serveur
+ * GlitchTip y verrait l'IP et le navigateur de chaque visiteur), et
+ * `BrowserTracing`, que @sentry/nextjs ajoute d'office, mesure les
+ * navigations. Le journal promis ne parle que d'erreurs : elles ne partent pas.
+ */
+export const INTEGRATIONS_REFUSEES = ["BrowserSession", "BrowserTracing"];
+
+export function sansIntegrationsDeVisite<I extends { name: string }>(defaut: I[]): I[] {
+  return defaut.filter((integration) => !INTEGRATIONS_REFUSEES.includes(integration.name));
+}
+
 /** Options communes. `dsn` n'est jamais undefined ici : on n'initialise pas sans. */
 export function optionsCommunes(dsn: string) {
   return {
@@ -201,6 +222,9 @@ export function optionsCommunes(dsn: string) {
     tracesSampleRate: 0,
     // Les variables locales d'une pile contiendraient la photo en mémoire.
     includeLocalVariables: false,
+    // Sans cible, le SDK ajoute `baggage` (clé publique, release) à tout appel
+    // sortant : Stripe, Google, le moteur d'images n'ont pas à la recevoir.
+    tracePropagationTargets: [],
     ignoreErrors: IGNOREES,
     denyUrls: URLS_REFUSEES,
     beforeSend: <E extends EvenementMinimal>(evenement: E) => nettoyerEvenement(evenement),

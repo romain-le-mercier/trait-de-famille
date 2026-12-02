@@ -56,7 +56,8 @@ export default function ConfidentialitePage() {
         enregistré pour que nous puissions corriger : le message d&apos;erreur,
         la page concernée sans ses paramètres, le navigateur et l&apos;heure.
         Ce journal est hébergé par nous, sur nos propres serveurs (GlitchTip).
-        Il ne dépose aucun cookie, n&apos;enregistre pas ton adresse IP et ne
+        Rien n&apos;est envoyé tant que rien ne plante. Le journal ne dépose
+        aucun cookie, n&apos;ajoute pas ton adresse IP au rapport et ne
         contient jamais ta photo, ni ton adresse e-mail.
       </p>
 

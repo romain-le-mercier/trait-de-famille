@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { debiterPourDeblocage } from "@/lib/server/accounts";
 import { parId, reclamer } from "@/lib/server/oeuvres";
 import { lire } from "@/lib/server/stockage";
+import { signaler } from "@/lib/server/signaler";
 import { identifier } from "@/lib/server/visiteur";
 
 /**
@@ -97,6 +98,7 @@ export async function POST(
      * promettre un crédit intact qu'on n'a pas vérifié.
      */
     console.error("[oeuvres] déblocage impossible", id, error);
+    signaler(error, "debloquer");
     return NextResponse.json(
       { message: "Le déblocage a échoué. Vérifie ton solde avant de réessayer." },
       { status: 500 },

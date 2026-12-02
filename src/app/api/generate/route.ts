@@ -108,6 +108,7 @@ export async function POST(request: Request) {
     visiteur = await identifier();
   } catch (error) {
     console.error("[generate] identité visiteur impossible", error);
+    signaler(error, "identite");
     return NextResponse.json(
       { message: "Le serveur n'est pas configuré pour produire des coloriages." },
       { status: 501 },
@@ -141,6 +142,7 @@ export async function POST(request: Request) {
       // être bloqué par une panne d'infrastructure, et le garde ne protège
       // qu'un budget — pas une donnée.
       console.error("[quota] décompte impossible, requête laissée passer", error);
+      signaler(error, "quota");
     }
   }
 

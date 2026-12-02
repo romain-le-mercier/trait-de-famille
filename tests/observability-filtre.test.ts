@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { nettoyerChaine, nettoyerEvenement, nettoyerFil, nettoyerUrl } from "@/lib/observability";
+import {
+  nettoyerChaine,
+  nettoyerEvenement,
+  nettoyerFil,
+  nettoyerUrl,
+  sansIntegrationsDeVisite,
+} from "@/lib/observability";
 
 const PHOTO = "data:image/jpeg;base64," + "A".repeat(500);
 
@@ -62,5 +68,40 @@ describe("nettoyerEvenement", () => {
   it("refuse les fils d'Ariane de console au moment où ils sont pris", () => {
     expect(nettoyerFil({ category: "console", message: "x" })).toBeNull();
     expect(nettoyerFil({ category: "fetch", data: { url: "/a?b=c" } })?.data?.url).toBe("/a");
+  });
+});
+
+describe("fils HTTP du SDK et e-mails accentués", () => {
+  it("retire http.query et http.fragment d'un fil au format du SDK", () => {
+    const fil = nettoyerFil({
+      category: "http",
+      data: {
+        url: "https://cdn.exemple.fr/o/abc.png",
+        "http.method": "GET",
+        "http.query": "X-Amz-Signature=deadbeef",
+        "http.fragment": "access_token=zz",
+      },
+    });
+    const brut = JSON.stringify(fil);
+    expect(brut).not.toContain("Signature");
+    expect(brut).not.toContain("access_token");
+    expect(fil?.data?.["http.method"]).toBe("GET");
+
+    const evenement = nettoyerEvenement({
+      breadcrumbs: [{ category: "fetch", data: { url: "/x", "http.query": "sig=abc" } }],
+    });
+    expect(JSON.stringify(evenement)).not.toContain("sig=abc");
+  });
+
+  it("retire une adresse e-mail accentuée en entier", () => {
+    expect(nettoyerChaine("refusé pour élodie.martin@orange.fr")).toBe("refusé pour [filtré]");
+  });
+});
+
+describe("intégrations du navigateur", () => {
+  it("retire la session par page vue et la mesure de navigation, garde le reste", () => {
+    const noms = ["InboundFilters", "BrowserSession", "GlobalHandlers", "BrowserTracing", "Dedupe"];
+    const gardees = sansIntegrationsDeVisite(noms.map((name) => ({ name }))).map((i) => i.name);
+    expect(gardees).toEqual(["InboundFilters", "GlobalHandlers", "Dedupe"]);
   });
 });
