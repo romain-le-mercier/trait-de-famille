@@ -1,13 +1,12 @@
 // T-003 — cas isolé : un SVG <text> seul, composité par sharp comme le filigrane
 // (src/lib/server/filigrane.ts), sur un fond blanc. Imprime la part de pixels
-// que le texte a colorés, et les polices que fontconfig voit.
+// que le texte a colorés, et le nombre de fichiers de police présents.
 //
 //   node scripts/diagnostic-texte-svg.mjs
 //
 // 0,00 % ⇒ le texte ne s'est pas dessiné, sans erreur. Aucun réseau, aucune écriture.
 import sharp from "sharp";
-import { execFileSync } from "node:child_process";
-import { existsSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 
 const L = 800;
 const H = 400;
@@ -29,10 +28,14 @@ for (let i = 0; i < data.length; i += info.channels) {
   if (data[i] < 250 || data[i + 1] < 250 || data[i + 2] < 250) colores += 1;
 }
 
-let polices = "fc-list absent";
-try {
-  polices = String(execFileSync("fc-list", [], { encoding: "utf8" }).split("\n").filter(Boolean).length);
-} catch {}
+// Fichiers de police là où fontconfig les cherche par défaut, lus sur le disque.
+let polices = 0;
+for (const dir of ["/usr/share/fonts", "/usr/local/share/fonts"]) {
+  if (!existsSync(dir)) continue;
+  for (const f of readdirSync(dir, { recursive: true })) {
+    if (/\.(ttf|otf|ttc|pfb)$/i.test(String(f))) polices += 1;
+  }
+}
 
 console.log(
   JSON.stringify({

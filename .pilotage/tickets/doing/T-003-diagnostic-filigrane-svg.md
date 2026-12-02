@@ -64,13 +64,13 @@ n'y sont pour quelque chose : c'est l'image.
 **Cas isolé** : `scripts/diagnostic-texte-svg.mjs` (un `<text>` seul composité par sharp sur fond blanc, même police
 demandée que le filigrane). Mêmes `node_modules`, Node 22 :
 
-| Environnement | polices | pixels du texte |
+| Environnement | fichiers de police | pixels du texte |
 |---|---|---|
-| WSL local | 105 (fc-list) | **5,02 %** |
+| WSL local | 46 | **5,02 %** |
 | `railpack-runtime:mise-2026.11.12` + libatomic1 (= prod) | aucune | **0,00 %** + `Fontconfig error` |
 | idem + `/etc/fonts` seul (config, aucune police) | 0 | **0,00 %** |
-| idem + `/usr/share/fonts` seul (polices, sans config) | DejaVu… | **5,02 %** |
-| idem + `fonts-dejavu-core` par apt | 8 | **5,02 %** |
+| idem + `/usr/share/fonts` seul (polices, sans config) | 46 | **5,02 %** |
+| idem + `fonts-dejavu-core` par apt | 8 (fc-list, 1er passage) | **5,02 %** |
 
 Ce qui manque, c'est **un fichier de police**, pas la configuration fontconfig.
 
