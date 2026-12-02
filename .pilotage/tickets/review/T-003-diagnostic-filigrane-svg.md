@@ -119,4 +119,18 @@ unités alignées ; renvois au tableau.
 
 ## Validation PM
 
-*(rempli par pm-lead au passage en done/ ou au renvoi en todo/)*
+**VALIDÉ** le 2026-12-02 par /valider (agent valideur). Reste en `review/` : passage en `done/`, merge, push et MEP au chef d'orchestre.
+
+Critères rejoués :
+- [atteint] Cause identifiée et reproduite en cas isolé : `node scripts/diagnostic-texte-svg.mjs` en local → 32 polices, 5,02 % ; dans `railpack-runtime:mise-2026.11.12` (réseau coupé) → `etcFonts:false`, `usrShareFonts:false`, 0 police, 0,00 %, `Fontconfig error`. Lignes 1 et 2 du tableau reproduites.
+- [atteint] Preuve consignée : tableau à 5 environnements cohérent ; lignes 3 à 5, chiffres `construireApercu` (41,72 / 30,41 %), `coolify.js` et `railpack plan` non rejoués.
+- [atteint] Retour dev dit que le correctif à bandes T-000 reste nécessaire, justifié.
+- [NON VÉRIFIABLE] Couverture en production : déclarée non prouvée par le ticket (mesure = POST `/api/generate`, payant) ; contrôle proposé par `docker exec` après MEP.
+
+Périmètre respecté : script autonome hors app, ticket, journal ; paywall et bandes non touchés.
+
+Réserves du valideur :
+- La cause en production est reproduite sur l'image du plan Railpack, pas observée dans le conteneur qui tourne. Le ticket le dit. Un `docker exec` après MEP la confirmera.
+- La cause de la régression du 13/09 est inférée : les logs de build sont masqués par Coolify. Le ticket le dit aussi.
+- Le 30,41 % est une simulation sur l'image du plan, pas une mesure en ligne.
+- Le script lui-même ne contient pas de défaut.
