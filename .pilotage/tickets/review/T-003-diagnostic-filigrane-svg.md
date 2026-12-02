@@ -24,9 +24,9 @@ Le filigrane mesuré sur l'aperçu servi est passé de 10,68 % de pixels filigra
 
 ## Critère de fin (vérifiable par le dev, seul)
 
-- [ ] La cause du non-rendu est identifiée et reproduite dans un cas isolé (pas seulement observée en aval).
-- [ ] La preuve de la cause est consignée (commande, config, ou comparaison d'image) — une hypothèse non vérifiée ne clôt pas le ticket.
-- [ ] « Retour dev » dit explicitement si le correctif à bandes (T-000) reste nécessaire une fois la cause connue, ou s'il peut être retiré/remplacé.
+- [x] La cause du non-rendu est identifiée et reproduite dans un cas isolé (pas seulement observée en aval). — `scripts/diagnostic-texte-svg.mjs` dans `railpack-runtime:mise-2026.11.12` (image du plan Railpack de ce dépôt) : `"polices":0,"pixelsTexte":"0.00 %"` ; même image + `/usr/share/fonts` : `5.02 %`. Reproduite sur l'image du plan, pas observée dans le conteneur en marche (voir Retour dev).
+- [x] La preuve de la cause est consignée (commande, config, ou comparaison d'image) — une hypothèse non vérifiée ne clôt pas le ticket. — tableau à 5 environnements du Retour dev + `construireApercu` réel : 41,72 % local / 30,41 % image du plan / 41,72 % image + polices ; `railpack plan .` (seul apt : libatomic1) ; `coolify.js info` (`build_pack railpack`) et `envs` (aucun `RAILPACK_*`).
+- [x] « Retour dev » dit explicitement si le correctif à bandes (T-000) reste nécessaire une fois la cause connue, ou s'il peut être retiré/remplacé. — oui, il reste nécessaire (§ « Le correctif à bandes »).
 
 ## Hors périmètre
 
@@ -50,7 +50,7 @@ Le filigrane mesuré sur l'aperçu servi est passé de 10,68 % de pixels filigra
 
 *(rempli par le dev, en doing/ ou review/ — fait, partiellement fait, bloqué, abandonné ; ce qui s'est révélé faux dans le ticket ; ce que le PM ne peut pas voir)*
 
-**2026-12-02 — fait (diagnostic). Couverture en production : non prouvée, et c'est écrit comme tel.**
+**2026-12-02 — fait (diagnostic, 3/3 critères). Couverture en production : non prouvée, et c'est écrit comme tel.**
 
 **Cause : l'image d'exécution que Railpack produit pour ce dépôt ne contient aucun fichier de police.** Coolify construit le site avec
 **Railpack** (`coolify.js info` : `build_pack railpack`). Le plan Railpack de ce dépôt (`railpack plan .`, v0.44.0) pose
