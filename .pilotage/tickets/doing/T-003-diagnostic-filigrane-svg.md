@@ -59,7 +59,7 @@ paquet apt, `libatomic1`. Cette image n'a ni `/usr/share/fonts`, ni `/etc/fonts`
 sa propre libvips 8.17.3 + librsvg 2.61.2 + fontconfig, mais pas de police : sans aucun fichier de police, librsvg
 dessine le `<text>` à vide, ne lève aucune erreur, et sharp composite un calque transparent. Le message
 `Fontconfig error: Cannot load default config file` sur stderr n'est **pas** une signature du défaut : il signale
-l'absence de `/etc/fonts`, et sort aussi quand une police est présente et que le texte rend (ligne 3 du tableau).
+l'absence de `/etc/fonts`, et sort aussi quand une police est présente et que le texte rend (lignes 4 et 5 du tableau).
 Ni sharp, ni le code n'y sont pour quelque chose : c'est l'image. Aucune variable `RAILPACK_*` côté Coolify
 (`coolify.js envs`, 13 variables, noms seuls) : rien n'ajoute de paquet au plan.
 
@@ -96,7 +96,8 @@ Ne pas se fier à `grep Fontconfig` dans les logs : ce message sort aussi quand 
 la seule chose qui protège l'aperçu (≈ 30 %), et elles ne dépendent d'aucune police — elles restent même si on
 restaure le texte. **Restaurer le texte** ne demande pas de code : installer une police dans l'image, p. ex. variable
 Coolify `RAILPACK_DEPLOY_APT_PACKAGES=fonts-dejavu-core` (geste console, hors périmètre, non fait) ; couverture
-attendue alors ≈ 41,7 % (vérifié : `fonts-dejavu-core` seul suffit, ligne 4 du tableau). Alternative sans console :
+attendue alors ≈ 41,7 % (`fonts-dejavu-core` seul suffit pour le cas isolé, ligne 5 du tableau ; le 41,7 % est reporté de la mesure
+locale, où la police résolue est déjà DejaVu Sans Bold). Alternative sans console :
 embarquer un `.ttf` dans le dépôt et le rendre visible de fontconfig — plus de code, à ne faire que sur ticket. Sans l'un ou l'autre, **tout texte ajouté à une image par sharp/SVG côté
 serveur sera vide en production** (carte de Noël, PDF, vignettes : à vérifier par qui y touche).
 
@@ -109,6 +110,12 @@ détaillés sont masqués par Coolify (83 lignes sur 107). La cause de la régre
 **Ce qui s'est révélé faux dans le ticket** : la liste des candidats pensait à une bibliothèque de rendu différente ;
 c'est la même (prébuilts sharp identiques), seule la présence d'une police diffère. Le prérequis « ne se construit
 qu'en `node:20` » n'a pas servi : aucun build nécessaire.
+
+Revue adversariale du 2026-12-02 (niveau léger : diff = un script de diagnostic autonome hors app + le Retour dev ;
+un reviewer, `reviewer-fiabilite`, deux tours) : 5 défauts rapportés, 5 retenus et corrigés, 0 mineur restant,
+0 hérité, 0 réfuté. Corrigés : contrôle de prod par `grep Fontconfig` non discriminant (→ `docker exec` du script) ;
+conclusions « en production » bornées à l'image du plan Railpack ; comptage des polices sans doublon de liens ;
+unités alignées ; renvois au tableau.
 
 ## Validation PM
 
