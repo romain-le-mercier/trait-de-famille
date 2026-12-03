@@ -45,6 +45,7 @@ elles répondaient en boucle, plus maintenant. C'est un candidat à la chute des
 18/10), non prouvé. Rien à faire côté dev.
 
 ## Décidé par le conseil
+- 2026-12-03 — D-026 : T-028 (cadre de Noël) hors file cette saison, reste en todo/ ; entre en file le 08/12 seulement si apercu-vu ≥ 15 sur 7 jours (révision au 2026-12-08)
 - 2026-12-02 — Romain : idée « album de coloriage » (dossier `idees/album-coloriage.md`) mise de côté, « peut-être un jour ». Ni ticket ni conseil ; ne pas la reproposer sans demande de Romain.
 
 - 2026-11-30 — chef : la ligne « carte de Noël » (LIGNE_CARTE_NOEL, T-022) se retire au premier déploiement après le 06/01/2027 ; l'origine hub-encart (T-022) est à lire dans les tableaux de bord avec les autres origines de creer-clique.
