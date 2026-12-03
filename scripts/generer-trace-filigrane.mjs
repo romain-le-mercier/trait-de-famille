@@ -19,7 +19,8 @@ const racine = join(dirname(fileURLToPath(import.meta.url)), "..");
 const POLICE = join(racine, "assets/polices/DejaVuSans-Bold.ttf");
 const SORTIE = join(racine, "src/lib/server/filigrane-trace.ts");
 
-// Doit rester identique à MOT dans src/lib/server/filigrane.ts (un test le vérifie).
+// Doit rester identique à MOT dans src/lib/server/filigrane.ts : sinon filigrane.ts
+// lève une erreur au chargement plutôt que de servir un ancien mot.
 const MOT = "APERÇU · TRAIT DE FAMILLE";
 const CHAINE = `${MOT} · `.repeat(3);
 

@@ -10,6 +10,9 @@
 //
 // Attendu depuis T-025 : ≈ 41 % partout, avec ou sans police (le mot est un
 // tracé). ≈ 30 % ⇒ seules les bandes se dessinent, le mot a disparu.
+// « polices » = fichiers de police sur le disque (même comptage que
+// diagnostic-texte-svg.mjs, comparable à la mesure T-003), pas ce que fontconfig voit.
+// Le script lit src/lib/server/filigrane.ts, le source du commit déployé, pas le bundle .next.
 // Aucun réseau, aucune écriture, aucun appel payant. Node ≥ 22.13 (lit le .ts).
 import { register, stripTypeScriptTypes } from "node:module";
 import { existsSync, readdirSync, realpathSync, statSync } from "node:fs";

@@ -45,7 +45,7 @@ const MOT = "APERÇU · TRAIT DE FAMILLE";
  * local : même dessin, mais indépendant des polices du système. Le tracé se
  * régénère par `node scripts/generer-trace-filigrane.mjs` si MOT change.
  */
-function motif(largeur: number, hauteur: number): Buffer {
+export function motif(largeur: number, hauteur: number): Buffer {
   const diagonale = Math.hypot(largeur, hauteur);
   const taille = Math.max(14, Math.round(diagonale * 0.035));
   const pas = taille * 3;
