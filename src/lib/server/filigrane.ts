@@ -1,4 +1,10 @@
 import sharp from "sharp";
+import {
+  CHAINE_TRACEE,
+  LARGEUR_TRACE,
+  TRACE_MOT,
+  UNITES_PAR_EM,
+} from "./filigrane-trace";
 
 /**
  * L'aperçu filigrané, produit côté serveur.
@@ -31,6 +37,13 @@ const MOT = "APERÇU · TRAIT DE FAMILLE";
  * `fontconfig` : il se dessine partout où le SVG se dessine. Le mot reste, mais
  * il n'est plus ce qui protège — il est ce qui s'ajoute là où il peut. **Ne pas
  * refaire un filigrane qui repose sur le seul rendu de texte.**
+ *
+ * Le mot, lui, n'est plus du `<text>` (T-025). L'image de production n'a aucun
+ * fichier de police (T-003 : 0 police, texte à 0,00 % dans le conteneur en
+ * ligne), et librsvg y dessinait un mot vide. Il est désormais un `<path>`
+ * précalculé depuis DejaVu Sans Bold, la police que le `<text>` résolvait en
+ * local : même dessin, mais indépendant des polices du système. Le tracé se
+ * régénère par `node scripts/generer-trace-filigrane.mjs` si MOT change.
  */
 function motif(largeur: number, hauteur: number): Buffer {
   const diagonale = Math.hypot(largeur, hauteur);
@@ -42,6 +55,10 @@ function motif(largeur: number, hauteur: number): Buffer {
   // c'est un aperçu qu'on veut donner envie d'acheter, pas une image ruinée.
   const epaisseur = taille * 0.9;
 
+  // Le tracé est en unités de la police : une taille de police `taille`
+  // correspond à UNITES_PAR_EM unités.
+  const echelle = taille / UNITES_PAR_EM;
+
   const bandes: string[] = [];
   const textes: string[] = [];
   for (let i = -lignes; i <= lignes; i += 1) {
@@ -51,29 +68,30 @@ function motif(largeur: number, hauteur: number): Buffer {
         `width="${diagonale * 2}" height="${epaisseur}" ` +
         `fill="#7b61ff" fill-opacity="0.10"/>`,
     );
+    // Même place que l'ancien <text x="0" text-anchor="middle"> : centré sur
+    // x = 0, ligne de base à y = i × pas, taille de police `taille`.
     textes.push(
-      `<text x="0" y="${i * pas}" text-anchor="middle" ` +
-        `font-family="system-ui, sans-serif" font-weight="700" ` +
-        `font-size="${taille}" fill="#7b61ff" fill-opacity="0.20">` +
-        `${escaper(`${MOT} · `.repeat(3))}</text>`,
+      `<use href="#mot" transform="translate(${-(LARGEUR_TRACE * echelle) / 2} ${i * pas}) ` +
+        `scale(${echelle})"/>`,
     );
   }
 
   return Buffer.from(
     `<svg xmlns="http://www.w3.org/2000/svg" width="${largeur}" height="${hauteur}">` +
+      `<defs><path id="mot" d="${TRACE_MOT}"/></defs>` +
       `<g transform="translate(${largeur / 2} ${hauteur / 2}) rotate(-30)">` +
       bandes.join("") +
-      textes.join("") +
+      `<g fill="#7b61ff" fill-opacity="0.20">${textes.join("")}</g>` +
       `</g></svg>`,
   );
 }
 
-/** Le texte entre dans du XML : sans ça, un jour, il le casserait. */
-function escaper(texte: string): string {
-  return texte
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;");
+// Le tracé est généré pour `${MOT} · ` ×3 : s'il ne correspond plus à MOT,
+// mieux vaut le savoir au démarrage que servir un ancien mot.
+if (CHAINE_TRACEE !== `${MOT} · `.repeat(3)) {
+  throw new Error(
+    "Filigrane : le tracé ne correspond plus à MOT ; relancer scripts/generer-trace-filigrane.mjs.",
+  );
 }
 
 export interface Apercu {
