@@ -88,3 +88,18 @@ Revue adversariale du 2026-12-03 (niveau complet) : 7 défauts rapportés, 1 ret
 - Mineur : le commentaire du générateur promettait un test ; corrigé, c'est l'erreur levée au chargement qui protège.
 
 ## Validation PM
+
+**VALIDÉ** le 2026-12-03 par /valider (agent valideur), sur `ticket/T-025` (commit 8b70c5f).
+
+Critères rejoués :
+- Couverture ≥ 40 % sans police : non rejouable dans l'image Railpack (Docker Desktop en erreur 500) ; preuve équivalente : `node scripts/diagnostic-filigrane.mjs` avec un fontconfig vide → 41,73 %, identique à la mesure avec 32 polices. Le diff ne contient plus de `<text>` ni de `font-family`, seulement `<path id="mot">` réutilisé par `<use>`. 30,41 % sur main : chiffre du ticket, non rejoué.
+- Capture : `.pilotage/preuves/T-025-apercu-image-sans-police.webp` lue, « TRAIT DE FAMILLE » lisible en tracés à droite.
+- `scripts/diagnostic-texte-svg.mjs` inchangé (absent du diff `main...ticket/T-025`).
+- Police ≤ 1 Mo sans réseau : TTF 708 920 o, tracé 12 969 o, licence versionnée ; `filigrane.ts` n'importe que `filigrane-trace.ts`.
+- Tests : `pnpm test` 17/17 (rejoué). Build, typecheck, lint non rejoués. Opacités 0.20 / 0.10, `rotate(-30)`, `#7b61ff` inchangés.
+- Périmètre respecté (ni Coolify, ni `RAILPACK_*`, ni Dockerfile).
+
+Réserves du valideur (recopiées) :
+- La mesure dans l'image sans police date du commit `9288dd2`. Le dev ne l'a pas rejouée sur le commit `8b70c5f`, ce qu'il déclare, et je ne l'ai pas rejouée non plus (Docker en panne). Seul le contrôle en prod par le chef le prouvera : `docker exec <conteneur> node scripts/diagnostic-filigrane.mjs`, avec 41,7 % attendu.
+- Ce script exige Node ≥ 22.13. La version de Node en prod n'est pas relevée. S'il répond « Node ≥ 22.13 requis », c'est le script qui ne tourne pas, pas le filigrane qui manque.
+- Le ticket reste en `review/`. La date de MEP et la couverture en ligne sont à consigner après le déploiement.
