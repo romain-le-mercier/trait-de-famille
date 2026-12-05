@@ -77,12 +77,12 @@ export function varianteDuVisiteur(): Variante | null {
 
 /**
  * La cellule du visiteur : relue dans le cookie, sinon tirée et posée.
+ * Le cookie est reposé à chaque visite : Safari (ITP) plafonne à 7 jours les
+ * cookies écrits en JS, la fenêtre devient glissante (revue T-031).
  * Si le cookie est refusé, la cellule tirée vaut pour cette page seulement.
  */
 export function assurerVariante(hasard: () => number = Math.random): Variante {
-  const existante = varianteDuVisiteur();
-  if (existante) return existante;
-  const variante = tirerVariante(hasard);
+  const variante = varianteDuVisiteur() ?? tirerVariante(hasard);
   try {
     document.cookie = cookieVariante(variante, window.location.protocol === "https:");
   } catch {

@@ -9,11 +9,19 @@
 // propriété `variante` (API event-data/values), puis on somme par cellule et par facteur.
 //
 // Umami ne prouve pas que le trafic est humain : comparer les cellules entre elles, jamais en audience.
+//
+// Lecture : `taux` = creer-clique / encart-vu, les deux comptés sur l'encart seul. En revanche photo-deposee,
+// generation-reussie et paiement-reussi sont comptés par visiteur de la cellule (intention de traiter), quelle
+// que soit l'origine du clic (header compris) : comparer les cellules entre elles sur ces colonnes, ne pas
+// les diviser par creer-clique.
 import fs from "node:fs";
 import { pathToFileURL } from "node:url";
 
 export const VARIANTES = ["A-P", "A-S", "B-P", "B-S"];
 export const EVENEMENTS = ["encart-vu", "creer-clique", "photo-deposee", "generation-reussie", "paiement-reussi"];
+export const LECTURE =
+  "photo-deposee, generation-reussie et paiement-reussi sont comptés par visiteur de la cellule (intention de traiter), " +
+  "pas après un clic encart : comparer les cellules entre elles sur ces colonnes, ne pas les diviser par creer-clique.";
 export const FACTEURS = {
   "accroche A": ["A-P", "A-S"],
   "accroche B": ["B-P", "B-S"],
@@ -111,6 +119,7 @@ async function principal() {
     console.log(`# A/B encart « Créer » — ${new Date(startAt).toISOString().slice(0, 10)} → ${new Date(endAt).toISOString().slice(0, 10)}\n`);
     console.log(tableau(resultat));
     console.log("\nUmami ne prouve pas que le trafic est humain : comparer les cellules entre elles, jamais en audience.");
+    console.log(LECTURE);
   }
 }
 

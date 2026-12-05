@@ -96,6 +96,21 @@ describe("cookie", () => {
     }
   });
 
+  it("le cookie existant est reposé à chaque visite (Safari ITP : 7 jours glissants)", () => {
+    const poses: string[] = [];
+    vi.stubGlobal("document", {
+      get cookie() {
+        return `${COOKIE_AB_ENCART}=A-S`;
+      },
+      set cookie(v: string) {
+        poses.push(v);
+      },
+    });
+    vi.stubGlobal("window", { location: { protocol: "https:" } });
+    expect(assurerVariante(() => 0.99)).toBe("A-S");
+    expect(poses).toEqual([`${COOKIE_AB_ENCART}=A-S; Max-Age=5184000; Path=/; SameSite=Lax; Secure`]);
+  });
+
   it("le cookie posé dure 60 jours, Path=/, SameSite=Lax, Secure en https", () => {
     const poses: string[] = [];
     vi.stubGlobal("document", {

@@ -8,6 +8,7 @@ import {
   assurerVariante,
   textesEncart,
   VARIANTE_SERVEUR,
+  varianteDuVisiteur,
   type Variante,
 } from "@/lib/abEncart";
 import { LIGNE_CARTE_NOEL } from "@/lib/pricing";
@@ -55,7 +56,8 @@ export function OffreCreer({
   // `suivreDesQuePret`) au lieu de perdre l'événement (revue T-031, même piège que `BoutonCarte`).
   useEffect(() => {
     const element = encart.current;
-    if (!variante || !element) return;
+    // Cookie refusé : le clic partirait sans variante, la vue ne se compte pas non plus (revue T-031).
+    if (!variante || !element || varianteDuVisiteur() !== variante) return;
     let annuler = () => {};
     const envoyer = () => {
       annuler = suivreDesQuePret("encart-vu", { variante, origine });
