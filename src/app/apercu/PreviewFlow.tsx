@@ -21,6 +21,7 @@ import { GeneratingOverlay } from "@/components/flow/GeneratingOverlay";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Segmented } from "@/components/ui/Segmented";
+import { avecVariante, varianteDeLaPage, type Variante } from "@/lib/abEncart";
 import { suivre } from "@/lib/analytics";
 import { applyWatermark, canvasToBlob, createCanvas, loadBitmap } from "@/lib/image";
 import { renderLineArt } from "@/lib/lineart/render";
@@ -38,6 +39,11 @@ import { formatPrice, PACKS } from "@/lib/pricing";
 import { useAccount, useAppStore, useHydrated } from "@/lib/store";
 import { getArtworkHd, getDraftPhoto } from "@/lib/storage";
 
+/** T-031 : la connexion revient sur l'aperçu avec la cellule A/B, s'il y en a une. */
+function connexionApercu(variante: Variante | null): string {
+  return `/connexion?next=${encodeURIComponent(avecVariante("/apercu", variante))}`;
+}
+
 /**
  * Filigrane de l'aperçu. Ne passer à `false` qu'en local, le temps de récupérer
  * des visuels : sans lui, l'aperçu gratuit *est* le fichier payant.
@@ -52,6 +58,9 @@ const soloPrice = formatPrice(PACKS[0].amount);
 export function PreviewFlow() {
   const router = useRouter();
   const hydrated = useHydrated();
+  // T-031 : la cellule A/B portée par l'URL (`?v=`), relue après hydratation
+  // pour que le HTML serveur et le premier rendu client restent identiques.
+  const variante = hydrated ? varianteDeLaPage() : null;
   const account = useAccount();
   const draft = useAppStore((s) => s.draft);
   const items = useAppStore((s) => s.items);
@@ -224,7 +233,7 @@ export function PreviewFlow() {
       const blob = await getDraftPhoto();
       if (cancelled) return;
       if (!draft || !blob) {
-        router.replace("/creer");
+        router.replace(avecVariante("/creer", varianteDeLaPage()));
         return;
       }
       setPhoto(blob);
@@ -271,7 +280,7 @@ export function PreviewFlow() {
   const unlock = useCallback(async () => {
     if (!activeId) return;
     if (!account.signedIn) {
-      router.push("/connexion?next=/apercu");
+      router.push(connexionApercu(varianteDeLaPage()));
       return;
     }
 
@@ -286,13 +295,13 @@ export function PreviewFlow() {
     }
 
     if (outcome.reason === "auth") {
-      router.push("/connexion?next=/apercu");
+      router.push(connexionApercu(varianteDeLaPage()));
       return;
     }
     if (outcome.reason === "credits") {
       // L'essai est gardé : après paiement, il est livré sans être redessiné.
       useAppStore.getState().setPendingUnlock(activeId);
-      router.push("/debloquer");
+      router.push(avecVariante("/debloquer", varianteDeLaPage()));
       return;
     }
 
@@ -553,7 +562,7 @@ export function PreviewFlow() {
                 Connecte-toi pour acheter des crédits et retrouver tes coloriages.
               </p>
               <ButtonLink
-                href="/connexion?next=/apercu"
+                href={connexionApercu(variante)}
                 full
                 size="lg"
                 className="mt-4"
@@ -590,7 +599,7 @@ export function PreviewFlow() {
               <p className="mt-1 text-sm text-muted">
                 PDF haute définition, format A4, sans filigrane.
               </p>
-              <ButtonLink href="/debloquer" full size="lg" className="mt-4">
+              <ButtonLink href={avecVariante("/debloquer", variante)} full size="lg" className="mt-4">
                 <Lock className="h-5 w-5" strokeWidth={2.2} />
                 Débloquer en HD — {soloPrice}
               </ButtonLink>
@@ -598,7 +607,7 @@ export function PreviewFlow() {
           )}
 
           <Link
-            href="/creer"
+            href={avecVariante("/creer", variante)}
             className="mt-3 block text-center text-sm font-semibold text-grape underline decoration-2 underline-offset-4"
           >
             Essayer une autre photo

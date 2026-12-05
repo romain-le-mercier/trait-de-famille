@@ -10,18 +10,18 @@
 //
 // Umami ne prouve pas que le trafic est humain : comparer les cellules entre elles, jamais en audience.
 //
-// Lecture : `taux` = creer-clique / encart-vu, les deux comptés sur l'encart seul. En revanche photo-deposee,
-// generation-reussie et paiement-reussi sont comptés par visiteur de la cellule (intention de traiter), quelle
-// que soit l'origine du clic (header compris) : comparer les cellules entre elles sur ces colonnes, ne pas
-// les diviser par creer-clique.
+// Lecture : `taux` = creer-clique / encart-vu, les deux comptés sur l'encart seul. La cellule voyage ensuite
+// dans l'URL (`?v=`) : photo-deposee, generation-reussie et paiement-reussi ne la portent que pour un parcours
+// parti d'un clic sur l'encart. Chaque colonne se lit donc comme une étape après ce clic. Rien n'est stocké
+// chez le visiteur : un parcours interrompu puis repris par une autre entrée perd sa cellule.
 import fs from "node:fs";
 import { pathToFileURL } from "node:url";
 
 export const VARIANTES = ["A-P", "A-S", "B-P", "B-S"];
 export const EVENEMENTS = ["encart-vu", "creer-clique", "photo-deposee", "generation-reussie", "paiement-reussi"];
 export const LECTURE =
-  "photo-deposee, generation-reussie et paiement-reussi sont comptés par visiteur de la cellule (intention de traiter), " +
-  "pas après un clic encart : comparer les cellules entre elles sur ces colonnes, ne pas les diviser par creer-clique.";
+  "photo-deposee, generation-reussie et paiement-reussi ne sont comptés que pour un parcours parti d'un clic sur " +
+  "l'encart (cellule passée dans l'URL) : une étape après le clic. Un parcours repris par une autre entrée n'est pas compté.";
 export const FACTEURS = {
   "accroche A": ["A-P", "A-S"],
   "accroche B": ["B-P", "B-S"],

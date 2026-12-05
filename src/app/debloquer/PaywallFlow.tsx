@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { avecVariante, lireVarianteUrl } from "@/lib/abEncart";
 import {
   AlertTriangle,
   Apple,
@@ -34,6 +35,8 @@ export function PaywallFlow() {
 
   const requested = params.get("pack");
   const cancelled = params.get("annule") === "1";
+  // T-031 : la cellule A/B du parcours, passée à Stripe pour revenir sur `/merci`.
+  const variante = lireVarianteUrl(params.toString());
   const [packId, setPackId] = useState(
     requested && getPack(requested) ? requested : DEFAULT_PACK_ID,
   );
@@ -59,12 +62,12 @@ export function PaywallFlow() {
       const response = await fetch("/api/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ packId }),
+        body: JSON.stringify(variante ? { packId, variante } : { packId }),
       });
       const data = await response.json().catch(() => null);
 
       if (response.status === 401 || data?.needsAuth) {
-        router.push(`/connexion?next=/debloquer?pack=${packId}`);
+        router.push(`/connexion?next=${encodeURIComponent(avecVariante(`/debloquer?pack=${packId}`, variante))}`);
         return;
       }
       if (!response.ok || !data?.url) {
@@ -189,7 +192,7 @@ export function PaywallFlow() {
               n&apos;importe quel appareil, et l&apos;historique de tes achats aussi.
             </p>
             <ButtonLink
-              href={`/connexion?next=/debloquer?pack=${packId}`}
+              href={`/connexion?next=${encodeURIComponent(avecVariante(`/debloquer?pack=${packId}`, variante))}`}
               full
               size="lg"
               className="mt-4"

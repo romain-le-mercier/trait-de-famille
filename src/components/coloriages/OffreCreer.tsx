@@ -5,10 +5,9 @@ import { ArrowRight } from "lucide-react";
 import { BoutonCreer } from "@/components/BoutonCreer";
 import { suivreDesQuePret, type OrigineCreer } from "@/lib/analytics";
 import {
-  assurerVariante,
   textesEncart,
+  tirerVariante,
   VARIANTE_SERVEUR,
-  varianteDuVisiteur,
   type Variante,
 } from "@/lib/abEncart";
 import { LIGNE_CARTE_NOEL } from "@/lib/pricing";
@@ -26,8 +25,9 @@ import { LIGNE_CARTE_NOEL } from "@/lib/pricing";
  * les boutons, qui ne bougent pas quoi qu'il arrive. Il n'est pas rendu
  * caché d'avance : pas de texte invisible servi à Google.
  *
- * T-031 : les textes dépendent de la cellule A/B du visiteur (`abEncart.ts`),
- * choisie après hydratation. Le HTML servi reste celui d'origine (`A-P`).
+ * T-031 : les textes dépendent d'une cellule A/B (`abEncart.ts`), tirée après
+ * hydratation à chaque affichage, sans rien stocker. Le HTML servi reste celui
+ * d'origine (`A-P`), et le lien reste `/creer` tant que rien n'est tiré.
  */
 export function OffreCreer({
   theme,
@@ -41,13 +41,13 @@ export function OffreCreer({
   /** L'origine mesurée avant la relance (fiche ou hub). */
   origine: OrigineCreer;
 }) {
-  // `null` tant que la cellule n'est pas lue : on rend alors les textes
+  // `null` tant que la cellule n'est pas tirée : on rend alors les textes
   // d'origine, identiques au HTML servi (pas d'écart d'hydratation).
   const [variante, setVariante] = useState<Variante | null>(null);
   const encart = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    setVariante(assurerVariante());
+    setVariante(tirerVariante());
   }, []);
 
   // Le dénominateur : une fois par page, quand l'encart entre à l'écran.
@@ -56,8 +56,7 @@ export function OffreCreer({
   // `suivreDesQuePret`) au lieu de perdre l'événement (revue T-031, même piège que `BoutonCarte`).
   useEffect(() => {
     const element = encart.current;
-    // Cookie refusé : le clic partirait sans variante, la vue ne se compte pas non plus (revue T-031).
-    if (!variante || !element || varianteDuVisiteur() !== variante) return;
+    if (!variante || !element) return;
     let annuler = () => {};
     const envoyer = () => {
       annuler = suivreDesQuePret("encart-vu", { variante, origine });
@@ -85,6 +84,7 @@ export function OffreCreer({
     <EncartCreer
       ref={encart}
       variante={variante ?? VARIANTE_SERVEUR}
+      tiree={variante !== null}
       theme={theme}
       relance={relance}
       origine={origine}
@@ -96,12 +96,15 @@ export function OffreCreer({
 export function EncartCreer({
   ref,
   variante,
+  tiree = false,
   theme,
   relance,
   origine,
 }: {
   ref?: Ref<HTMLDivElement>;
   variante: Variante;
+  /** La cellule a été tirée côté client : elle part avec le clic et dans l'URL. */
+  tiree?: boolean;
   theme: string;
   relance: boolean;
   origine: OrigineCreer;
@@ -120,6 +123,7 @@ export function EncartCreer({
       <BoutonCreer
         origine={relance ? "apres-telechargement" : origine}
         theme={theme}
+        variante={tiree ? variante : null}
         size="md"
         className="mt-3"
       >

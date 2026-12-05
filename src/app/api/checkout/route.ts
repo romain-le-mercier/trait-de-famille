@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
 import { auth, authConfigured } from "@/auth";
+import { avecVariante, estVariante } from "@/lib/abEncart";
 import { getPack } from "@/lib/pricing";
 import { paiementOuvert } from "@/lib/server/paiement";
 import { signaler } from "@/lib/server/signaler";
@@ -19,6 +20,8 @@ export async function GET() {
 export async function POST(request: Request) {
   const body = await request.json().catch(() => null);
   const pack = getPack(String(body?.packId ?? ""));
+  // T-031 : la cellule A/B du parcours, liste fermée, renvoyée dans l'URL de retour.
+  const variante = estVariante(body?.variante) ? body.variante : null;
 
   if (!pack) {
     return NextResponse.json({ message: "Offre inconnue." }, { status: 400 });
@@ -79,8 +82,8 @@ export async function POST(request: Request) {
         userId: session.user.id,
       },
       allow_promotion_codes: true,
-      success_url: `${origin}/merci?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${origin}/debloquer?annule=1`,
+      success_url: `${origin}${avecVariante("/merci?session_id={CHECKOUT_SESSION_ID}", variante)}`,
+      cancel_url: `${origin}${avecVariante("/debloquer?annule=1", variante)}`,
     });
 
     if (!checkout.url) throw new Error("Stripe n'a pas renvoyé d'URL");

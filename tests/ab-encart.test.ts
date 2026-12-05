@@ -2,9 +2,8 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
-  assurerVariante,
-  COOKIE_AB_ENCART,
-  lireVarianteCookie,
+  avecVariante,
+  lireVarianteUrl,
   tirerVariante,
   VARIANTE_SERVEUR,
   VARIANTES,
@@ -28,25 +27,26 @@ function graine(seed: number): () => number {
   };
 }
 
-/** Un faux navigateur minimal : un cookie jar, une sonde Umami. */
-function fauxNavigateur(protocole = "https:") {
-  let jar = "";
+/**
+ * Un faux navigateur minimal : une URL, une sonde Umami, et un `document.cookie`
+ * qui échoue au moindre accès (T-031 : rien n'est stocké chez le visiteur).
+ */
+function fauxNavigateur(recherche = "") {
   const track = vi.fn();
+  const interdit = () => {
+    throw new Error("aucun cookie ne doit être lu ni posé");
+  };
   vi.stubGlobal("document", {
     get cookie() {
-      return jar;
+      return interdit();
     },
-    set cookie(valeur: string) {
-      const [paire] = valeur.split(";");
-      const nom = paire.split("=")[0];
-      const reste = jar
-        .split("; ")
-        .filter((c) => c && c.split("=")[0] !== nom);
-      jar = [...reste, paire].join("; ");
+    set cookie(_v: string) {
+      interdit();
     },
   });
-  vi.stubGlobal("window", { location: { protocol: protocole }, umami: { track } });
-  return { track, jar: () => jar, poser: (v: string) => (jar = v) };
+  const location = { protocol: "https:", search: recherche };
+  vi.stubGlobal("window", { location, umami: { track } });
+  return { track, aller: (r: string) => (location.search = r) };
 }
 
 afterEach(() => {
@@ -85,53 +85,43 @@ describe("tirage", () => {
   });
 });
 
-describe("cookie", () => {
-  it("le cookie existant est relu : même cellule à la visite suivante", () => {
-    const nav = fauxNavigateur();
-    const premiere = assurerVariante(graine(7));
-    expect(nav.jar()).toBe(`${COOKIE_AB_ENCART}=${premiere}`);
-    // Visite suivante : un hasard qui donnerait l'autre cellule n'y change rien.
-    for (const forcer of [() => 0, () => 0.99]) {
-      expect(assurerVariante(forcer)).toBe(premiere);
-    }
-  });
-
-  it("le cookie existant est reposé à chaque visite (Safari ITP : 7 jours glissants)", () => {
-    const poses: string[] = [];
-    vi.stubGlobal("document", {
-      get cookie() {
-        return `${COOKIE_AB_ENCART}=A-S`;
-      },
-      set cookie(v: string) {
-        poses.push(v);
-      },
-    });
-    vi.stubGlobal("window", { location: { protocol: "https:" } });
-    expect(assurerVariante(() => 0.99)).toBe("A-S");
-    expect(poses).toEqual([`${COOKIE_AB_ENCART}=A-S; Max-Age=5184000; Path=/; SameSite=Lax; Secure`]);
-  });
-
-  it("le cookie posé dure 60 jours, Path=/, SameSite=Lax, Secure en https", () => {
-    const poses: string[] = [];
-    vi.stubGlobal("document", {
-      get cookie() {
-        return "";
-      },
-      set cookie(v: string) {
-        poses.push(v);
-      },
-    });
-    vi.stubGlobal("window", { location: { protocol: "https:" } });
-    const v = assurerVariante(() => 0.9);
-    expect(v).toBe("B-S");
-    expect(poses[0]).toBe(`${COOKIE_AB_ENCART}=B-S; Max-Age=5184000; Path=/; SameSite=Lax; Secure`);
+describe("la variante suit l'URL, sans rien stocker", () => {
+  it("lue dans l'URL : même cellule de page en page tant qu'elle est dans l'URL", () => {
+    expect(lireVarianteUrl("?v=B-S")).toBe("B-S");
+    expect(lireVarianteUrl("?pack=solo&v=A-S")).toBe("A-S");
+    expect(lireVarianteUrl("session_id=cs_1&v=A-P")).toBe("A-P");
+    expect(lireVarianteUrl("")).toBeNull();
   });
 
   it("une valeur trafiquée est ignorée", () => {
-    expect(lireVarianteCookie(`${COOKIE_AB_ENCART}=Z-Q`)).toBeNull();
-    expect(lireVarianteCookie(`${COOKIE_AB_ENCART}=%E0%A4%A`)).toBeNull();
-    expect(lireVarianteCookie(`autre=1; ${COOKIE_AB_ENCART}=A-S; x=2`)).toBe("A-S");
-    expect(lireVarianteCookie("")).toBeNull();
+    expect(lireVarianteUrl("?v=Z-Q")).toBeNull();
+    expect(lireVarianteUrl("?v=%3Cscript%3E")).toBeNull();
+    expect(lireVarianteUrl("?v=b-s")).toBeNull();
+  });
+
+  it("avecVariante ajoute ?v ou &v, garde l'ancre, ne touche rien sans cellule", () => {
+    expect(avecVariante("/creer", "B-S")).toBe("/creer?v=B-S");
+    expect(avecVariante("/debloquer?pack=solo", "A-P")).toBe("/debloquer?pack=solo&v=A-P");
+    expect(avecVariante("/merci?session_id={CHECKOUT_SESSION_ID}", "A-S")).toBe(
+      "/merci?session_id={CHECKOUT_SESSION_ID}&v=A-S",
+    );
+    expect(avecVariante("/creer#depot", "B-P")).toBe("/creer?v=B-P#depot");
+    expect(avecVariante("/creer", null)).toBe("/creer");
+    expect(avecVariante("/creer", "X-Y" as Variante)).toBe("/creer");
+  });
+
+  it("tirée à chaque affichage : deux visites peuvent donner deux cellules", () => {
+    expect(tirerVariante(() => 0)).toBe("A-P");
+    expect(tirerVariante(() => 0.99)).toBe("B-S");
+  });
+
+  it("le code de l'A/B ne touche ni cookie, ni localStorage, ni sessionStorage", async () => {
+    const fs = await import("node:fs");
+    for (const f of ["src/lib/abEncart.ts", "src/components/coloriages/OffreCreer.tsx", "src/components/BoutonCreer.tsx"]) {
+      // Hors commentaires : la doc a le droit de nommer ce qu'on s'interdit.
+      const code = fs.readFileSync(f, "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "");
+      expect(code).not.toMatch(/document\.cookie|localStorage|sessionStorage/);
+    }
   });
 });
 
@@ -191,57 +181,72 @@ describe("rendu des 4 cellules", () => {
     expect(rendre("A-S", "noel", true)).toContain("Essayer avec ma photo");
   });
 
-  it("le HTML servi (avant hydratation) est celui d'origine, A-P, quel que soit le cookie", () => {
+  it("le lien porte la cellule une fois tirée, et reste /creer avant", () => {
+    const tire = renderToStaticMarkup(
+      createElement(EncartCreer, { variante: "B-S", tiree: true, theme: "noel", relance: false, origine: "fiche-encart" }),
+    );
+    expect(tire).toContain('href="/creer?v=B-S"');
+    expect(rendre("B-S", "noel")).toContain('href="/creer"');
+  });
+
+  it("le HTML servi (avant hydratation) est celui d'origine, A-P, lien /creer", () => {
     expect(VARIANTE_SERVEUR).toBe("A-P");
     const serveur = renderToStaticMarkup(
       createElement(OffreCreer, { theme: "noel", relance: false, origine: "fiche-encart" }),
     ).replace(/&#x27;/g, "'");
     expect(serveur).toBe(rendre("A-P", "noel"));
     expect(serveur).toContain(`Aperçu gratuit, puis ${PRIX} si le dessin te plaît.`);
+    expect(serveur).toContain('href="/creer"');
   });
 });
 
 describe("suivre", () => {
-  it("les 4 événements de l'entonnoir portent la variante du cookie", () => {
-    const nav = fauxNavigateur();
-    nav.poser(`${COOKIE_AB_ENCART}=B-S`);
-    suivre("creer-clique", { origine: "fiche-encart" });
+  it("la suite de l'entonnoir porte la variante de l'URL", () => {
+    const nav = fauxNavigateur("?v=B-S");
     suivre("photo-deposee");
+    nav.aller("?v=B-S");
     suivre("generation-reussie", { detail: "x" });
+    nav.aller("?session_id=cs_1&v=B-S");
     suivre("paiement-reussi");
     expect(nav.track.mock.calls).toEqual([
-      ["creer-clique", { origine: "fiche-encart", variante: "B-S" }],
       ["photo-deposee", { variante: "B-S" }],
       ["generation-reussie", { detail: "x", variante: "B-S" }],
       ["paiement-reussi", { variante: "B-S" }],
     ]);
   });
 
-  it("sans cookie, aucune variante ; hors entonnoir, jamais de variante", () => {
-    const nav = fauxNavigateur();
-    suivre("creer-clique", { origine: "header" });
+  it("sans ?v dans l'URL, aucune variante ; hors entonnoir, jamais de variante", () => {
+    const nav = fauxNavigateur("");
+    suivre("photo-deposee");
     suivre("paiement-reussi");
-    nav.poser(`${COOKIE_AB_ENCART}=A-P`);
+    nav.aller("?v=A-P");
     suivre("coloriage-telecharge", { format: "pdf", slug: "s" });
+    suivre("creer-clique", { origine: "header" });
     expect(nav.track.mock.calls).toEqual([
-      ["creer-clique", { origine: "header" }],
+      ["photo-deposee", undefined],
       ["paiement-reussi", undefined],
       ["coloriage-telecharge", { format: "pdf", slug: "s" }],
+      ["creer-clique", { origine: "header" }],
     ]);
   });
 
-  it("creer-clique hors encart ne porte pas la variante, même avec un cookie", () => {
-    const nav = fauxNavigateur();
-    nav.poser(`${COOKIE_AB_ENCART}=B-P`);
-    for (const origine of ["header", "fiche-bas", "accueil", "guide", "hub-coloriage", "autre"]) {
-      suivre("creer-clique", { origine });
-    }
-    suivre("creer-clique");
-    for (const origine of ["fiche-encart", "hub-encart", "apres-telechargement"]) {
-      suivre("creer-clique", { origine, theme: "noel" });
-    }
-    expect(nav.track.mock.calls.map((c) => c[1]?.variante ?? null)).toEqual([
-      null, null, null, null, null, null, null, "B-P", "B-P", "B-P",
+  it("creer-clique porte la variante seulement quand l'encart la donne (BoutonCreer)", async () => {
+    const nav = fauxNavigateur("");
+    const { BoutonCreer } = await import("@/components/BoutonCreer");
+    // Le clic est simulé en appelant le onClick rendu par le composant.
+    const el = BoutonCreer({ origine: "fiche-encart", theme: "noel", variante: "A-S", children: "x" }) as {
+      props: { href: string; onClick: (e: unknown) => void };
+    };
+    expect(el.props.href).toBe("/creer?v=A-S");
+    el.props.onClick({});
+    const sans = BoutonCreer({ origine: "header", children: "x" }) as {
+      props: { href: string; onClick: (e: unknown) => void };
+    };
+    expect(sans.props.href).toBe("/creer");
+    sans.props.onClick({});
+    expect(nav.track.mock.calls).toEqual([
+      ["creer-clique", { origine: "fiche-encart", theme: "noel", variante: "A-S" }],
+      ["creer-clique", { origine: "header" }],
     ]);
   });
 
@@ -287,8 +292,9 @@ describe("suivre", () => {
 
   it("sans sonde, rien ne lève", () => {
     vi.stubGlobal("window", {});
-    vi.stubGlobal("document", { cookie: `${COOKIE_AB_ENCART}=A-P` });
-    expect(() => suivre("creer-clique")).not.toThrow();
+    expect(() => suivre("photo-deposee")).not.toThrow();
+    vi.stubGlobal("window", { location: { search: "?v=A-P" } });
+    expect(() => suivre("paiement-reussi")).not.toThrow();
   });
 });
 

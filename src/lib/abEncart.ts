@@ -3,8 +3,8 @@ import { formatPrice, PACKS } from "@/lib/pricing";
 /**
  * T-031 — A/B de l'encart « Créer » sous les téléchargements, plan 2×2.
  *
- * Deux facteurs tirés indépendamment (50/50 chacun) à la première rencontre
- * de l'encart, gardés 60 jours dans un cookie first-party :
+ * Deux facteurs tirés indépendamment (50/50 chacun) **à chaque affichage** de
+ * l'encart :
  *
  * - l'accroche : `A` = textes d'origine, `B` = « Transforme ta photo… » ;
  * - le prix : `P` = phrase de prix d'origine, `S` = sans prix.
@@ -15,7 +15,10 @@ import { formatPrice, PACKS } from "@/lib/pricing";
  * (et mis en cache) est toujours celui de `A-P`, les textes d'avant l'A/B.
  * Google voit donc la même page qu'avant, et le cache reste un seul objet.
  *
- * Le cookie ne contient que la cellule (« B-S »), rien de personnel.
+ * **Rien n'est stocké chez le visiteur** (ni cookie, ni localStorage, ni
+ * sessionStorage : ePrivacy les couvre tous). La cellule voyage dans l'URL
+ * (`?v=B-S`) depuis le clic sur l'encart : `/creer` → `/apercu` → `/debloquer`
+ * → Stripe → `/merci`. Un visiteur qui revient peut donc voir un autre texte.
  */
 
 export type Accroche = "A" | "B";
@@ -27,8 +30,8 @@ export const VARIANTES: readonly Variante[] = ["A-P", "A-S", "B-P", "B-S"];
 /** La cellule rendue côté serveur et avant hydratation : les textes d'origine. */
 export const VARIANTE_SERVEUR: Variante = "A-P";
 
-export const COOKIE_AB_ENCART = "tdf_ab_encart";
-const DUREE_COOKIE_S = 60 * 24 * 60 * 60;
+/** Le paramètre d'URL qui porte la cellule. */
+export const PARAM_VARIANTE = "v";
 
 export function estVariante(valeur: unknown): valeur is Variante {
   return typeof valeur === "string" && (VARIANTES as readonly string[]).includes(valeur);
@@ -41,54 +44,37 @@ export function tirerVariante(hasard: () => number = Math.random): Variante {
   return `${accroche}-${prix}`;
 }
 
-/** La cellule lue dans une chaîne `document.cookie`, si elle est valide. */
-export function lireVarianteCookie(cookies: string): Variante | null {
-  for (const morceau of cookies.split(";")) {
-    const egal = morceau.indexOf("=");
-    if (egal < 0) continue;
-    if (morceau.slice(0, egal).trim() !== COOKIE_AB_ENCART) continue;
-    let valeur = morceau.slice(egal + 1).trim();
-    try {
-      valeur = decodeURIComponent(valeur);
-    } catch {
-      return null;
-    }
-    return estVariante(valeur) ? valeur : null;
-  }
-  return null;
-}
-
-export function cookieVariante(variante: Variante, https: boolean): string {
-  return (
-    `${COOKIE_AB_ENCART}=${variante}; Max-Age=${DUREE_COOKIE_S}; Path=/; SameSite=Lax` +
-    (https ? "; Secure" : "")
-  );
-}
-
-/** La cellule du visiteur, sans en tirer une : `null` s'il n'en a pas. */
-export function varianteDuVisiteur(): Variante | null {
-  if (typeof document === "undefined") return null;
+/** La cellule lue dans une chaîne de requête (`?v=B-S&…`), si elle est valide. */
+export function lireVarianteUrl(recherche: string): Variante | null {
   try {
-    return lireVarianteCookie(document.cookie);
+    const valeur = new URLSearchParams(recherche).get(PARAM_VARIANTE);
+    return estVariante(valeur) ? valeur : null;
+  } catch {
+    return null;
+  }
+}
+
+/** La cellule portée par l'URL de la page courante : `null` hors parcours A/B. */
+export function varianteDeLaPage(): Variante | null {
+  if (typeof window === "undefined") return null;
+  try {
+    return lireVarianteUrl(window.location.search);
   } catch {
     return null;
   }
 }
 
 /**
- * La cellule du visiteur : relue dans le cookie, sinon tirée et posée.
- * Le cookie est reposé à chaque visite : Safari (ITP) plafonne à 7 jours les
- * cookies écrits en JS, la fenêtre devient glissante (revue T-031).
- * Si le cookie est refusé, la cellule tirée vaut pour cette page seulement.
+ * Le chemin `chemin` avec la cellule en paramètre, s'il y en a une. Le chemin
+ * est interne et peut déjà porter une requête (`/debloquer?pack=solo`).
  */
-export function assurerVariante(hasard: () => number = Math.random): Variante {
-  const variante = varianteDuVisiteur() ?? tirerVariante(hasard);
-  try {
-    document.cookie = cookieVariante(variante, window.location.protocol === "https:");
-  } catch {
-    // Cookie refusé : on affiche quand même la cellule tirée.
-  }
-  return variante;
+export function avecVariante(chemin: string, variante: Variante | null | undefined): string {
+  if (!variante || !estVariante(variante)) return chemin;
+  const diese = chemin.indexOf("#");
+  const base = diese < 0 ? chemin : chemin.slice(0, diese);
+  const ancre = diese < 0 ? "" : chemin.slice(diese);
+  const sep = base.includes("?") ? "&" : "?";
+  return `${base}${sep}${PARAM_VARIANTE}=${variante}${ancre}`;
 }
 
 /** Les textes de l'encart pour une cellule. */

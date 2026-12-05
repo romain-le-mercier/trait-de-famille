@@ -1,4 +1,4 @@
-import { varianteDuVisiteur } from "@/lib/abEncart";
+import { varianteDeLaPage } from "@/lib/abEncart";
 
 /**
  * Événements du tunnel, envoyés à Umami.
@@ -49,25 +49,15 @@ type Evenement =
   | "encart-vu";
 
 /**
- * T-031 : l'entonnoir de l'A/B. Ces événements portent la cellule du
- * visiteur (`variante`), lue dans son cookie ; rien s'il n'en a pas.
+ * T-031 : la suite de l'entonnoir de l'A/B. Ces événements portent la cellule
+ * (`variante`) quand l'URL de la page en a une (`?v=`), c'est-à-dire quand le
+ * parcours est parti d'un clic sur l'encart ; rien sinon. `creer-clique`
+ * reçoit la sienne de `BoutonCreer`, au clic sur l'encart seulement.
  */
-const ENTONNOIR_AB: ReadonlySet<Evenement> = new Set<Evenement>([
-  "creer-clique",
+const SUITE_AB: ReadonlySet<Evenement> = new Set<Evenement>([
   "photo-deposee",
   "generation-reussie",
   "paiement-reussi",
-]);
-
-/**
- * Seuls les clics partis de l'encart entrent au numérateur de l'A/B : un
- * clic du header ou du bas de fiche, même d'un visiteur qui a une cellule,
- * ne dit rien de l'encart (revue T-031).
- */
-const ORIGINES_ENCART: ReadonlySet<unknown> = new Set<OrigineCreer>([
-  "fiche-encart",
-  "hub-encart",
-  "apres-telechargement",
 ]);
 
 /** D'où part une carte à plier perso. Ensemble fermé, comme `OrigineCreer`. */
@@ -102,11 +92,8 @@ export function suivre(evenement: Evenement, donnees?: Donnees): void {
   if (typeof window === "undefined") return;
   try {
     if (!window.umami) return;
-    if (
-      ENTONNOIR_AB.has(evenement) &&
-      (evenement !== "creer-clique" || ORIGINES_ENCART.has(donnees?.origine))
-    ) {
-      const variante = varianteDuVisiteur();
+    if (SUITE_AB.has(evenement)) {
+      const variante = varianteDeLaPage();
       if (variante) donnees = { ...donnees, variante };
     }
     window.umami.track(evenement, donnees);
