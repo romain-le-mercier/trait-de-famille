@@ -48,8 +48,9 @@ trafic, pas sur un quart : l'accroche (actuelle contre « Transforme ta photo de
 
 ## Critère de fin (vérifiable par le dev, seul)
 
-- [x] Tests : sur 10 000 tirages simulés, chaque facteur est à 50 % ± 2 % et les deux sont indépendants ; le cookie
-      existant est relu (même cellule à la visite suivante).
+- [x] Tests : sur 10 000 tirages simulés, chaque facteur est à 50 % ± 2 % et les deux sont indépendants ; ~~le cookie
+      existant est relu (même cellule à la visite suivante)~~ **la variante suit l'URL** (consigne du chef d'orchestre,
+      2026-12-05 : plus aucun stockage chez le visiteur, voir Retour dev).
 - [x] Rendu des 4 cellules (test de composant ou HTML) : les textes ci-dessus, aucun prix dans S, prix présent dans P.
 - [x] Aucune différence de rendu côté serveur qui casse le cache : la cellule est choisie côté client, ou bien la
       page reste identique pour Google (`<title>`, meta, H1, contenu hors encart inchangés, à comparer entre main et la
@@ -79,69 +80,76 @@ jamais en audience absolue.
 
 ## Retour dev
 
-**Fait** (2026-12-05), branche `ticket/T-031` : aeb470f, b5c4945, 178bc2d. Niveau de revue : complet.
+**Fait** (2026-12-05), branche `ticket/T-031` : aeb470f, b5c4945, 178bc2d, puis af5cd0f et a9bf824. Revue complète en
+2 tours sur la version avec cookie, puis revue légère sur le delta « sans cookie ».
+
+**Changement demandé par le chef d'orchestre après la 1re livraison (2026-12-05)**
+
+Le cookie `tdf_ab_encart` est retiré plutôt que de faire trancher Romain. Plus aucun stockage chez le visiteur : ni
+cookie, ni localStorage, ni sessionStorage, car ePrivacy les couvre tous. Concrètement :
+- La cellule est tirée **à chaque affichage** de l'encart, côté client.
+- Elle voyage dans l'URL (`?v=B-S`) le long du tunnel :
+  1. le clic sur l'encart mène à `/creer?v=` ;
+  2. `/creer` mène à `/apercu?v=`, et le lien retour « Changer de photo » la garde aussi ;
+  3. `/apercu` mène à `/debloquer?v=` et à `/connexion?next=<encodé>` ;
+  4. `/debloquer` envoie un POST `/api/checkout` avec `variante`. La valeur est contrôlée contre la liste fermée, puis renvoyée dans le `success_url` Stripe : `/merci?session_id=…&v=`.
+- Les événements qui portent la cellule :
+  - photo-deposee, generation-reussie et paiement-reussi la portent quand l'URL a `?v` ;
+  - creer-clique la reçoit de `BoutonCreer`, c'est-à-dire seulement au clic sur l'encart.
+- **Ce qui change**
+  - Un visiteur qui revient peut voir un autre texte. C'est acceptable à notre volume, selon le chef.
+  - Un parcours interrompu puis repris par une autre entrée perd sa cellule.
+  - Les colonnes en aval se lisent désormais comme des étapes après un clic sur l'encart. Le script le dit.
+  - Le commentaire `src/app/layout.tsx:8-9` (« sans cookie ») redevient vrai.
+  - La question ⚖️ du consentement n'a plus d'objet.
+- Le critère de fin n°1 est reformulé ainsi en conséquence (barré plus haut).
 
 **Preuves des critères de fin**
-- **Tirage.** `pnpm test` : 35/35 verts. Sur 10 000 tirages à graine fixe :
-  - chaque facteur est à 50 % ± 2 % ;
-  - chaque cellule est à 25 % ± 2 % ;
-  - le χ² d'indépendance est < 3,84.
-  
-  Le cookie existant est relu à la visite suivante (`tests/ab-encart.test.ts`).
+
+- **Tirage.** `pnpm test` : 38/38 verts.
+  - Sur 10 000 tirages à graine fixe : chaque facteur est à 50 % ± 2 %, chaque cellule à 25 % ± 2 %, et le χ² d'indépendance est < 3,84.
+  - **La variante suit l'URL** : `lireVarianteUrl` et `avecVariante` sont testés (`?v` ou `&v`, ancre gardée, `{CHECKOUT_SESSION_ID}` intact, valeur trafiquée ignorée).
+  - La suite de l'entonnoir porte la cellule de l'URL, et rien sans `?v`.
+  - Un test échoue si le code de l'A/B touche `document.cookie`, `localStorage` ou `sessionStorage`. Le faux `document.cookie` lève à tout accès.
 - **Rendu des 4 cellules** (`renderToStaticMarkup(EncartCreer)`) :
-  - les textes sont ceux du ticket ;
+  - les textes du ticket s'affichent ;
   - aucun « € » en S, le prix est présent en P ;
   - la ligne Noël est gardée en B ;
   - la relance suit les deux facteurs.
-- **Cache et SEO.** La cellule est choisie côté client après l'hydratation ; le HTML serveur est toujours A-P (testé).
-  - J'ai comparé le HTML de main et de la branche sur 4 pages :
-    - `/coloriages/noel/sapin-de-noel`,
-    - `/coloriages/noel/pere-noel`,
-    - `/coloriages/dinosaures/t-rex`,
-    - le hub `/coloriages/noel`.
-  - Après normalisation des hashes de chunks, seul le buildId diffère : title, meta, H1 et contenu sont identiques.
-  - Chrome headless sur 6 profils neufs : les cellules varient (A-P, B-P, A-S…), et un même profil garde sa cellule à la 2e visite.
+- **Cache et SEO.**
+  - La cellule est tirée côté client après hydratation. Le HTML serveur est toujours A-P, avec un lien `/creer` nu (testé), et le lien retour reste nu côté serveur (testé).
+  - `/creer` a un canonical `/creer` ; `/apercu`, `/debloquer` et `/merci` sont en noindex.
+  - Comparaison du HTML de main et de la branche (version cookie, même rendu serveur) sur `/coloriages/noel/sapin-de-noel`, `/coloriages/noel/pere-noel`, `/coloriages/dinosaures/t-rex` et le hub `/coloriages/noel` : seul le buildId diffère.
 - **Événements.**
-  - `encart-vu` part avec {variante, origine}, une fois par page, détecté par IntersectionObserver. Il attend la sonde Umami 10 s au plus.
-  - `variante` est posée par `suivre` (`src/lib/analytics.ts`) sur creer-clique, photo-deposee, generation-reussie et paiement-reussi. Un test de `suivre` couvre chaque événement.
-- **Typecheck et build.** `pnpm typecheck` est vert. `pnpm build` est vert sur 178bc2d (33 pages, avec seulement l'avertissement Sentry/OpenTelemetry déjà présent).
-
-**Écarts et interprétations, pour le valideur**
-- **creer-clique ne porte la variante que pour les origines de l'encart** (fiche-encart, hub-encart, apres-telechargement), même si le visiteur a un cookie.
-  - C'est un écart à la lettre du Quoi §3 (« lue dans le cookie »), retenu par la revue du tour 1. Sans lui, les clics header d'un visiteur tiré gonflent le numérateur du taux clic / vu.
-  - photo-deposee, generation-reussie et paiement-reussi restent à la lettre : ils portent la variante du visiteur, quelle que soit l'origine (intention de traiter).
-  - Le script le dit à la lecture : comparer ces colonnes entre cellules, sans les diviser par creer-clique.
-- **Le cookie est reposé à chaque visite.** Les 60 j deviennent glissants, parce que Safari ITP plafonne à 7 j les cookies posés en JS.
-- **Si le cookie est refusé**, l'encart affiche la cellule tirée mais n'émet pas `encart-vu` : le clic ne pourrait pas lui être attribué.
-- **`vitest.config.mts`** gagne `oxc: { jsx: { runtime: "automatic" } }`, nécessaire pour tester le composant.
+  - `encart-vu` part avec {variante, origine}, une fois par page (IntersectionObserver). Il attend la sonde Umami 10 s au plus.
+  - `variante` est présente sur creer-clique (`BoutonCreer`, testé), photo-deposee, generation-reussie et paiement-reussi (`suivre`, testé).
+- **Typecheck et build.** `pnpm typecheck` est vert. `pnpm build` est vert sur a9bf824 : 33 pages, seul l'avertissement Sentry/OpenTelemetry, qui existait déjà.
 
 **Pour le chef**
-- Ajouter `encart-vu` à `conversions:` de trait-de-famille dans `_pilotage/sites.yml` (Quoi §4).
-- **Lecture du résultat** : `node scripts/ab-encart.mjs --config <umami.json> [--depuis 2026-12-06] [--json]`, ou bien les variables UMAMI_URL, UMAMI_API_KEY et UMAMI_WEBSITE_ID.
-  - Le script n'a **jamais tourné contre l'Umami réel** : je n'ai pas accès aux secrets.
-  - Il contrôle la forme de la réponse et échoue franchement si elle diffère.
+- `encart-vu` dans `conversions:` de `sites.yml` : le chef s'en charge, selon son message.
+- **Lecture** : `node scripts/ab-encart.mjs --config <umami.json> [--depuis 2026-12-06] [--json]`, ou bien UMAMI_URL, UMAMI_API_KEY et UMAMI_WEBSITE_ID.
+  - Le script n'a **jamais été lancé contre l'Umami réel**, faute d'accès aux secrets. Il contrôle la forme de la réponse.
   - À rejouer une fois après la MEP.
-- ⚖️ Le cookie `tdf_ab_encart` est posé sans consentement. Un cookie d'A/B test n'est pas exempté d'office par la CNIL : c'est à faire trancher dans `a-faire-romain.md`.
-- Le commentaire de `src/app/layout.tsx:8-9` (« sans cookie ni donnée personnelle ») est devenu faux. Je ne l'ai pas touché : hors périmètre.
+- MEP : pour forcer une cellule en ligne, ouvrir `/creer?v=B-S` puis aller jusqu'à `/apercu` et vérifier `?v=B-S` (il n'y a plus de cookie à forcer). Le texte de l'encart, lui, se tire au hasard : recharger la fiche jusqu'à voir chaque cellule.
+- Hérité, hors A/B : `premiereFois()` (`src/lib/analytics.ts`) écrit déjà `tdf:vu:paiement:<session>` en localStorage sur `/merci` pour ne pas compter deux fois un paiement. C'était là avant T-031. Si la règle « aucun stockage » vaut pour tout le site, il faut un ticket.
 
-Revue adversariale du 2026-12-05 : 22 défauts rapportés, 3 retenus et corrigés, 11 mineurs notés, 1 hérité remonté au PM, 7 réfutés.
+Revue adversariale du 2026-12-05 (complet, 2 tours, version cookie) : 22 défauts rapportés, 3 retenus et corrigés, 11 mineurs notés, 1 hérité remonté au PM, 7 réfutés.
 
-Les 3 retenus :
-1. Tour 1 : la variante partait sur les clics header.
-2. Tour 1 : `encart-vu` était perdu avant la sonde.
-3. Tour 2 : la lecture du script mélangeait deux populations. C'est corrigé par une note de lecture ; le contre-expert a écarté le sessionStorage, contraire au Quoi §3.
+Revue légère du 2026-12-05 (reviewer-fiabilite, delta « sans cookie ») : 3 défauts rapportés, 2 corrigés, 1 mineur noté.
+- Corrigé : les liens retour du tunnel perdaient `?v`. Nouveau `LienRetour` client, qui ajoute la cellule après hydratation.
+- Corrigé : le critère n°1 et le Retour dev décrivaient encore le cookie. Ils sont mis à jour ici.
+- Mineur : une URL `?v=` rouverte depuis l'historique ou partagée compte une étape sans clic. Le bruit est faible et égal entre les cellules, et c'est écrit dans le script de lecture.
 
-- **Mineurs** :
-  - En S, le prix s'affiche un instant après l'hydratation, avec un léger CLS.
-  - Le cookie est posé sans consentement.
-  - Le commentaire de layout.tsx est devenu faux.
-  - Le script n'a pas été lancé contre l'API réelle.
-  - creer-clique s'écarte de la lettre du ticket (voir plus haut).
-  - Cookie refusé : corrigé.
-  - Safari ITP : corrigé.
-  - `encart-vu` est perdu si Umami met plus de 10 s à charger, alors que le clic est compté. Le gonflement est léger et identique dans toutes les cellules.
-- **Hérité** : la section « Mesure d'audience » de `/confidentialite` est encore `[à compléter]` (`src/app/(legal)/confidentialite/page.tsx:46-50`), à lier à T-030.
+Plusieurs mineurs de la revue complète sont devenus sans objet avec la suppression du cookie : consentement, Safari ITP, cookie refusé, commentaire de layout.
+
+Restent :
+- en S, le prix s'affiche un instant après l'hydratation (léger CLS) ;
+- le script n'a pas été lancé contre l'API réelle ;
+- encart-vu est perdu si Umami met plus de 10 s à charger.
+
+Hérité : la section « Mesure d'audience » de `/confidentialite` est toujours `[à compléter]` (`src/app/(legal)/confidentialite/page.tsx:46-50`). À lier à T-030.
 
 **Ce que le PM ne voit pas**
-- `pnpm lint` est aussi cassé sur main (eslint-plugin-react-hooks introuvable).
-- `.next/server` appartient à root, ce qui fait échouer `pnpm build` en place. J'ai buildé dans un worktree.
+- `pnpm lint` est cassé sur main aussi : eslint-plugin-react-hooks est introuvable.
+- `.next/server` appartient à root, donc le build se fait dans un worktree.
+- `vitest.config.mts` a gagné `oxc: { jsx: { runtime: "automatic" } }`.
