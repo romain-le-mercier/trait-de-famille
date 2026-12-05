@@ -92,3 +92,4 @@ Ce que personne d'autre ne peut relever : la date exacte de mise en production, 
 | 2026-12-03 | T-025 | validé | 8b70c5f | — | Réserves : mesure image sans police faite sur 9288dd2, pas 8b70c5f (Docker en panne au valideur, preuve équivalente fontconfig vide 41,73 %) ; contrôle prod docker exec diagnostic-filigrane.mjs attendu ≈ 41,7 % (Node ≥ 22.13 requis, version prod non relevée). Reste en review/, MEP au chef. |
 | 2026-12-03 | T-025 | déployé (vérifié par le chef : conteneur ea3af91, diagnostic-filigrane en prod) | ea3af91 | couverture filigrane 30,41 % → 41,73 % en prod ; polices 0 ; node 22.23.5 | |
 | 2026-12-05 | T-031 | pris | | | |
+| 2026-12-05 | T-031 | livré | 178bc2d | 35 tests verts ; base 28 j : 7 creer-clique / 522 téléchargements | A/B 2×2 côté client, encart-vu nouveau ; lecture : scripts/ab-encart.mjs ; chef : encart-vu dans sites.yml, question cookie/consentement ⚖️ |
