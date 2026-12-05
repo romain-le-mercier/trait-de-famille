@@ -189,6 +189,12 @@ describe("rendu des 4 cellules", () => {
     expect(rendre("B-S", "noel")).toContain('href="/creer"');
   });
 
+  it("le lien retour du tunnel sert un href nu côté serveur", async () => {
+    const { LienRetour } = await import("@/components/layout/LienRetour");
+    const html = renderToStaticMarkup(createElement(LienRetour, { href: "/apercu", children: "Retour" }));
+    expect(html).toContain('href="/apercu"');
+  });
+
   it("le HTML servi (avant hydratation) est celui d'origine, A-P, lien /creer", () => {
     expect(VARIANTE_SERVEUR).toBe("A-P");
     const serveur = renderToStaticMarkup(

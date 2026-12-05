@@ -13,7 +13,9 @@
 // Lecture : `taux` = creer-clique / encart-vu, les deux comptés sur l'encart seul. La cellule voyage ensuite
 // dans l'URL (`?v=`) : photo-deposee, generation-reussie et paiement-reussi ne la portent que pour un parcours
 // parti d'un clic sur l'encart. Chaque colonne se lit donc comme une étape après ce clic. Rien n'est stocké
-// chez le visiteur : un parcours interrompu puis repris par une autre entrée perd sa cellule.
+// chez le visiteur : un parcours interrompu puis repris par une autre entrée perd sa cellule. À l'inverse, une
+// URL `?v=` rouverte depuis l'historique ou partagée compte une étape sans clic dans la visite : bruit faible,
+// a priori égal entre cellules, mais une colonne aval peut dépasser creer-clique.
 import fs from "node:fs";
 import { pathToFileURL } from "node:url";
 
@@ -21,7 +23,8 @@ export const VARIANTES = ["A-P", "A-S", "B-P", "B-S"];
 export const EVENEMENTS = ["encart-vu", "creer-clique", "photo-deposee", "generation-reussie", "paiement-reussi"];
 export const LECTURE =
   "photo-deposee, generation-reussie et paiement-reussi ne sont comptés que pour un parcours parti d'un clic sur " +
-  "l'encart (cellule passée dans l'URL) : une étape après le clic. Un parcours repris par une autre entrée n'est pas compté.";
+  "l'encart (cellule passée dans l'URL) : une étape après le clic. Un parcours repris par une autre entrée n'est pas compté ; " +
+  "une URL ?v= rouverte ou partagée compte sans clic (bruit faible, égal entre cellules).";
 export const FACTEURS = {
   "accroche A": ["A-P", "A-S"],
   "accroche B": ["B-P", "B-S"],

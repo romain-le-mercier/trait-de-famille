@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { AccountMenu, CreditsBadge } from "@/components/AccountMenu";
+import { LienRetour } from "./LienRetour";
 import { LogoMark } from "./Logo";
 
 /** En-tête minimal pour les écrans du parcours : on ne distrait pas. */
@@ -14,7 +15,7 @@ export function FlowHeader({
   return (
     <header className="border-b-2 border-ink bg-canvas">
       <div className="mx-auto flex h-20 max-w-6xl items-center justify-between gap-4 px-4 md:px-6">
-        <Link
+        <LienRetour
           href={backTo}
           className="group flex items-center gap-2 font-semibold text-ink transition-colors hover:text-grape"
         >
@@ -23,7 +24,7 @@ export function FlowHeader({
             strokeWidth={2.2}
           />
           <span className="hidden sm:inline">{backLabel}</span>
-        </Link>
+        </LienRetour>
 
         <Link
           href="/"
