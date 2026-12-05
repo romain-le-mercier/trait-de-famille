@@ -59,6 +59,17 @@ const ENTONNOIR_AB: ReadonlySet<Evenement> = new Set<Evenement>([
   "paiement-reussi",
 ]);
 
+/**
+ * Seuls les clics partis de l'encart entrent au numérateur de l'A/B : un
+ * clic du header ou du bas de fiche, même d'un visiteur qui a une cellule,
+ * ne dit rien de l'encart (revue T-031).
+ */
+const ORIGINES_ENCART: ReadonlySet<unknown> = new Set<OrigineCreer>([
+  "fiche-encart",
+  "hub-encart",
+  "apres-telechargement",
+]);
+
 /** D'où part une carte à plier perso. Ensemble fermé, comme `OrigineCreer`. */
 export type OrigineCarte = "merci" | "mes-coloriages";
 
@@ -91,7 +102,10 @@ export function suivre(evenement: Evenement, donnees?: Donnees): void {
   if (typeof window === "undefined") return;
   try {
     if (!window.umami) return;
-    if (ENTONNOIR_AB.has(evenement)) {
+    if (
+      ENTONNOIR_AB.has(evenement) &&
+      (evenement !== "creer-clique" || ORIGINES_ENCART.has(donnees?.origine))
+    ) {
       const variante = varianteDuVisiteur();
       if (variante) donnees = { ...donnees, variante };
     }
@@ -99,6 +113,35 @@ export function suivre(evenement: Evenement, donnees?: Donnees): void {
   } catch {
     // Volontairement muet : voir la règle 1 ci-dessus.
   }
+}
+
+/**
+ * Comme `suivre`, mais attend la sonde si elle n'est pas encore chargée : elle
+ * arrive après l'hydratation (`afterInteractive`), et un événement émis au
+ * premier affichage serait sinon perdu. Au bout de `essaisMax` essais, on
+ * abandonne (bloqueur de publicité). Rend une fonction d'annulation.
+ */
+export function suivreDesQuePret(
+  evenement: Evenement,
+  donnees?: Donnees,
+  { intervalle = 500, essaisMax = 20 } = {},
+): () => void {
+  if (typeof window === "undefined") return () => {};
+  if (window.umami) {
+    suivre(evenement, donnees);
+    return () => {};
+  }
+  let essais = 0;
+  const minuteur = setInterval(() => {
+    essais += 1;
+    if (window.umami) {
+      clearInterval(minuteur);
+      suivre(evenement, donnees);
+    } else if (essais >= essaisMax) {
+      clearInterval(minuteur);
+    }
+  }, intervalle);
+  return () => clearInterval(minuteur);
 }
 
 /**

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type Ref } from "react";
 import { ArrowRight } from "lucide-react";
 import { BoutonCreer } from "@/components/BoutonCreer";
-import { suivre, type OrigineCreer } from "@/lib/analytics";
+import { suivreDesQuePret, type OrigineCreer } from "@/lib/analytics";
 import {
   assurerVariante,
   textesEncart,
@@ -50,13 +50,19 @@ export function OffreCreer({
   }, []);
 
   // Le dénominateur : une fois par page, quand l'encart entre à l'écran.
+  // La sonde Umami arrive après l'hydratation (`afterInteractive`) : si
+  // l'encart est visible avant elle, on attend la sonde (10 s au plus,
+  // `suivreDesQuePret`) au lieu de perdre l'événement (revue T-031, même piège que `BoutonCarte`).
   useEffect(() => {
     const element = encart.current;
     if (!variante || !element) return;
-    const envoyer = () => suivre("encart-vu", { variante, origine });
+    let annuler = () => {};
+    const envoyer = () => {
+      annuler = suivreDesQuePret("encart-vu", { variante, origine });
+    };
     if (typeof IntersectionObserver === "undefined") {
       envoyer();
-      return;
+      return () => annuler();
     }
     const observateur = new IntersectionObserver((entrees) => {
       if (entrees.some((entree) => entree.isIntersecting)) {
@@ -65,7 +71,10 @@ export function OffreCreer({
       }
     });
     observateur.observe(element);
-    return () => observateur.disconnect();
+    return () => {
+      observateur.disconnect();
+      annuler();
+    };
     // `origine` est fixe pour une page : l'encart ne se recompte pas à la relance.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [variante]);

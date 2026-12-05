@@ -10,7 +10,7 @@ import {
   VARIANTES,
   type Variante,
 } from "@/lib/abEncart";
-import { suivre } from "@/lib/analytics";
+import { suivre, suivreDesQuePret } from "@/lib/analytics";
 import { EncartCreer, OffreCreer } from "@/components/coloriages/OffreCreer";
 import { formatPrice, LIGNE_CARTE_NOEL, PACKS } from "@/lib/pricing";
 
@@ -213,6 +213,55 @@ describe("suivre", () => {
       ["paiement-reussi", undefined],
       ["coloriage-telecharge", { format: "pdf", slug: "s" }],
     ]);
+  });
+
+  it("creer-clique hors encart ne porte pas la variante, même avec un cookie", () => {
+    const nav = fauxNavigateur();
+    nav.poser(`${COOKIE_AB_ENCART}=B-P`);
+    for (const origine of ["header", "fiche-bas", "accueil", "guide", "hub-coloriage", "autre"]) {
+      suivre("creer-clique", { origine });
+    }
+    suivre("creer-clique");
+    for (const origine of ["fiche-encart", "hub-encart", "apres-telechargement"]) {
+      suivre("creer-clique", { origine, theme: "noel" });
+    }
+    expect(nav.track.mock.calls.map((c) => c[1]?.variante ?? null)).toEqual([
+      null, null, null, null, null, null, null, "B-P", "B-P", "B-P",
+    ]);
+  });
+
+  it("encart-vu attend la sonde Umami si elle n'est pas encore chargée", () => {
+    vi.useFakeTimers();
+    try {
+      const track = vi.fn();
+      const win: { umami?: { track: typeof track } } = {};
+      vi.stubGlobal("window", win);
+      suivreDesQuePret("encart-vu", { variante: "A-S", origine: "fiche-encart" });
+      vi.advanceTimersByTime(1500);
+      expect(track).not.toHaveBeenCalled();
+      win.umami = { track };
+      vi.advanceTimersByTime(500);
+      vi.advanceTimersByTime(5000);
+      expect(track.mock.calls).toEqual([["encart-vu", { variante: "A-S", origine: "fiche-encart" }]]);
+
+      // Sonde jamais chargée (bloqueur) : on abandonne, sans boucle infinie.
+      vi.stubGlobal("window", {});
+      suivreDesQuePret("encart-vu", { variante: "A-P", origine: "hub-encart" });
+      expect(vi.getTimerCount()).toBe(1);
+      vi.advanceTimersByTime(20 * 500);
+      expect(vi.getTimerCount()).toBe(0);
+
+      // Annulé au démontage : rien ne part.
+      const w2: { umami?: { track: typeof track } } = {};
+      vi.stubGlobal("window", w2);
+      const annuler = suivreDesQuePret("encart-vu", { variante: "B-P", origine: "hub-encart" });
+      annuler();
+      w2.umami = { track };
+      vi.advanceTimersByTime(5000);
+      expect(track).toHaveBeenCalledTimes(1);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("encart-vu part avec variante et origine", () => {

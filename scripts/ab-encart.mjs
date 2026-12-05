@@ -97,7 +97,12 @@ async function principal() {
     const q = new URLSearchParams({ startAt: String(startAt), endAt: String(endAt), eventName: e, propertyName: "variante" });
     const r = await fetch(`${base}/api/websites/${c.id}/event-data/values?${q}`, { headers });
     if (!r.ok) throw new Error(`${e} → HTTP ${r.status} ${(await r.text()).slice(0, 120)}`);
-    brut[e] = await r.json();
+    const lignes = await r.json();
+    // Une réponse d'une autre forme (autre version d'Umami) doit casser, pas donner des zéros.
+    if (!Array.isArray(lignes) || lignes.some((l) => !l || typeof l.value !== "string" || !Number.isFinite(Number(l.total)))) {
+      throw new Error(`${e} → réponse inattendue d'Umami (attendu [{ value, total }]) : ${JSON.stringify(lignes).slice(0, 160)}`);
+    }
+    brut[e] = lignes;
   }
   const resultat = agreger(brut);
   if (args.includes("--json")) {
