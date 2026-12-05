@@ -1,3 +1,5 @@
+import { varianteDuVisiteur } from "@/lib/abEncart";
+
 /**
  * Événements du tunnel, envoyés à Umami.
  *
@@ -39,7 +41,23 @@ type Evenement =
    */
   | "creer-clique"
   /** Le coloriage acheté téléchargé en carte à plier (`origine`). */
-  | "carte-perso-telechargee";
+  | "carte-perso-telechargee"
+  /**
+   * T-031 : l'encart « Créer » est entré à l'écran (`variante`, `origine`).
+   * Une fois par page : c'est le dénominateur de l'A/B.
+   */
+  | "encart-vu";
+
+/**
+ * T-031 : l'entonnoir de l'A/B. Ces événements portent la cellule du
+ * visiteur (`variante`), lue dans son cookie ; rien s'il n'en a pas.
+ */
+const ENTONNOIR_AB: ReadonlySet<Evenement> = new Set<Evenement>([
+  "creer-clique",
+  "photo-deposee",
+  "generation-reussie",
+  "paiement-reussi",
+]);
 
 /** D'où part une carte à plier perso. Ensemble fermé, comme `OrigineCreer`. */
 export type OrigineCarte = "merci" | "mes-coloriages";
@@ -72,7 +90,12 @@ declare global {
 export function suivre(evenement: Evenement, donnees?: Donnees): void {
   if (typeof window === "undefined") return;
   try {
-    window.umami?.track(evenement, donnees);
+    if (!window.umami) return;
+    if (ENTONNOIR_AB.has(evenement)) {
+      const variante = varianteDuVisiteur();
+      if (variante) donnees = { ...donnees, variante };
+    }
+    window.umami.track(evenement, donnees);
   } catch {
     // Volontairement muet : voir la règle 1 ci-dessus.
   }

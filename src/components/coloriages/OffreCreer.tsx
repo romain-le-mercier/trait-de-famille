@@ -1,9 +1,16 @@
 "use client";
 
+import { useEffect, useRef, useState, type Ref } from "react";
 import { ArrowRight } from "lucide-react";
 import { BoutonCreer } from "@/components/BoutonCreer";
-import type { OrigineCreer } from "@/lib/analytics";
-import { formatPrice, LIGNE_CARTE_NOEL, PACKS } from "@/lib/pricing";
+import { suivre, type OrigineCreer } from "@/lib/analytics";
+import {
+  assurerVariante,
+  textesEncart,
+  VARIANTE_SERVEUR,
+  type Variante,
+} from "@/lib/abEncart";
+import { LIGNE_CARTE_NOEL } from "@/lib/pricing";
 
 /**
  * L'offre payante, posée juste sous les boutons de téléchargement.
@@ -17,6 +24,9 @@ import { formatPrice, LIGNE_CARTE_NOEL, PACKS } from "@/lib/pricing";
  * celui d'origine, donc l'encart ne grandit pas ; et il est sous le titre et
  * les boutons, qui ne bougent pas quoi qu'il arrive. Il n'est pas rendu
  * caché d'avance : pas de texte invisible servi à Google.
+ *
+ * T-031 : les textes dépendent de la cellule A/B du visiteur (`abEncart.ts`),
+ * choisie après hydratation. Le HTML servi reste celui d'origine (`A-P`).
  */
 export function OffreCreer({
   theme,
@@ -30,24 +40,68 @@ export function OffreCreer({
   /** L'origine mesurée avant la relance (fiche ou hub). */
   origine: OrigineCreer;
 }) {
-  const accroche =
-    theme === "noel"
-      ? "Pour Noël, offre un coloriage de ta famille"
-      : "Le même dessin, avec tes enfants dedans";
+  // `null` tant que la cellule n'est pas lue : on rend alors les textes
+  // d'origine, identiques au HTML servi (pas d'écart d'hydratation).
+  const [variante, setVariante] = useState<Variante | null>(null);
+  const encart = useRef<HTMLDivElement>(null);
 
-  const prix = formatPrice(PACKS[0].amount);
+  useEffect(() => {
+    setVariante(assurerVariante());
+  }, []);
+
+  // Le dénominateur : une fois par page, quand l'encart entre à l'écran.
+  useEffect(() => {
+    const element = encart.current;
+    if (!variante || !element) return;
+    const envoyer = () => suivre("encart-vu", { variante, origine });
+    if (typeof IntersectionObserver === "undefined") {
+      envoyer();
+      return;
+    }
+    const observateur = new IntersectionObserver((entrees) => {
+      if (entrees.some((entree) => entree.isIntersecting)) {
+        observateur.disconnect();
+        envoyer();
+      }
+    });
+    observateur.observe(element);
+    return () => observateur.disconnect();
+    // `origine` est fixe pour une page : l'encart ne se recompte pas à la relance.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [variante]);
 
   return (
-    <div className="rounded-card border-2 border-grape bg-grape-soft p-4">
+    <EncartCreer
+      ref={encart}
+      variante={variante ?? VARIANTE_SERVEUR}
+      theme={theme}
+      relance={relance}
+      origine={origine}
+    />
+  );
+}
+
+/** Le rendu seul, pour une cellule donnée. Exporté pour les tests. */
+export function EncartCreer({
+  ref,
+  variante,
+  theme,
+  relance,
+  origine,
+}: {
+  ref?: Ref<HTMLDivElement>;
+  variante: Variante;
+  theme: string;
+  relance: boolean;
+  origine: OrigineCreer;
+}) {
+  const textes = textesEncart({ variante, theme, relance });
+
+  return (
+    <div ref={ref} className="rounded-card border-2 border-grape bg-grape-soft p-4">
       <div aria-live="polite">
-        <p className="font-display font-bold leading-snug">
-          {relance ? "Ton coloriage se télécharge." : accroche}
-        </p>
-        <p className="mt-1 text-sm text-muted">
-          {relance
-            ? `Et si le prochain, c'était ta famille\u00a0? Aperçu gratuit, puis ${prix} s'il te plaît.`
-            : `Envoie une photo, on la dessine au trait. Aperçu gratuit, puis ${prix} si le dessin te plaît.`}
-        </p>
+        <p className="font-display font-bold leading-snug">{textes.titre}</p>
+        <p className="mt-1 text-sm text-muted">{textes.sousTitre}</p>
       </div>
       {theme === "noel" && (
         <p className="mt-1 text-sm font-semibold">{LIGNE_CARTE_NOEL}</p>
@@ -58,7 +112,7 @@ export function OffreCreer({
         size="md"
         className="mt-3"
       >
-        Essayer avec ma photo
+        {textes.bouton}
         <ArrowRight className="h-4 w-4" strokeWidth={2.2} />
       </BoutonCreer>
     </div>

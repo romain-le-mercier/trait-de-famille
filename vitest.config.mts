@@ -9,6 +9,9 @@ import { defineConfig } from "vitest/config";
  * qu'une fois par processus.
  */
 export default defineConfig({
+  // Le tsconfig de Next garde le JSX (`preserve`) : les tests de composant
+  // (T-031) le compilent eux-mêmes, en runtime automatique.
+  oxc: { jsx: { runtime: "automatic" } },
   test: {
     include: ["tests/**/*.test.ts"],
     environment: "node",
