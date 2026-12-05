@@ -153,3 +153,22 @@ Hérité : la section « Mesure d'audience » de `/confidentialite` est toujours
 - `pnpm lint` est cassé sur main aussi : eslint-plugin-react-hooks est introuvable.
 - `.next/server` appartient à root, donc le build se fait dans un worktree.
 - `vitest.config.mts` a gagné `oxc: { jsx: { runtime: "automatic" } }`.
+
+## Validation PM
+
+Validé le 2026-12-05 par /valider (agent valideur), branche `ticket/T-031` (436bb7c).
+
+Critères rejoués :
+- **Tirage et variante dans l'URL** : `pnpm test` donne 38 tests verts ; le code de l'A/B n'accède ni à `document.cookie`, ni à `localStorage`, ni à `sessionStorage`.
+- **Rendu des 4 cellules** : couvert par les tests et par le diff de `textesEncart`.
+- **Rendu serveur** : A-P avec un lien `/creer` nu ; la cellule est tirée dans un `useEffect`.
+- **Événements** : `encart-vu` est émis ; `variante` est portée par creer-clique, photo-deposee, generation-reussie et paiement-reussi ; `/api/checkout` contrôle la variante sur une liste fermée.
+- **Typecheck et build** : typecheck vert, build vert dans un worktree.
+
+Réserves du valideur, telles quelles :
+- **Journal périmé.** La ligne « livré » cite 178bc2d, « 35 tests verts » et la question cookie/consentement ⚖️, alors que ce cookie a été retiré. La version finale (436bb7c, 38 tests) n'a pas de ligne de livraison à jour. Le chef devra la corriger ou la compléter, et ne pas relayer la question ⚖️ à Romain. *(Ligne « relivré » ajoutée au journal par le dev à la validation.)*
+- **`scripts/ab-encart.mjs` jamais lancé contre l'Umami réel.** Je ne peux pas le vérifier non plus : les secrets sont interdits. À rejouer après la MEP, comme le dit le dev.
+- **Restent ouverts :** `encart-vu` est perdu si Umami met plus de 10 s à charger. En S, le prix s'affiche un instant après l'hydratation (léger CLS).
+- **Hérité, hors ticket :** `premiereFois()` écrit déjà en localStorage sur `/merci`, et la section « Mesure d'audience » de `/confidentialite` est toujours `[à compléter]`. À traiter par un autre ticket.
+- **Reste à faire par le chef :** ajouter `encart-vu` à `conversions:` dans `sites.yml`.
+- **Reste à faire à la MEP :** vérifier en ligne qu'une cellule de chaque variante s'affiche, et que `?v=` traverse bien `/creer`, `/apercu` et `/debloquer` jusqu'à `/merci`.

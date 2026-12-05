@@ -93,3 +93,5 @@ Ce que personne d'autre ne peut relever : la date exacte de mise en production, 
 | 2026-12-03 | T-025 | déployé (vérifié par le chef : conteneur ea3af91, diagnostic-filigrane en prod) | ea3af91 | couverture filigrane 30,41 % → 41,73 % en prod ; polices 0 ; node 22.23.5 | |
 | 2026-12-05 | T-031 | pris | | | |
 | 2026-12-05 | T-031 | livré | 178bc2d | 35 tests verts ; base 28 j : 7 creer-clique / 522 téléchargements | A/B 2×2 côté client, encart-vu nouveau ; lecture : scripts/ab-encart.mjs ; chef : encart-vu dans sites.yml, question cookie/consentement ⚖️ |
+| 2026-12-05 | T-031 | relivré | 436bb7c | 38 tests verts | Consigne du chef : cookie retiré, cellule tirée à chaque affichage et portée par l'URL (?v=) jusqu'à /merci via Stripe ; aucun stockage chez le visiteur ; la question ⚖️ cookie de la ligne précédente est sans objet |
+| 2026-12-05 | T-031 | validé | 436bb7c | — | Réserves : script de lecture jamais lancé contre l'Umami réel (à rejouer après MEP) ; encart-vu perdu si Umami > 10 s ; léger CLS en S ; hérité : localStorage de premiereFois sur /merci, /confidentialite « Mesure d'audience » à compléter ; MEP : vérifier ?v de /creer à /merci |
