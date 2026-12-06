@@ -243,7 +243,8 @@ async function debloquerEnLocal(id: string): Promise<UnlockOutcome> {
   const master = await getArtworkHd(id);
   if (!master) return { ok: false, reason: "missing" };
 
-  let consumed = false;
+  // L'identifiant du débit, seul titre pour le rendre (T-029).
+  let debitId: string | null = null;
   try {
     const artwork = await packageArtwork(master);
 
@@ -251,9 +252,9 @@ async function debloquerEnLocal(id: string): Promise<UnlockOutcome> {
     if (response.status === 401) return { ok: false, reason: "auth" };
     if (response.status === 402) return { ok: false, reason: "credits" };
     if (!response.ok) throw new Error("Le débit du crédit a échoué.");
-    consumed = true;
 
     const data = await response.json();
+    debitId = typeof data.debitId === "string" ? data.debitId : null;
     const credits = Number(data.credits ?? 0);
 
     // Le fichier est déjà là : seule la vignette perd son filigrane.
@@ -265,8 +266,12 @@ async function debloquerEnLocal(id: string): Promise<UnlockOutcome> {
     suivre("coloriage-debloque");
     return { ok: true, credits };
   } catch (error) {
-    if (consumed) {
-      await fetch("/api/credits/consume", { method: "DELETE" }).catch(() => {});
+    if (debitId) {
+      await fetch("/api/credits/consume", {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ debitId }),
+      }).catch(() => {});
       await useAppStore.getState().refreshAccount();
     }
     return {

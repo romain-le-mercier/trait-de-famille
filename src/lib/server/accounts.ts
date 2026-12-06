@@ -254,26 +254,46 @@ export async function debiterPourDeblocage(
 export interface ConsumeResult {
   ok: boolean;
   credits: number;
+  /** Identifiant du débit, seul titre pour un remboursement (T-029). */
+  debitId?: string;
 }
+
+/**
+ * Délai pendant lequel un débit peut être rendu. Le filet client rend le
+ * crédit quelques millisecondes après le débit ; au-delà, ce n'est plus un
+ * échec de préparation.
+ */
+export const DELAI_REMBOURSEMENT_MINUTES = 15;
 
 export async function consumeCredit(
   identity: Identity,
   amount = 1,
 ): Promise<ConsumeResult> {
   const pool = getPool();
-  // Une seule instruction : la condition sur le solde et le débit sont
-  // évalués sous le même verrou de ligne. Aucune course possible, même si
-  // dix requêtes arrivent en même temps sur des instances différentes.
-  const updated = await pool.query<{ credits: number }>(
-    `UPDATE accounts
-        SET credits = credits - $2
-      WHERE id = $1 AND credits >= $2
-      RETURNING credits`,
+  // Une seule instruction : la condition sur le solde, le débit et la trace
+  // du débit sont évalués ensemble, sous le même verrou de ligne. Aucune
+  // course possible, et pas de débit sans trace (ni de trace sans débit).
+  const updated = await pool.query<{ credits: number; debit_id: string }>(
+    `WITH debit AS (
+       UPDATE accounts
+          SET credits = credits - $2
+        WHERE id = $1 AND credits >= $2
+        RETURNING id, credits
+     ), trace AS (
+       INSERT INTO debits_credit (account_id, amount)
+       SELECT id, $2 FROM debit
+       RETURNING id
+     )
+     SELECT debit.credits, trace.id AS debit_id FROM debit, trace`,
     [identity.id, amount],
   );
 
   if (updated.rowCount === 1) {
-    return { ok: true, credits: updated.rows[0].credits };
+    return {
+      ok: true,
+      credits: updated.rows[0].credits,
+      debitId: updated.rows[0].debit_id,
+    };
   }
 
   // Zéro ligne : soit le solde est insuffisant, soit le compte n'existe pas.
@@ -284,15 +304,39 @@ export async function consumeCredit(
   return { ok: false, credits: current.rows[0]?.credits ?? 0 };
 }
 
-/** Rend un crédit si l'étape suivante a échoué côté client. */
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/**
+ * Rend le crédit d'un débit identifié, si l'étape suivante a échoué côté
+ * client. Rien n'est rendu sans débit réel du même compte, récent et pas
+ * encore rendu (T-029) : renvoie `null` dans ce cas.
+ *
+ * Une seule instruction : le marquage du débit et le crédit vont ensemble, et
+ * deux remboursements concurrents du même débit ne peuvent pas passer tous
+ * les deux (le second ne trouve plus `rendu_le IS NULL`).
+ */
 export async function refundCredit(
   identity: Identity,
-  amount = 1,
-): Promise<number> {
+  debitId: string,
+): Promise<number | null> {
+  if (!UUID.test(debitId)) return null;
   const pool = getPool();
   const updated = await pool.query<{ credits: number }>(
-    `UPDATE accounts SET credits = credits + $2 WHERE id = $1 RETURNING credits`,
-    [identity.id, amount],
+    `WITH rendu AS (
+       UPDATE debits_credit
+          SET rendu_le = now()
+        WHERE id = $2
+          AND account_id = $1
+          AND rendu_le IS NULL
+          AND created_at > now() - make_interval(mins => $3)
+        RETURNING account_id, amount
+     )
+     UPDATE accounts a
+        SET credits = a.credits + rendu.amount
+       FROM rendu
+      WHERE a.id = rendu.account_id
+      RETURNING a.credits`,
+    [identity.id, debitId, DELAI_REMBOURSEMENT_MINUTES],
   );
-  return updated.rows[0]?.credits ?? 0;
+  return updated.rowCount === 1 ? updated.rows[0].credits : null;
 }
