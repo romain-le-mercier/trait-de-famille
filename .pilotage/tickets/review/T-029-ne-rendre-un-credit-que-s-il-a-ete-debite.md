@@ -71,3 +71,20 @@ Mineurs :
 
 Hérité :
 - `artworks.ts` : le statut du DELETE de filet n'est jamais lu et `.catch(() => {})` avale l'erreur : un remboursement raté ne se voit nulle part (GlitchTip compris). Même code sur main.
+
+## Validation PM
+
+**VALIDÉ** le 2026-12-06 par /valider (agent valideur), sur la branche `ticket/T-029` (abf8d0a). Reste en `review/` : passage en `done/`, merge, push et MEP au chef d'orchestre.
+
+Critères rejoués :
+- [atteint] Tests sans débit / deux remboursements pour un débit / autre compte : Postgres 16 jetable, migrations 001–005, `pnpm test` → 6 fichiers, 44 tests verts (`tests/credits-remboursement.test.ts`).
+- [atteint] Filet légitime : test vert ; DELETE avec `debitId` valide → 200 `{ credits }`.
+- [atteint] `grep -n "refundCredit" src` : un seul appel (`src/app/api/credits/consume/route.ts:51`), après vérification du `debitId` (400 si absent).
+- [NON VÉRIFIABLE avant MEP] DELETE sans session → 401/405 en ligne. Le code répond 401 ; à rejouer après la MEP.
+
+Réserves du valideur (telles quelles) :
+- Faille résiduelle, déclarée au ticket. Sur l'ancien chemin `debloquerEnLocal`, on peut débiter, débloquer, puis rendre le crédit à la main dans les 15 minutes. Aucun crédit n'est plus créé sans paiement, mais un crédit payé peut servir plusieurs fois sur les anciens dessins.
+- Un onglet ouvert avant la MEP envoie un DELETE sans corps et reçoit 400. Si le filet joue pendant cette fenêtre, le crédit n'est pas rendu.
+- Le statut du DELETE de filet n'est jamais lu côté client, donc un remboursement raté ne se voit nulle part. Même code sur main.
+- `pnpm lint` échoue sur la résolution du plugin `react-hooks` d'après le dev. Je ne l'ai pas rejoué.
+- Après la MEP, la migration 005 s'applique au démarrage du conteneur. Penser à rejouer le critère 4.
