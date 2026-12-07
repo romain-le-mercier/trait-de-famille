@@ -179,8 +179,11 @@ export function PaywallFlow() {
           })}
         </div>
 
-        {/* T-027 : la carte à plier, dite près du choix du pack et du bouton. */}
-        <p className="mt-4 text-center text-sm font-semibold">{LIGNE_CARTE_NOEL}</p>
+        {/* T-027 : la carte à plier, dite près du choix du pack et du bouton ;
+            pas d'argument de vente quand le paiement est indisponible. */}
+        {LIGNE_CARTE_NOEL && stripe?.enabled !== false && (
+          <p className="mt-4 text-center text-sm font-semibold">{LIGNE_CARTE_NOEL}</p>
+        )}
 
         {error && (
           <p

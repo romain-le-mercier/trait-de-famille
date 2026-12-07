@@ -55,7 +55,9 @@ export function unitPrice(pack: Pack): string {
  * aussi en carte à plier (`/merci`, toute l'année). Une seule phrase, posée
  * par l'encart des fiches Noël, le bloc avant/après, `/creer`, `/apercu` et
  * `/debloquer` (T-027). Elle n'est pas datée (`/creer` est rendue au build) :
- * à retirer ici, ce qui la retire partout, au premier déploiement après le 6 janvier.
+ * la retirer ici (supprimer l'export et ses cinq usages, ou la vider : `/apercu`
+ * et `/debloquer` n'affichent alors plus rien), au premier déploiement après
+ * le 6 janvier.
  */
 export const LIGNE_CARTE_NOEL =
   "Aussi en carte de Noël à plier, à colorier et à offrir.";

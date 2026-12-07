@@ -607,7 +607,9 @@ export function PreviewFlow() {
           )}
 
           {/* T-027 : la carte à plier, dite là où l'on décide de payer. */}
-          <p className="mt-3 text-center text-sm font-semibold">{LIGNE_CARTE_NOEL}</p>
+          {LIGNE_CARTE_NOEL && (
+            <p className="mt-3 text-center text-sm font-semibold">{LIGNE_CARTE_NOEL}</p>
+          )}
 
           <Link
             href={avecVariante("/creer", variante)}
