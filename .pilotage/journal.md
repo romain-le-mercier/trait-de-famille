@@ -114,3 +114,4 @@ Ce que personne d'autre ne peut relever : la date exacte de mise en production, 
 - 2026-12-07 — T-026 en prod (ee7b1d7, image servie = commit) : accueil 200, sous-titre « … coloriage à offrir pour Noël. Aperçu gratuit en 2 minutes. » servi ; H1 et title inchangés. Retrait avec la ligne Noël après le 06/01 (ROADMAP).
 | 2026-12-07 | T-033 | pris | | | |
 | 2026-12-07 | T-033 | livré (fait) | 303fb58 | mots dans <main> 272-281 → 440-502 (9 fiches : lutin-farceur, lettre-au-pere-noel, mandala, etoile, ange, pere-noel-maternelle, sapin-facile, creche, pain-d-epices) | baseline PM 231-240 mots le 07/12 ; reviseLe posé sur les 9 (lastmod 07/12) ; indexation gsc-inspect à relever à la MEP ; MEP avant le 12/12 |
+| 2026-12-07 | T-033 | validé | 303fb58 | — | reviseLe à recaler si MEP > 1 j ; MEP avant le 12/12 ; indexation ≥ 7/9 au 20/12 à relever |

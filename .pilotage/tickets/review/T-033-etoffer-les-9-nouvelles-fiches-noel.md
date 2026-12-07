@@ -147,3 +147,18 @@ les couleurs et usages sont des propositions, pas des descriptions.
   - Une idée pour Noël : Colorié puis découpé, le bonhomme décore la table du goûter de Noël, posé à côté de vrais biscuits faits ensemble. Plusieurs bonshommes alignés, collés main dans la main, font une guirlande de pain d'épices pour la cuisine.
 
 ## Validation PM
+
+**VALIDÉ** le 2026-12-07 par /valider (agent valideur). Le ticket reste en `review/` : passage en `done/`, merge, push et MEP reviennent au chef d'orchestre.
+
+Critères rejoués :
+- 3 sections sur les 9 fiches, HTML inchangé pour les 12 fiches T-007 et une fiche animaux : atteint par lecture du diff `main...ticket/T-033` (seuls `dessin`, `colorier`, `ideeNoel`, `reviseLe` des 9 sujets T-005 changent) ; builds comparés non rejoués.
+- Mots avant / après : 8 fiches sur 9 recomptées dans `themes.ts`, conformes au tableau (le lutin, 216, non recompté) ; total « avant » de `<main>` non rejoué.
+- 9 textes joints avec relecture « vu sur l'image » : présents ; images de l'étoile et du sapin facile vérifiées, textes fidèles ; 7 autres non vérifiées.
+- `<title>`, meta description, canonical, JSON-LD, nombre d'URL du sitemap : inchangés par le diff ; seul `<lastmod>` bouge par `reviseLe`, déclaré.
+- Périmètre respecté ; `reviseLe` hors lettre mais déclaré et conforme à la convention de T-010.
+
+Réserves du valideur (recopiées) :
+- `reviseLe` vaut `2026-12-07T20:00:43+01:00`. Si la MEP glisse de plus d'un jour, il faut le recaler à la date du merge, comme le dit le Retour dev. La MEP doit avoir lieu avant le 12/12.
+- L'image du Père Noël maternelle a le bas du manteau ouvert. Le texte le dit honnêtement, mais l'image reste à régénérer, hors périmètre.
+- La baseline PM de « 231-240 mots » ne coïncide pas avec la mesure « 272-281 » du dev, qui utilise une autre méthode. Cela n'affecte pas le critère.
+- L'indexation (≥ 7/9 au 20/12) reste à relever par gsc-inspect après la MEP : NON VÉRIFIABLE aujourd'hui.
