@@ -829,7 +829,7 @@ const NOEL: Sujet[] = [
     intro:
       "Le lutin farceur assis au bord d'une étagère, les jambes dans le vide, à côté du rouleau de papier toilette qu'il vient de dérouler. Le dessin qui va avec ses bêtises de décembre.",
     difficulte: "enfant",
-    reviseLe: "2026-12-07T19:58:43+01:00", // T-033
+    reviseLe: "2026-12-07T20:00:43+01:00", // T-033
     dessin:
       "Le lutin est assis sur une planche de bois, les mains sur les genoux et les jambes dans le vide. Il a les oreilles pointues, des cheveux bouclés, un grand sourire et un bonnet rayé terminé par un pompon. Sa veste est couverte de zigzags, avec un col à pointes, des boutons et une ceinture ; ses chaussures se recourbent au bout. Sur l'étagère, à côté de lui : une plante en pot, une pile de livres, une petite étoile, et le rouleau de papier toilette dont la bande pend jusqu'en bas.",
     colorier:
@@ -847,7 +847,7 @@ const NOEL: Sujet[] = [
     intro:
       "Une feuille de lettre bordée d'une frise de houx, de sucres d'orge et d'étoiles, le Père Noël dans le coin du haut. Le centre est fait de grandes lignes vides : on colorie le cadre, on écrit sa liste au milieu.",
     difficulte: "tout-petit",
-    reviseLe: "2026-12-07T19:58:43+01:00", // T-033
+    reviseLe: "2026-12-07T20:00:43+01:00", // T-033
     dessin:
       "Le cadre fait tout le tour de la feuille : feuilles de houx avec leurs baies, sucres d'orge rayés et étoiles, en alternance. En haut à droite, le Père Noël passe la tête et les mains par-dessus le cadre, les yeux plissés de rire et la barbe bouclée. Au centre, dix lignes pour écrire, les deux premières plus courtes pour lui laisser la place.",
     colorier:
@@ -865,7 +865,7 @@ const NOEL: Sujet[] = [
     intro:
       "Un mandala rond où flocons, petits sapins, boules et étoiles tournent en anneaux autour d'une étoile centrale. Les motifs se répètent : on choisit une couleur par anneau, et le dessin se colorie en plusieurs soirées.",
     difficulte: "ado",
-    reviseLe: "2026-12-07T19:58:43+01:00", // T-033
+    reviseLe: "2026-12-07T20:00:43+01:00", // T-033
     dessin:
       "Au centre, une grande étoile faite de plusieurs étoiles emboîtées, aux branches fines et pointues. Autour, les anneaux se succèdent : de petites étoiles, puis des sapins et des boules décorées en alternance, des feuilles de houx, et sur le bord des flocons de neige de formes différentes, des branches de sapin avec leurs pommes de pin et quelques petits paquets. Le même motif revient tout autour du cercle.",
     colorier:
@@ -883,7 +883,7 @@ const NOEL: Sujet[] = [
     intro:
       "Une grande étoile à cinq branches au double contour, entourée de petites étoiles et de points qui brillent. Une seule grande forme : un premier coloriage de Noël, et une étoile à découper pour le haut du sapin.",
     difficulte: "tout-petit",
-    reviseLe: "2026-12-07T19:58:43+01:00", // T-033
+    reviseLe: "2026-12-07T20:00:43+01:00", // T-033
     dessin:
       "Une grande étoile à cinq branches occupe le milieu de la page, tracée par deux contours : une large bordure tout autour, et le cœur de l'étoile au centre. Autour d'elle, huit petites étoiles et une vingtaine de petits ronds sont semés sur le fond blanc.",
     colorier:
@@ -901,7 +901,7 @@ const NOEL: Sujet[] = [
     intro:
       "Un ange debout, les ailes grandes ouvertes, l'auréole au-dessus de la tête et une petite étoile entre les mains. La robe est une grande zone, les plumes des ailes demandent un feutre plus fin.",
     difficulte: "enfant",
-    reviseLe: "2026-12-07T19:58:43+01:00", // T-033
+    reviseLe: "2026-12-07T20:00:43+01:00", // T-033
     dessin:
       "L'ange est une petite fille aux longs cheveux bouclés, couronnés de fleurs, l'auréole au-dessus de la tête. Elle sourit et tient contre elle une étoile qui brille. Ses ailes s'ouvrent de chaque côté en rangées de plumes. Sa robe aux manches larges est semée d'étoiles et de spirales et bordée de frises. Elle se tient pieds nus sur un nuage, d'où pendent deux petites boules de Noël.",
     colorier:
@@ -919,7 +919,7 @@ const NOEL: Sujet[] = [
     intro:
       "Le Père Noël en gros plan, qui fait coucou de la main sous son bonnet à pompon. Contours très épais, presque pas de détails : de quoi le colorier seul en petite ou moyenne section.",
     difficulte: "tout-petit",
-    reviseLe: "2026-12-07T19:58:43+01:00", // T-033
+    reviseLe: "2026-12-07T20:00:43+01:00", // T-033
     dessin:
       "Le Père Noël est dessiné de très près : la tête et le haut du corps remplissent la feuille. Il lève la main pour dire bonjour, sourit sous sa grosse moustache et sa barbe en nuage, et porte un bonnet à large bordure dont le pompon retombe sur le côté. En bas, on voit juste le haut de son manteau et un bouton.",
     colorier:
@@ -937,7 +937,7 @@ const NOEL: Sujet[] = [
     intro:
       "Un sapin en trois triangles empilés, une grosse étoile au sommet et cinq grosses boules rondes. Les contours sont très épais : à trois ans, on le colorie seul, avec des craies grasses.",
     difficulte: "tout-petit",
-    reviseLe: "2026-12-07T19:58:43+01:00", // T-033
+    reviseLe: "2026-12-07T20:00:43+01:00", // T-033
     dessin:
       "Le sapin est fait de trois triangles posés l'un sur l'autre, du plus petit en haut au plus grand en bas, sur un tronc rectangulaire. Une grosse étoile le coiffe. Les boules ont chacune leur petit crochet : deux sur l'étage du milieu, trois sur l'étage du bas ; le triangle du haut reste vide.",
     colorier:
@@ -955,7 +955,7 @@ const NOEL: Sujet[] = [
     intro:
       "La crèche sous son étable en bois : Marie, Joseph, l'enfant Jésus dans la mangeoire, le bœuf et l'âne, et l'étoile au-dessus du toit. Toute la scène tient sur une page, à colorier personnage par personnage.",
     difficulte: "enfant",
-    reviseLe: "2026-12-07T19:58:43+01:00", // T-033
+    reviseLe: "2026-12-07T20:00:43+01:00", // T-033
     dessin:
       "L'étable est faite de poutres de bois sous un toit de paille, avec des bottes de foin au fond. Marie est agenouillée, les mains jointes, la tête couverte d'un voile ; Joseph se tient debout, appuyé sur son bâton de berger, une main sur le cœur. Entre eux, l'enfant Jésus dort, emmailloté, dans une mangeoire pleine de paille. Le bœuf et l'âne sont couchés de chaque côté. Dans le ciel : une grande étoile, d'autres plus petites et un croissant de lune.",
     colorier:
@@ -973,7 +973,7 @@ const NOEL: Sujet[] = [
     intro:
       "Un bonhomme en pain d'épices, bras écartés, le glaçage en zigzags aux poignets et aux chevilles, trois bonbons pour boutons. Un seul brun pour le biscuit, et toutes les couleurs pour les bonbons.",
     difficulte: "tout-petit",
-    reviseLe: "2026-12-07T19:58:43+01:00", // T-033
+    reviseLe: "2026-12-07T20:00:43+01:00", // T-033
     dessin:
       "Le bonhomme est vu de face : une grande tête ronde, deux yeux ronds et un large sourire. Il a les bras écartés et les jambes ouvertes. Le glaçage dessine des zigzags aux deux mains et aux deux pieds. Il porte au cou un nœud papillon rayé, et trois boutons ronds descendent le long de son ventre.",
     colorier:
