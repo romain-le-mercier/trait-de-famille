@@ -833,7 +833,7 @@ const NOEL: Sujet[] = [
     dessin:
       "Le lutin est assis sur une planche de bois, les mains sur les genoux et les jambes dans le vide. Il a les oreilles pointues, des cheveux bouclés, un grand sourire et un bonnet rayé terminé par un pompon. Sa veste est couverte de zigzags, avec un col à pointes, des boutons et une ceinture ; ses chaussures se recourbent au bout. Sur l'étagère, à côté de lui : une plante en pot, une pile de livres, une petite étoile, et le rouleau de papier toilette dont la bande pend jusqu'en bas.",
     colorier:
-      "Le dessin compte beaucoup de petites zones : les zigzags de la veste, les rayures du bonnet et des chaussettes, les livres. D'où l'âge annoncé, dès cinq ans, avec des feutres fins. Rouge et vert pour la tenue, en alternant les rayures ; brun pour le bois de l'étagère, des couleurs vives pour les livres. Le papier toilette peut rester blanc : c'est lui qui raconte la bêtise.",
+      "Le dessin compte beaucoup de petites zones : les zigzags de la veste, les rayures du bonnet, les côtes des chaussettes, les livres. D'où l'âge annoncé, dès cinq ans, avec des feutres fins. Rouge et vert pour la tenue, en alternant les rayures ; brun pour le bois de l'étagère, des couleurs vives pour les livres. Le papier toilette peut rester blanc : c'est lui qui raconte la bêtise.",
     ideeNoel:
       "Pour les familles qui font venir un lutin en décembre, le coloriage peut annoncer sa première bêtise : posé le matin sur la table du petit-déjeuner, à côté d'un vrai rouleau déroulé. Découpé en suivant son contour, le lutin se colle aussi sur la face d'une carte à plier, l'intérieur restant libre pour un mot.",
   },
@@ -887,7 +887,7 @@ const NOEL: Sujet[] = [
     dessin:
       "Une grande étoile à cinq branches occupe le milieu de la page, tracée par deux contours : une large bordure tout autour, et le cœur de l'étoile au centre. Autour d'elle, huit petites étoiles et une vingtaine de petits ronds sont semés sur le fond blanc.",
     colorier:
-      "Les traits sont très épais et les zones peu nombreuses : la grande étoile, sa bordure, les petites étoiles et les ronds. C'est pourquoi il est annoncé dès trois ans, avec des craies grasses ou de gros feutres. Jaune ou doré pour le cœur, une autre couleur pour la bordure, et un coup de feutre pour chaque petit rond. Le fond peut se faire en bleu nuit, pour une étoile dans le ciel.",
+      "Les traits sont très épais et les zones peu nombreuses : la grande étoile, sa bordure, les petites étoiles et les ronds. D'où l'âge annoncé, dès trois ans : un gros feutre suffit pour chaque zone. Jaune ou doré pour le cœur, une autre couleur pour la bordure, et un coup de feutre pour chaque petit rond. Le fond peut se faire en bleu nuit, pour une étoile dans le ciel.",
     ideeNoel:
       "Coloriée et découpée en suivant le contour extérieur, la grande étoile se colle sur un carton et se fixe en haut du sapin, ou se suspend à la fenêtre. Les petites étoiles, découpées à part, deviennent des étiquettes de cadeaux : un prénom au dos de chacune.",
   },
@@ -907,7 +907,7 @@ const NOEL: Sujet[] = [
     colorier:
       "Le dessin mêle grandes zones et petits détails : la robe et les ailes sont larges, mais les frises, les étoiles de la robe et les plumes demandent un feutre fin. D'où l'âge annoncé, dès cinq ans. Une idée de couleurs : blanc et bleu ciel pour la robe, or pour l'auréole et les étoiles, et une couleur claire différente pour chaque rangée de plumes.",
     ideeNoel:
-      "Découpé avec ses ailes, l'ange se colle sur un carton fin et se pose en haut du sapin, à la place de l'étoile. Colorié par chaque enfant de la maison, il se fixe aussi sur les vitres de la fenêtre, où il attend la nuit de Noël.",
+      "Collé sur un carton fin et découpé avec ses ailes, l'ange devient une suspension : un fil passé au-dessus de l'auréole, il se pend à une branche du sapin. Colorié par chaque enfant de la maison, un prénom écrit au dos, il sert aussi de marque-place sur la table de Noël.",
   },
   {
     slug: "pere-noel-maternelle",
@@ -941,9 +941,9 @@ const NOEL: Sujet[] = [
     dessin:
       "Le sapin est fait de trois triangles posés l'un sur l'autre, du plus petit en haut au plus grand en bas, sur un tronc rectangulaire. Une grosse étoile le coiffe. Les boules ont chacune leur petit crochet : deux sur l'étage du milieu, trois sur l'étage du bas ; le triangle du haut reste vide.",
     colorier:
-      "Les contours sont très épais et chaque zone est grande, une seule chose à colorier à la fois. C'est pourquoi il est annoncé dès trois ans, avec des craies grasses ou de gros feutres. Vert pour les trois triangles, marron pour le tronc, jaune pour l'étoile, et une couleur différente par boule : une bonne façon de nommer les couleurs en coloriant.",
+      "Les contours sont très épais et chaque zone est grande, une seule chose à colorier à la fois. D'où l'âge annoncé, dès trois ans ; les craies grasses couvrent vite les grands triangles. Vert pour les trois triangles, marron pour le tronc, jaune pour l'étoile, et une couleur différente par boule : une bonne façon de nommer les couleurs en coloriant.",
     ideeNoel:
-      "Le triangle du haut, laissé vide, peut recevoir une gommette, des paillettes collées ou une boule dessinée par l'enfant. Découpé, le sapin se colle sur la porte de la chambre, ou sur la face d'une carte pour les grands-parents.",
+      "Le triangle du haut, laissé vide, peut recevoir une gommette, des paillettes collées ou une boule dessinée par l'enfant. Découpé, le sapin se colle sur la porte de la chambre ou sur la vitre de la fenêtre, à hauteur d'enfant.",
   },
   {
     slug: "creche-de-noel",
