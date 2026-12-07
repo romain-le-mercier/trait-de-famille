@@ -81,3 +81,19 @@ Revue adversariale du 2026-12-07 (léger, `reviewer-fiabilite` seul) : 4 défaut
 - Mineur : captures `/apercu` sans dessin généré (voir plus haut).
 
 ## Validation PM
+
+**VALIDÉ** le 2026-12-07 par /valider (agent valideur), sur `ticket/T-027` @ ddc8437.
+
+Critères rejoués :
+- [atteint] Phrase sur `/apercu` et `/debloquer` à moins de 200 px du bouton, captures 390/1280 px : 12 captures dans `.pilotage/preuves/T-027/` ; `debloquer-credits0-390.png` montre la phrase ~24 px au-dessus de « Payer et télécharger » ; le diff place la ligne sous le bouton carte sur `/apercu`. Mesures Playwright (12/24 px) non rejouées.
+- [atteint] Source unique : `git grep -n "carte de Noël à plier" ticket/T-027 -- src` → une seule ligne, `src/lib/pricing.ts:63`.
+- [atteint] Événements inchangés : aucun appel `suivre` ajouté ni modifié dans le diff de `src`.
+- [atteint] `pnpm typecheck` OK ; `pnpm test` 38 réussis, 6 ignorés. `next build` non relancé (`.next` root-owned) ; `scrollWidth` non remesuré, correctif CSS cohérent avec la capture 390 px.
+
+Périmètre : respecté (PreviewFlow.tsx, PaywallFlow.tsx, commentaire pricing.ts). Correctif CSS des boutons de pack au-delà de la lettre, déclaré et au service du critère `scrollWidth`. Vignette optionnelle non faite (déclaré).
+
+Réserves du valideur :
+- L'état de `/apercu` avec un dessin affiché n'a pas été photographié (pas de moteur en local).
+- Après MEP, il faut vérifier à l'œil `/debloquer`, où Stripe est actif (page cliente, la ligne n'apparaît pas en local) et `/apercu`.
+- Après le 06/01, la ligne dit encore « de Noël » tant qu'aucun déploiement ne la retire. Le dev l'a noté et c'est conforme à la règle du ticket.
+- `pnpm lint` est cassé avant ce ticket. Le dossier `.next` appartenant à root reste à nettoyer.
