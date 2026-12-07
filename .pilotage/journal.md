@@ -115,3 +115,4 @@ Ce que personne d'autre ne peut relever : la date exacte de mise en production, 
 | 2026-12-07 | T-033 | pris | | | |
 | 2026-12-07 | T-033 | livré (fait) | 303fb58 | mots dans <main> 272-281 → 440-502 (9 fiches : lutin-farceur, lettre-au-pere-noel, mandala, etoile, ange, pere-noel-maternelle, sapin-facile, creche, pain-d-epices) | baseline PM 231-240 mots le 07/12 ; reviseLe posé sur les 9 (lastmod 07/12) ; indexation gsc-inspect à relever à la MEP ; MEP avant le 12/12 |
 | 2026-12-07 | T-033 | validé | 303fb58 | — | reviseLe à recaler si MEP > 1 j ; MEP avant le 12/12 ; indexation ≥ 7/9 au 20/12 à relever |
+- 2026-12-07 — T-033 en prod (1d6da00, image servie = commit) : fiches Noël servies 470-552 mots dans <main> (avant 272-281). gsc-inspect à la MEP : 10/10 indexées, dernier crawl 01-07/12, donc avant la version étoffée ; recrawl à suivre au 20/12.
