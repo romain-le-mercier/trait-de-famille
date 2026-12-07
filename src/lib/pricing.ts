@@ -56,8 +56,10 @@ export function unitPrice(pack: Pack): string {
  * par l'encart des fiches Noël, le bloc avant/après, `/creer`, `/apercu`,
  * `/debloquer` (T-027) et le héros de l'accueil (T-026). Elle n'est pas datée
  * (`/creer` est rendue au build) : la retirer ici (supprimer l'export et ses
- * six usages, ou la vider : `/apercu`, `/debloquer` et le héros n'affichent
- * alors plus rien), au premier déploiement après le 6 janvier.
+ * six usages, ou la vider : `/apercu`, `/debloquer` et la ligne carte du héros
+ * n'affichent alors plus rien), au premier déploiement après le 6 janvier.
+ * Le même jour, passer aussi `ACCROCHE_NOEL` (marketing/Hero.tsx) à `null` :
+ * c'est elle qui porte le badge et le sous-titre « pour Noël » de l'accueil.
  */
 export const LIGNE_CARTE_NOEL =
   "Aussi en carte de Noël à plier, à colorier et à offrir.";
