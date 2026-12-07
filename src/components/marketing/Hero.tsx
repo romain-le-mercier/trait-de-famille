@@ -6,12 +6,26 @@ import { Eye, Palette, Printer, Sparkles, WalletMinimal } from "lucide-react";
 import { Scene } from "@/components/illustrations/Scene";
 import { Scribble } from "@/components/ui/Card";
 import { BoutonCreer } from "@/components/BoutonCreer";
+import { LIGNE_CARTE_NOEL } from "@/lib/pricing";
 
 const REASSURANCES = [
   { icon: Eye, label: "Aperçu gratuit" },
   { icon: WalletMinimal, label: "Sans abonnement" },
   { icon: Printer, label: "Prêt à imprimer en A4" },
 ];
+
+/**
+ * T-026 — L'accroche de saison du héros : badge et sous-titre vendent la
+ * création pour Noël, et reprennent la carte à plier (`LIGNE_CARTE_NOEL`).
+ * Le H1 ne change pas. À RETIRER au premier déploiement après le 6 janvier
+ * 2027 : passer cette constante à `null` rend le badge et le sous-titre
+ * d'avant, mot pour mot. Seul réglage daté de ce composant.
+ */
+const ACCROCHE_NOEL: { badge: string; sousTitre: string } | null = {
+  badge: "Pour Noël : ta famille en coloriage",
+  sousTitre:
+    "Envoie une photo de famille, on la transforme en coloriage à offrir pour Noël. Aperçu gratuit en 2 minutes.",
+};
 
 /** `noel` : les liens vers les fiches Noël, rendus côté serveur sous l'accroche 🎄. */
 export function Hero({ noel }: { noel?: ReactNode }) {
@@ -42,7 +56,7 @@ export function Hero({ noel }: { noel?: ReactNode }) {
         <div>
           <p className="mb-4 inline-flex items-center gap-2 rounded-full border-2 border-grape bg-white px-3 py-1 text-sm font-bold text-grape">
             <Sparkles className="h-4 w-4" strokeWidth={2.2} />
-            Aperçu gratuit, en 2 minutes
+            {ACCROCHE_NOEL ? ACCROCHE_NOEL.badge : "Aperçu gratuit, en 2 minutes"}
           </p>
 
           <h1 className="font-display text-4xl leading-[1.08] font-bold tracking-tight sm:text-5xl lg:text-6xl">
@@ -67,10 +81,19 @@ export function Hero({ noel }: { noel?: ReactNode }) {
             .
           </h1>
 
-          <p className="mt-6 max-w-lg text-lg text-muted">
-            Envoie une photo de famille, on la transforme en dessin au trait prêt
-            à colorier. À imprimer à la maison en 2 minutes.
-          </p>
+          {ACCROCHE_NOEL ? (
+            <>
+              <p className="mt-6 max-w-lg text-lg text-muted">{ACCROCHE_NOEL.sousTitre}</p>
+              {LIGNE_CARTE_NOEL && (
+                <p className="mt-2 max-w-lg text-base font-semibold">🎄 {LIGNE_CARTE_NOEL}</p>
+              )}
+            </>
+          ) : (
+            <p className="mt-6 max-w-lg text-lg text-muted">
+              Envoie une photo de famille, on la transforme en dessin au trait prêt
+              à colorier. À imprimer à la maison en 2 minutes.
+            </p>
+          )}
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <BoutonCreer origine="accueil" size="lg">

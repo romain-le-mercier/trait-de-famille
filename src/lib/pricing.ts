@@ -53,11 +53,11 @@ export function unitPrice(pack: Pack): string {
 /**
  * Ce que l'offre promet en plus du coloriage : le dessin acheté se télécharge
  * aussi en carte à plier (`/merci`, toute l'année). Une seule phrase, posée
- * par l'encart des fiches Noël, le bloc avant/après, `/creer`, `/apercu` et
- * `/debloquer` (T-027). Elle n'est pas datée (`/creer` est rendue au build) :
- * la retirer ici (supprimer l'export et ses cinq usages, ou la vider : `/apercu`
- * et `/debloquer` n'affichent alors plus rien), au premier déploiement après
- * le 6 janvier.
+ * par l'encart des fiches Noël, le bloc avant/après, `/creer`, `/apercu`,
+ * `/debloquer` (T-027) et le héros de l'accueil (T-026). Elle n'est pas datée
+ * (`/creer` est rendue au build) : la retirer ici (supprimer l'export et ses
+ * six usages, ou la vider : `/apercu`, `/debloquer` et le héros n'affichent
+ * alors plus rien), au premier déploiement après le 6 janvier.
  */
 export const LIGNE_CARTE_NOEL =
   "Aussi en carte de Noël à plier, à colorier et à offrir.";
