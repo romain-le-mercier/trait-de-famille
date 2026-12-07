@@ -32,21 +32,27 @@ export default function ConfidentialitePage() {
       <h2>Tes coloriages et tes crédits</h2>
       <p>
         Ton solde de crédits est enregistré dans ton compte, sur nos serveurs,
-        avec ton historique d&apos;achats. Les coloriages créés à partir de tes
-        photos y sont aussi conservés : le fichier sur l&apos;espace de stockage
-        de notre hébergeur, et sa fiche (à qui il appartient, s&apos;il est
-        débloqué) dans notre base de données.
+        avec ton historique d&apos;achats. Les coloriages créés depuis le 13
+        septembre 2026 y sont aussi conservés : le fichier sur l&apos;espace de
+        stockage de notre hébergeur, et sa fiche dans notre base de données (à
+        qui il appartient, s&apos;il est débloqué, sa date, le nom du fichier
+        photo envoyé, une empreinte de cette photo et les réglages choisis).
       </p>
       <p>
-        Un essai jamais débloqué est conservé 30 jours, puis effacé lors du
-        nettoyage automatique suivant. Un coloriage débloqué est conservé sans
-        limite de durée : aucun effacement automatique n&apos;est prévu.
+        Un essai jamais débloqué est conservé au moins 30 jours, puis effacé
+        lors d&apos;un nettoyage automatique qui n&apos;a pas de date fixe. Un
+        coloriage débloqué est conservé sans limite de durée : aucun effacement
+        automatique n&apos;est prévu. Des copies peuvent subsister dans les
+        sauvegardes de notre hébergeur pendant leur durée de conservation.
       </p>
       <p>
-        Ton navigateur en garde aussi une copie pour afficher ta galerie. Vider
-        les données du site efface cette copie, pas ce qui est sur nos serveurs.
-        Pour faire effacer tes coloriages ou ton compte, écris-nous (voir
-        «&nbsp;Tes droits&nbsp;» ci-dessous).
+        Ton navigateur garde aussi une copie de tes coloriages pour afficher ta
+        galerie, ainsi que la dernière photo que tu as déposée, jusqu&apos;au
+        dépôt suivant. Vider les données du site efface ces copies, pas ce qui
+        est sur nos serveurs. Les coloriages créés avant le 13 septembre 2026
+        n&apos;existent que dans ton navigateur : les vider les efface
+        définitivement. Pour faire effacer tes coloriages ou ton compte,
+        écris-nous (voir «&nbsp;Tes droits&nbsp;» ci-dessous).
       </p>
 
       <h2>Paiement</h2>
