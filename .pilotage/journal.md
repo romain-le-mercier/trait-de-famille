@@ -109,3 +109,4 @@ Ce que personne d'autre ne peut relever : la date exacte de mise en production, 
 | 2026-12-07 | T-027 | validé | ddc8437 | — | Valideur : 4 critères atteints ; à vérifier à l'œil après MEP /debloquer (Stripe actif) et /apercu avec dessin ; ligne « de Noël » à retirer après le 06/01 ; lint cassé et .next root-owned préexistants |
 - 2026-12-07 — T-027 en prod (aaa5b2e, image servie = commit) : /debloquer et /apercu 200 ; « Aussi en carte de Noël à plier, à colorier et à offrir. » présente dans le build servi (rendu côté client, conditionné au paiement actif). À retirer après le 06/01.
 | 2026-12-07 | T-026 | pris | | | |
+| 2026-12-07 | T-026 | livré (fait) | 40f9081 | base : creer-clique 12 (14 j) / 12 (28 j) toutes origines, photo-deposee 5 (28 j) ; liens Noël accueil 21 → 21 | ACCROCHE_NOEL (Hero.tsx) : badge + sous-titre de Noël + LIGNE_CARTE_NOEL ; à retirer avec LIGNE_CARTE_NOEL après le 06/01 ; critère 1 mesuré dans <main> (le header précède) |
