@@ -818,8 +818,7 @@ const NOEL: Sujet[] = [
       "Le revers vide attend un prénom : une chaussette par enfant, accrochée au manteau de la cheminée ou à la porte de la chambre, et chacun reconnaît la sienne le matin de Noël.",
   },
   // T-005 : deuxième série, sur la longue traîne (sujet rare, âge, usage précis).
-  // Partie avec l'`intro` seule : « dessin », « colorier » et « ideeNoel »
-  // s'écrivent d'après l'image publiée, par un ticket séparé.
+  // « dessin », « colorier » et « ideeNoel » écrits d'après l'image publiée (T-033).
   {
     slug: "lutin-farceur-de-noel",
     nom: "un lutin farceur assis au bord d'une étagère, jambes pendantes, bonnet pointu, grand sourire malicieux, un rouleau de papier toilette déroulé à côté de lui",
@@ -830,6 +829,12 @@ const NOEL: Sujet[] = [
     intro:
       "Le lutin farceur assis au bord d'une étagère, les jambes dans le vide, à côté du rouleau de papier toilette qu'il vient de dérouler. Le dessin qui va avec ses bêtises de décembre.",
     difficulte: "enfant",
+    dessin:
+      "Le lutin est assis sur une planche de bois, les mains sur les genoux et les jambes dans le vide. Il a les oreilles pointues, des cheveux bouclés, un grand sourire et un bonnet rayé terminé par un pompon. Sa veste est couverte de zigzags, avec un col à pointes, des boutons et une ceinture ; ses chaussures se recourbent au bout. Sur l'étagère, à côté de lui : une plante en pot, une pile de livres, une petite étoile, et le rouleau de papier toilette dont la bande pend jusqu'en bas.",
+    colorier:
+      "Le dessin compte beaucoup de petites zones : les zigzags de la veste, les rayures du bonnet et des chaussettes, les livres. D'où l'âge annoncé, dès cinq ans, avec des feutres fins. Rouge et vert pour la tenue, en alternant les rayures ; brun pour le bois de l'étagère, des couleurs vives pour les livres. Le papier toilette peut rester blanc : c'est lui qui raconte la bêtise.",
+    ideeNoel:
+      "Pour les familles qui font venir un lutin en décembre, le coloriage peut annoncer sa première bêtise : posé le matin sur la table du petit-déjeuner, à côté d'un vrai rouleau déroulé. Découpé en suivant son contour, le lutin se colle aussi sur la face d'une carte à plier, l'intérieur restant libre pour un mot.",
   },
   {
     slug: "lettre-au-pere-noel",
@@ -841,6 +846,12 @@ const NOEL: Sujet[] = [
     intro:
       "Une feuille de lettre bordée d'une frise de houx, de sucres d'orge et d'étoiles, le Père Noël dans le coin du haut. Le centre est fait de grandes lignes vides : on colorie le cadre, on écrit sa liste au milieu.",
     difficulte: "tout-petit",
+    dessin:
+      "Le cadre fait tout le tour de la feuille : feuilles de houx avec leurs baies, sucres d'orge rayés et étoiles, en alternance. En haut à droite, le Père Noël passe la tête et les mains par-dessus le cadre, les yeux plissés de rire et la barbe bouclée. Au centre, dix lignes pour écrire, les deux premières plus courtes pour lui laisser la place.",
+    colorier:
+      "Les contours sont épais et les formes simples, d'où l'âge annoncé, dès trois ans. Vert pour le houx, rouge pour les baies, rayures rouges et blanches pour les sucres d'orge, jaune pour les étoiles, rouge encore pour le bonnet et le manteau du Père Noël. Mieux vaut colorier avant d'écrire, pour ne pas baver sur les lignes. Un enfant qui n'écrit pas encore peut dessiner ses envies sur les lignes, ou les dicter à un grand.",
+    ideeNoel:
+      "La lettre se plie en trois et se glisse dans une enveloppe, ou se pose au pied du sapin la veille de Noël. Une copie gardée chaque année et rangée avec les décorations devient une petite archive de famille : on y retrouve l'écriture et les envies de chaque âge.",
   },
   {
     slug: "mandala-de-noel",
@@ -852,6 +863,12 @@ const NOEL: Sujet[] = [
     intro:
       "Un mandala rond où flocons, petits sapins, boules et étoiles tournent en anneaux autour d'une étoile centrale. Les motifs se répètent : on choisit une couleur par anneau, et le dessin se colorie en plusieurs soirées.",
     difficulte: "ado",
+    dessin:
+      "Au centre, une grande étoile faite de plusieurs étoiles emboîtées, aux branches fines et pointues. Autour, les anneaux se succèdent : de petites étoiles, puis des sapins et des boules décorées en alternance, des feuilles de houx, et sur le bord des flocons de neige de formes différentes, des branches de sapin avec leurs pommes de pin et quelques petits paquets. Le même motif revient tout autour du cercle.",
+    colorier:
+      "C'est le plus détaillé de la série : beaucoup de petites zones, des branches des flocons aux spirales des boules. Il est annoncé dès huit ans et convient aussi aux adultes, avec des feutres fins ou des crayons bien taillés. On le colorie du centre vers le bord, une couleur par anneau : or pour l'étoile, vert pour les sapins, rouge pour les boules, des bleus pour les flocons.",
+    ideeNoel:
+      "Posé sur la table début décembre, le mandala se colorie à plusieurs mains, chacun son anneau, jusqu'à Noël. Terminé, il se découpe en rond et devient un set de table pour le réveillon, ou s'encadre et ressort chaque année avec les décorations.",
   },
   {
     slug: "etoile-de-noel",
@@ -863,6 +880,12 @@ const NOEL: Sujet[] = [
     intro:
       "Une grande étoile à cinq branches au double contour, entourée de petites étoiles et de points qui brillent. Une seule grande forme : un premier coloriage de Noël, et une étoile à découper pour le haut du sapin.",
     difficulte: "tout-petit",
+    dessin:
+      "Une grande étoile à cinq branches occupe le milieu de la page, tracée par deux contours : une large bordure tout autour, et le cœur de l'étoile au centre. Autour d'elle, huit petites étoiles et une vingtaine de petits ronds sont semés sur le fond blanc.",
+    colorier:
+      "Les traits sont très épais et les zones peu nombreuses : la grande étoile, sa bordure, les petites étoiles et les ronds. C'est pourquoi il est annoncé dès trois ans, avec des craies grasses ou de gros feutres. Jaune ou doré pour le cœur, une autre couleur pour la bordure, et un coup de feutre pour chaque petit rond. Le fond peut se faire en bleu nuit, pour une étoile dans le ciel.",
+    ideeNoel:
+      "Coloriée et découpée en suivant le contour extérieur, la grande étoile se colle sur un carton et se fixe en haut du sapin, ou se suspend à la fenêtre. Les petites étoiles, découpées à part, deviennent des étiquettes de cadeaux : un prénom au dos de chacune.",
   },
   {
     slug: "ange-de-noel",
@@ -874,6 +897,12 @@ const NOEL: Sujet[] = [
     intro:
       "Un ange debout, les ailes grandes ouvertes, l'auréole au-dessus de la tête et une petite étoile entre les mains. La robe est une grande zone, les plumes des ailes demandent un feutre plus fin.",
     difficulte: "enfant",
+    dessin:
+      "L'ange est une petite fille aux longs cheveux bouclés, couronnés de fleurs, l'auréole au-dessus de la tête. Elle sourit et tient contre elle une étoile qui brille. Ses ailes s'ouvrent de chaque côté en rangées de plumes. Sa robe aux manches larges est semée d'étoiles et de spirales et bordée de frises. Elle se tient pieds nus sur un nuage, d'où pendent deux petites boules de Noël.",
+    colorier:
+      "Le dessin mêle grandes zones et petits détails : la robe et les ailes sont larges, mais les frises, les étoiles de la robe et les plumes demandent un feutre fin. D'où l'âge annoncé, dès cinq ans. Une idée de couleurs : blanc et bleu ciel pour la robe, or pour l'auréole et les étoiles, et une couleur claire différente pour chaque rangée de plumes.",
+    ideeNoel:
+      "Découpé avec ses ailes, l'ange se colle sur un carton fin et se pose en haut du sapin, à la place de l'étoile. Colorié par chaque enfant de la maison, il se fixe aussi sur les vitres de la fenêtre, où il attend la nuit de Noël.",
   },
   {
     slug: "pere-noel-maternelle",
@@ -885,6 +914,12 @@ const NOEL: Sujet[] = [
     intro:
       "Le Père Noël en gros plan, qui fait coucou de la main sous son bonnet à pompon. Contours très épais, presque pas de détails : de quoi le colorier seul en petite ou moyenne section.",
     difficulte: "tout-petit",
+    dessin:
+      "Le Père Noël est dessiné de très près : la tête et le haut du corps remplissent la feuille. Il lève la main pour dire bonjour, sourit sous sa grosse moustache et sa barbe en nuage, et porte un bonnet à large bordure dont le pompon retombe sur le côté. En bas, on voit juste le haut de son manteau et un bouton.",
+    colorier:
+      "Les traits sont très épais et les zones très grandes : le bonnet, le visage, la barbe, la main. C'est ce qui le rend accessible dès trois ans, en petite section, avec des craies grasses ou de gros feutres. Rouge pour le bonnet et le manteau, rose pour les joues et le nez ; la barbe et le pompon restent blancs. Le bas du manteau n'est pas fermé par un trait : on le colorie jusqu'au bord de la feuille.",
+    ideeNoel:
+      "En classe ou à la maison, c'est un coloriage qu'un petit fait seul et qu'il aime offrir : collé sur un carton plié, il devient une carte, le Père Noël qui fait coucou en couverture. Plusieurs coloriés à la suite font aussi une frise pour le couloir de l'école.",
   },
   {
     slug: "sapin-de-noel-facile",
@@ -896,6 +931,12 @@ const NOEL: Sujet[] = [
     intro:
       "Un sapin en trois triangles empilés, une grosse étoile au sommet et cinq grosses boules rondes. Les contours sont très épais : à trois ans, on le colorie seul, avec des craies grasses.",
     difficulte: "tout-petit",
+    dessin:
+      "Le sapin est fait de trois triangles posés l'un sur l'autre, du plus petit en haut au plus grand en bas, sur un tronc rectangulaire. Une grosse étoile le coiffe. Les boules ont chacune leur petit crochet : deux sur l'étage du milieu, trois sur l'étage du bas ; le triangle du haut reste vide.",
+    colorier:
+      "Les contours sont très épais et chaque zone est grande, une seule chose à colorier à la fois. C'est pourquoi il est annoncé dès trois ans, avec des craies grasses ou de gros feutres. Vert pour les trois triangles, marron pour le tronc, jaune pour l'étoile, et une couleur différente par boule : une bonne façon de nommer les couleurs en coloriant.",
+    ideeNoel:
+      "Le triangle du haut, laissé vide, peut recevoir une gommette, des paillettes collées ou une boule dessinée par l'enfant. Découpé, le sapin se colle sur la porte de la chambre, ou sur la face d'une carte pour les grands-parents.",
   },
   {
     slug: "creche-de-noel",
@@ -907,6 +948,12 @@ const NOEL: Sujet[] = [
     intro:
       "La crèche sous son étable en bois : Marie, Joseph, l'enfant Jésus dans la mangeoire, le bœuf et l'âne, et l'étoile au-dessus du toit. Toute la scène tient sur une page, à colorier personnage par personnage.",
     difficulte: "enfant",
+    dessin:
+      "L'étable est faite de poutres de bois sous un toit de paille, avec des bottes de foin au fond. Marie est agenouillée, les mains jointes, la tête couverte d'un voile ; Joseph se tient debout, appuyé sur son bâton de berger, une main sur le cœur. Entre eux, l'enfant Jésus dort, emmailloté, dans une mangeoire pleine de paille. Le bœuf et l'âne sont couchés de chaque côté. Dans le ciel : une grande étoile, d'autres plus petites et un croissant de lune.",
+    colorier:
+      "La scène compte beaucoup de zones moyennes : personnages, animaux, poutres, paille. Elle est annoncée dès cinq ans et se colorie mieux en plusieurs fois, personnage par personnage. Bleu pour le voile de Marie, brun ou ocre pour la robe de Joseph, différents bruns pour le bois et les animaux, jaune paille pour le toit et la mangeoire. Le ciel peut se faire en bleu nuit, les étoiles laissées blanches ou dorées.",
+    ideeNoel:
+      "Coloriée pendant l'Avent, elle se pose à côté de la crèche de la maison, ou la remplace quand on n'en a pas. Les personnages et les animaux, découpés et collés sur du carton avec un pied plié derrière, deviennent une petite crèche à poser, que l'on installe à mesure qu'on les colorie.",
   },
   {
     slug: "pain-d-epices-de-noel",
@@ -918,6 +965,12 @@ const NOEL: Sujet[] = [
     intro:
       "Un bonhomme en pain d'épices, bras écartés, le glaçage en zigzags aux poignets et aux chevilles, trois bonbons pour boutons. Un seul brun pour le biscuit, et toutes les couleurs pour les bonbons.",
     difficulte: "tout-petit",
+    dessin:
+      "Le bonhomme est vu de face : une grande tête ronde, deux yeux ronds et un large sourire. Il a les bras écartés et les jambes ouvertes. Le glaçage dessine des zigzags aux deux mains et aux deux pieds. Il porte au cou un nœud papillon rayé, et trois boutons ronds descendent le long de son ventre.",
+    colorier:
+      "Une seule grande forme aux contours épais : c'est ce qui le rend accessible dès trois ans. Le biscuit se colorie d'un seul brun, clair ou foncé ; les zigzags du glaçage restent blancs. Les petites zones, nœud papillon et boutons, prennent les couleurs vives des bonbons : rouge, vert, jaune. Les rayures du nœud peuvent se colorier une sur deux.",
+    ideeNoel:
+      "Colorié puis découpé, le bonhomme décore la table du goûter de Noël, posé à côté de vrais biscuits faits ensemble. Plusieurs bonshommes alignés, collés main dans la main, font une guirlande de pain d'épices pour la cuisine.",
   },
 ];
 
