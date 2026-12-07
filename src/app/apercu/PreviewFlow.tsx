@@ -35,7 +35,7 @@ import {
   type StrokeWidth,
 } from "@/lib/lineart/types";
 import { findTest, saveTest, testedKeys, unlockArtwork } from "@/lib/artworks";
-import { formatPrice, PACKS } from "@/lib/pricing";
+import { formatPrice, LIGNE_CARTE_NOEL, PACKS } from "@/lib/pricing";
 import { useAccount, useAppStore, useHydrated } from "@/lib/store";
 import { getArtworkHd, getDraftPhoto } from "@/lib/storage";
 
@@ -605,6 +605,9 @@ export function PreviewFlow() {
               </ButtonLink>
             </>
           )}
+
+          {/* T-027 : la carte à plier, dite là où l'on décide de payer. */}
+          <p className="mt-3 text-center text-sm font-semibold">{LIGNE_CARTE_NOEL}</p>
 
           <Link
             href={avecVariante("/creer", variante)}

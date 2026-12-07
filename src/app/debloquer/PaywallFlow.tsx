@@ -18,7 +18,14 @@ import { Badge, Card } from "@/components/ui/Card";
 import { IncludedList } from "@/components/marketing/Pricing";
 import { suivre } from "@/lib/analytics";
 import { cx } from "@/lib/cx";
-import { DEFAULT_PACK_ID, formatPrice, getPack, PACKS, unitPrice } from "@/lib/pricing";
+import {
+  DEFAULT_PACK_ID,
+  formatPrice,
+  getPack,
+  LIGNE_CARTE_NOEL,
+  PACKS,
+  unitPrice,
+} from "@/lib/pricing";
 import { useAccount, useAppStore } from "@/lib/store";
 
 interface StripeStatus {
@@ -124,7 +131,7 @@ export function PaywallFlow() {
         </Card>
 
         <h2 className="mt-8 mb-3 font-display text-lg font-bold">Choisis ton offre</h2>
-        <div role="radiogroup" aria-label="Choisis ton offre" className="grid gap-3">
+        <div role="radiogroup" aria-label="Choisis ton offre" className="grid grid-cols-1 gap-3">
           {PACKS.map((option) => {
             const selected = option.id === packId;
             return (
@@ -141,8 +148,8 @@ export function PaywallFlow() {
                     : "border-line hover:border-ink",
                 )}
               >
-                <span>
-                  <span className="flex items-center gap-2 font-display text-lg font-bold">
+                <span className="min-w-0">
+                  <span className="flex flex-wrap items-center gap-x-2 gap-y-1 font-display text-lg font-bold">
                     {option.name}
                     {option.badge && (
                       <Badge className="whitespace-nowrap">{option.badge}</Badge>
@@ -171,6 +178,9 @@ export function PaywallFlow() {
             );
           })}
         </div>
+
+        {/* T-027 : la carte à plier, dite près du choix du pack et du bouton. */}
+        <p className="mt-4 text-center text-sm font-semibold">{LIGNE_CARTE_NOEL}</p>
 
         {error && (
           <p
