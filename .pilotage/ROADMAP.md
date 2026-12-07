@@ -49,6 +49,7 @@ elles répondaient en boucle, plus maintenant. C'est un candidat à la chute des
 - 2026-12-02 — Romain : idée « album de coloriage » (dossier `idees/album-coloriage.md`) mise de côté, « peut-être un jour ». Ni ticket ni conseil ; ne pas la reproposer sans demande de Romain.
 
 - 2026-11-30 — chef : la ligne « carte de Noël » (LIGNE_CARTE_NOEL, T-022) se retire au premier déploiement après le 06/01/2027 ; l'origine hub-encart (T-022) est à lire dans les tableaux de bord avec les autres origines de creer-clique.
+- 2026-12-07 — chef : au même déploiement après le 06/01/2027, retirer aussi ACCROCHE_NOEL (T-026 : badge et « pour Noël » de Hero.tsx) et les rappels de LIGNE_CARTE_NOEL ajoutés par T-027 sur /apercu et /debloquer.
 
 - 2026-11-30 — Romain : Stripe est live en production, première vente le 30/11. Le KPI nord (10 achats au 15/12) est réactivé ; « la saison se fait sans offre payante » ne tient plus. T-021 lancé (offre près du téléchargement, MEP avant le 12/12) ; T-019 absorbé.
 
