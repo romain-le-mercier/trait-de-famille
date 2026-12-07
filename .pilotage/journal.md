@@ -100,3 +100,4 @@ Ce que personne d'autre ne peut relever : la date exacte de mise en production, 
 | 2026-12-06 | T-029 | livré (fait) | abf8d0a | DELETE sans débit : avant 200 et solde 0→1 ; après 400/409, solde 0 (test) | Ligne debits_credit (migration 005) + debitId exigé au DELETE, 15 min, une fois ; debloquerEnLocal gardé (dessins sans oeuvreId). 44 tests verts. Critère après MEP à rejouer |
 | 2026-12-06 | T-029 | validé | abf8d0a | — | Valideur : 3/4 critères rejoués (44 tests), critère en ligne à rejouer après MEP (migration 005 au démarrage) ; faille résiduelle debloquerEnLocal déclarée ; lint react-hooks non rejoué |
 | 2026-12-06 | T-029 | en prod | 8fec7c2 | DELETE /api/credits/consume sans débit : 200 (+1 crédit) → 400/409 ; sans session → 401 | MEP moteur 02:25 ; contrôles chef : conteneur seul sur 8fec7c2, RestartCount 0, migrations 5/5 appliquées au démarrage, origine 200, critère 4 rejoué en ligne (DELETE sans session → 401) |
+| 2026-12-07 | T-030 | pris | | | |

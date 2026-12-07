@@ -31,9 +31,22 @@ export default function ConfidentialitePage() {
 
       <h2>Tes coloriages et tes crédits</h2>
       <p>
-        Les coloriages débloqués et le solde de crédits sont enregistrés dans le
-        stockage local de ton navigateur. Ils disparaissent si tu vides les
-        données du site. Télécharge les PDF que tu veux conserver.
+        Ton solde de crédits est enregistré dans ton compte, sur nos serveurs,
+        avec ton historique d&apos;achats. Les coloriages créés à partir de tes
+        photos y sont aussi conservés : le fichier sur l&apos;espace de stockage
+        de notre hébergeur, et sa fiche (à qui il appartient, s&apos;il est
+        débloqué) dans notre base de données.
+      </p>
+      <p>
+        Un essai jamais débloqué est conservé 30 jours, puis effacé lors du
+        nettoyage automatique suivant. Un coloriage débloqué est conservé sans
+        limite de durée : aucun effacement automatique n&apos;est prévu.
+      </p>
+      <p>
+        Ton navigateur en garde aussi une copie pour afficher ta galerie. Vider
+        les données du site efface cette copie, pas ce qui est sur nos serveurs.
+        Pour faire effacer tes coloriages ou ton compte, écris-nous (voir
+        «&nbsp;Tes droits&nbsp;» ci-dessous).
       </p>
 
       <h2>Paiement</h2>
