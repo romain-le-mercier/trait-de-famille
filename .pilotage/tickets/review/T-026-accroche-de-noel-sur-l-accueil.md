@@ -77,3 +77,19 @@ Revue adversariale du 2026-12-07 (léger, `reviewer-fiabilite` seul) : 3 défaut
 - Mineur : captures sans police emoji (voir plus haut).
 
 ## Validation PM
+
+**VALIDÉ** le 2026-12-07 par /valider (agent valideur). Reste en `review/` : passage en `done/`, merge, push et MEP reviennent au chef d'orchestre.
+
+Critères rejoués :
+- [atteint, écart déclaré] « Noël » et `LIGNE_CARTE_NOEL` avant le premier lien `/creer` du héros, title et meta inchangés (diff + capture 390 px). Le seul `/creer` antérieur est le bouton du header (`SiteHeader.tsx:77`), hors périmètre ; lecture fidèle à l'intention du ticket. Octets non rejoués.
+- [atteint] Les 21 liens `/coloriages/noel/` restent (liste non touchée, visible sous le CTA). Compte non rejoué.
+- [atteint] Bouton visible sans défiler à 390 px (y ≈ 460–516 / 844) et 1280 px. `scrollWidth` non rejoué.
+- [atteint] Clic → `creer-clique` {origine: accueil} : `<BoutonCreer origine="accueil">` inchangé. Sonde non rejouée.
+- [atteint] Retrait en une constante : `ACCROCHE_NOEL = null` rend badge et sous-titre d'origine mot pour mot, sans ligne carte.
+- Complément : `pnpm typecheck` OK ; `pnpm test` 38 réussis, 6 ignorés.
+
+Réserves du valideur (recopiées) :
+- La ROADMAP du PM cite seulement `LIGNE_CARTE_NOEL` pour le retrait du 06/01. Il faut y ajouter `ACCROCHE_NOEL`, sinon le badge et le sous-titre « pour Noël » resteront en ligne en janvier. Le dev le signale.
+- La base `creer-clique` d'origine `accueil` n'est pas ventilée : 12 toutes origines confondues. Il faut la relire dans le cockpit avant le 28/12.
+- Le 🎄 s'affiche en carré dans la capture headless faute de police emoji. À vérifier à l'œil après la mise en production.
+- `pnpm lint` est cassé, ce qui était déjà le cas avant ce ticket.
