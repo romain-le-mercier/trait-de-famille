@@ -64,3 +64,18 @@ Ce que le PM ne voit pas :
 - Un fichier dont la suppression échoue reste orphelin sur le volume, sans balayage.
 
 Revue adversariale du 2026-12-07 (niveau léger, reviewer-fiabilite seul, sans contre-expert) : 5 défauts rapportés, 5 retenus et corrigés, 0 mineur noté, 1 hérité remonté au PM (contact `[à compléter]`), 0 réfuté.
+
+## Validation PM
+
+**VALIDÉ** le 2026-12-07 par /valider (agent valideur, sur `ticket/T-030` à 6edd18a contre `main`). Le ticket reste en `review/` : passage en `done/`, merge, push et MEP reviennent au chef d'orchestre.
+
+Critères rejoués :
+- [atteint] `git show ticket/T-030:…/page.tsx | grep -c "stockage local de ton navigateur"` → `0`.
+- [atteint] 30 jours pour les essais non payés, sans limite pour les œuvres payées : `oeuvres.ts:12` `JOURS_AVANT_EXPIRATION = 30` ; `purgerEssaisExpires` filtre `debloquee_le IS NULL`, seul `DELETE FROM oeuvres` du dépôt ; `purgerParfois` probabiliste à 2 % (« pas de date fixe »), appelé par `generate/route.ts:139`.
+- [NON VÉRIFIABLE avant MEP] Page en ligne sans la phrase fausse après MEP + purge Cloudflare : à rejouer par le chef après MEP (curl direct → 403 Cloudflare depuis le poste, passer par le chemin SSH du ticket).
+
+Périmètre respecté (4 fichiers : `page.tsx` section « Tes coloriages et tes crédits » seule, ticket, journal).
+
+Réserves du valideur (telles quelles) :
+- Le contact reste `[à compléter]`, donc la phrase « écris-nous » ne mène à aucune adresse. Le dev l'a remonté au PM, et c'est hors périmètre du ticket.
+- Je n'ai pas relu chaque citation fichier:ligne des migrations ni de `stockage.ts`. J'ai contrôlé celles qui portent sur la durée de conservation, c'est-à-dire sur les critères 1 et 2.
