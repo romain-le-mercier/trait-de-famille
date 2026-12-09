@@ -48,6 +48,10 @@ export interface Sujet {
   ideeNoel?: string;
   /** Un passage de `ideeNoel` rendu cliquable. */
   lienIdeeNoel?: LienDansTexte;
+  /** Un usage du dessin imprimé hors saison (fiches hors Noël, T-034). */
+  ideeActivite?: string;
+  /** Un passage de `ideeActivite` rendu cliquable. */
+  lienIdeeActivite?: LienDansTexte;
   /**
    * Date (ISO) de la dernière révision du texte de la fiche : celle du commit
    * qui l'a changé, jamais une date inventée. Le sitemap prend la plus récente
@@ -402,6 +406,8 @@ const ANIMAUX: Sujet[] = [
  * Deux principes de composition, appris sur le lot animaux : un sujet par
  * page, occupant vraiment la page ; et des noms savants toujours doublés du
  * nom que les enfants emploient, parce que c'est celui qu'on tape.
+ *
+ * « dessin », « colorier » et « ideeActivite » écrits d'après l'image publiée (T-034).
  */
 const DINOSAURES: Sujet[] = [
   {
@@ -411,6 +417,12 @@ const DINOSAURES: Sujet[] = [
     intro:
       "Un dinosaure debout sur deux pattes, avec de gros yeux ronds et une queue relevée. C'est le plus simple de la série : quelques grandes zones, rien de pointu, idéal pour commencer.",
     difficulte: "tout-petit",
+    dessin:
+      "Un petit dinosaure de dessin animé, debout sur ses pattes arrière, qui sourit de toute sa bouche. Ses grands yeux ronds ont chacun un reflet blanc, ses narines sont deux petits ronds, et une rangée de piques arrondies descend du haut de sa tête jusqu'au bout de sa queue, relevée sur la droite. Aucun décor autour de lui.",
+    colorier:
+      "Le ventre, la tête et la queue sont trois grandes surfaces : un enfant de trois ans les remplit au gros feutre sans s'arrêter. Les piques du dos sont plus petites, mais restent larges et bien fermées. Le vert est le choix classique ; un violet pour le corps et un jaune pour les piques, c'est tout aussi réussi, et les yeux restent blancs.",
+    ideeActivite:
+      "C'est un bon premier coloriage pour un tout-petit qui découvre les feutres. Une fois fini, on lui demande comment s'appelle son dinosaure et on écrit le prénom choisi en grand sous le dessin : il retrouvera son personnage sur la porte du frigo pendant des semaines.",
   },
   {
     slug: "t-rex",
@@ -419,6 +431,16 @@ const DINOSAURES: Sujet[] = [
     intro:
       "Le tyrannosaure en position d'attaque, gueule ouverte et queue tendue en équilibre. Les dents forment une rangée de petites zones : de quoi occuper les feutres fins après avoir rempli le corps.",
     difficulte: "enfant",
+    dessin:
+      "Le tyrannosaure se dresse de trois quarts, gueule grande ouverte sur deux rangées de dents pointues et une langue bien visible. Sa peau est semée de taches rondes, du crâne jusqu'à la queue qui remonte en courbe derrière lui. Ses deux petits bras portent des griffes, et à ses pieds poussent des fougères, des touffes d'herbe et quelques cailloux.",
+    colorier:
+      "Le corps et la queue font de grandes zones, mais les taches, les dents et les griffes demandent un feutre fin : c'est pour cela qu'il est annoncé dès cinq ans. On peut colorier les taches d'un ton plus foncé que le corps, un vert sombre sur un vert clair par exemple, garder les dents blanches et la langue rouge. Le tyrannosaure était un carnivore de la fin du Crétacé.",
+    ideeActivite:
+      "Pour un anniversaire sur le thème des dinosaures, ce T-Rex imprimé en plusieurs exemplaires fait un set de table qu'on colorie en attendant le gâteau. Tout le déroulé de l'après-midi est dans notre guide pour animer un anniversaire avec des coloriages.",
+    lienIdeeActivite: {
+      ancre: "animer un anniversaire avec des coloriages",
+      href: "/guides/anniversaire-enfant-coloriage",
+    },
   },
   {
     slug: "diplodocus",
@@ -427,6 +449,12 @@ const DINOSAURES: Sujet[] = [
     intro:
       "Un diplodocus de profil, le cou tendu vers le feuillage d'un arbre. Le corps traverse toute la largeur de la feuille — c'est le dessin de la série qui se colorie le plus vite.",
     difficulte: "tout-petit",
+    dessin:
+      "Un diplodocus souriant, tout en rondeurs, qui lève son long cou en arc pour approcher la tête d'un arbre feuillu. L'arbre, à droite, a un tronc qui s'évase à la base et un feuillage en nuage où l'on distingue de grosses feuilles. La queue du diplodocus redescend en longue courbe jusqu'en bas de la feuille ; ses quatre pattes ont de petits ongles ronds.",
+    colorier:
+      "Il n'y a presque que de grandes zones : le corps, le cou, la queue, le tronc et la couronne de l'arbre. Un enfant de trois ans peut tout faire au gros feutre. Une ligne sépare le dessous du cou et du ventre, de quoi y poser un ton plus clair. Le diplodocus était un herbivore du Jurassique : l'arbre, c'est son repas.",
+    ideeActivite:
+      "Au retour d'une promenade, on colle sur la couronne de l'arbre de vraies feuilles ramassées en chemin, ou des morceaux de papier vert déchirés. Le diplodocus colorié au feutre et l'arbre en collage : une activité d'une demi-heure qui marche dès trois ans.",
   },
   {
     slug: "triceratops",
@@ -435,6 +463,16 @@ const DINOSAURES: Sujet[] = [
     intro:
       "Un tricératops de trois quarts, collerette déployée et trois cornes en avant. La collerette est découpée en plaques : elle appelle une couleur différente par plaque, et le dessin y gagne.",
     difficulte: "enfant",
+    dessin:
+      "Le tricératops avance de trois quarts en souriant, ses deux longues cornes au-dessus des yeux et la petite au bout du museau, juste au-dessus d'un bec recourbé. Sa collerette est bordée de pointes et ornée de taches, comme tout son corps. Autour de lui, des buissons, une pierre, des fougères et un chemin sinueux qui traverse le bas du dessin.",
+    colorier:
+      "Les taches de la peau et le bord de la collerette font beaucoup de petites zones fermées : un feutre fin aide, d'où l'âge annoncé de cinq ans. Le corps peut rester d'une seule couleur, un brun ou un vert, avec des taches plus foncées. Les cornes et le bec en beige, le chemin couleur sable, et le tricératops ressort tout seul. Il broutait des plantes, à la fin du Crétacé.",
+    ideeActivite:
+      "Un jour de pluie, on prolonge le chemin du dessin hors de la feuille : une deuxième feuille scotchée à côté, et l'enfant dessine où mène la promenade du tricératops. D'autres idées pour les après-midi à la maison sont réunies dans nos activités pour les jours de pluie.",
+    lienIdeeActivite: {
+      ancre: "activités pour les jours de pluie",
+      href: "/guides/activites-enfants-jour-de-pluie",
+    },
   },
   {
     slug: "stegosaure",
@@ -443,6 +481,12 @@ const DINOSAURES: Sujet[] = [
     intro:
       "Un stégosaure de profil, avec sa double rangée de plaques sur le dos et les quatre pointes de sa queue. Les plaques sont des zones bien séparées : c'est le dessin parfait pour un dégradé.",
     difficulte: "enfant",
+    dessin:
+      "Le stégosaure marche vers la gauche, la tête basse et l'air content. Sur son dos se dressent de grandes plaques en forme de feuille, striées de lignes, plus hautes au milieu du dos qu'aux deux bouts. Sa peau est couverte de taches irrégulières et sa queue se termine par des pointes dressées. Au sol, quelques plantes et des cailloux.",
+    colorier:
+      "Les plaques sont la partie amusante : chacune est une zone bien fermée, partagée par ses stries. On peut passer du jaune à l'orange puis au rouge d'une plaque à l'autre, ou alterner deux couleurs. Le corps, plus grand, se colorie d'abord ; les taches ensuite, d'un ton plus foncé. Annoncé dès cinq ans. Le stégosaure, herbivore, vivait au Jurassique.",
+    ideeActivite:
+      "C'est le dessin idéal pour apprendre ce qu'est un dégradé avec trois crayons seulement. Imprimé deux fois, il permet aussi un petit jeu entre frères et sœurs : chacun choisit ses couleurs sans regarder l'autre, et on compare les deux stégosaures à la fin.",
   },
   {
     slug: "velociraptor",
@@ -451,6 +495,12 @@ const DINOSAURES: Sujet[] = [
     intro:
       "Un vélociraptor en pleine course, le corps penché à l'horizontale et la grande griffe du pied relevée. Les pattes fines demandent une main déjà sûre.",
     difficulte: "ado",
+    dessin:
+      "Un vélociraptor lancé en pleine course vers la droite, gueule ouverte sur une rangée de dents. Son corps est zébré de rayures, ses bras tendus portent de longues griffes, et la grande griffe recourbée de ses pieds est bien visible. Derrière lui, tout un décor : des montagnes, des palmes, des fougères, des rochers et un sentier semé de cailloux.",
+    colorier:
+      "Les rayures découpent le corps en dizaines de bandes étroites, et le décor ajoute autant de petites zones : c'est pour cela qu'il est annoncé dès huit ans. Mieux vaut commencer par l'animal, dans deux tons de brun ou de vert, puis passer au décor avec des couleurs plus pâles pour qu'il ne s'y perde pas. Les scientifiques pensent qu'il portait des plumes ; ici, il est dessiné en écailles.",
+    ideeActivite:
+      "C'est un coloriage qui se fait en plusieurs fois : le vélociraptor un soir, les montagnes le lendemain, la végétation le week-end. Rangé dans une pochette avec ses feutres, il devient un projet au long cours pour un enfant de huit ou neuf ans qui aime les dinosaures.",
   },
   {
     slug: "brachiosaure",
@@ -459,6 +509,12 @@ const DINOSAURES: Sujet[] = [
     intro:
       "Un brachiosaure dressé, pattes avant plus longues que les arrière et petite tête tout en haut du cou. Le dessin se lit à la verticale : il remplit la feuille dans le sens de la hauteur.",
     difficulte: "tout-petit",
+    dessin:
+      "Un brachiosaure souriant, la tête tout en haut de la feuille au bout d'un cou dressé presque droit. Son dos descend en pente douce des épaules vers la queue, qui s'enroule en bas à droite. Ses quatre pattes, épaisses comme des colonnes, ont de petits ongles ronds. Une ligne de sol, et c'est tout : rien d'autre n'encombre la feuille.",
+    colorier:
+      "Il n'y a que de grandes zones aux contours épais, faciles à remplir dès trois ans. Une ligne court le long du cou et sous le ventre : le dessous peut prendre un ton plus clair que le dos. Un bleu, un vert ou un gris pour le corps, un jaune pâle dessous. Comme le diplodocus, le brachiosaure était un grand herbivore du Jurassique.",
+    ideeActivite:
+      "Les longs cous de la série, brachiosaure, diplodocus et famille de dinosaures, sont tous annoncés dès trois ans. Imprimés ensemble, ils occupent une matinée de vacances sans changer de niveau, et finissent en frise au-dessus du lit, du plus grand au plus petit.",
   },
   {
     slug: "spinosaure",
@@ -467,6 +523,12 @@ const DINOSAURES: Sujet[] = [
     intro:
       "Un spinosaure de profil, avec sa grande voile dorsale nervurée et son museau allongé de crocodile. La voile est divisée par ses nervures en une dizaine de bandes à colorier séparément.",
     difficulte: "ado",
+    dessin:
+      "Le spinosaure se tient sur ses pattes arrière, son museau allongé garni de dents tourné vers la droite. Sa voile dorsale, tendue sur une dizaine de rayons, est remplie de petites écailles, comme tout son corps. Sa longue queue part à l'horizontale puis remonte en crochet. Au sol, un ruisseau serpente entre des rochers, des fougères et des cailloux.",
+    colorier:
+      "Les écailles couvrent tout : il y en a des centaines, chacune fermée. C'est un vrai coloriage de patience, annoncé dès huit ans. On peut se simplifier la tâche en coloriant par bandes : une couleur pour la voile, une autre pour le dos, une plus claire pour le ventre. Le spinosaure vivait au Crétacé et se nourrissait surtout de poissons.",
+    ideeActivite:
+      "Avec le dimétrodon de la même série, c'est un jeu des différences tout trouvé : tous deux ont une voile sur le dos, mais l'un est un dinosaure et l'autre a vécu bien avant eux. On imprime les deux, et l'enfant cherche ce qui les distingue en coloriant.",
   },
   {
     slug: "ankylosaure",
@@ -475,6 +537,12 @@ const DINOSAURES: Sujet[] = [
     intro:
       "Un ankylosaure ramassé sur ses pattes, le dos couvert de plaques et la massue de sa queue posée au sol. La carapace forme une mosaïque de petites zones fermées.",
     difficulte: "enfant",
+    dessin:
+      "L'ankylosaure avance de trois quarts, le dos en dôme couvert de bandes de plaques, chacune hérissée d'une pointe. D'autres pointes dépassent sur ses flancs et deux petites cornes encadrent l'arrière de sa tête. Sa queue se relève derrière lui et porte en l'air sa massue osseuse, à deux bosses. Le sol est semé de touffes d'herbe et de pierres.",
+    colorier:
+      "La carapace se colorie bande par bande : chaque plaque, chaque pointe est une zone fermée, assez grande pour un enfant de cinq ans au feutre moyen. Les pointes en beige ou en blanc ressortent sur une carapace brune ou olive. Les pattes, plissées, se font en dernier. L'ankylosaure était un herbivore du Crétacé ; sa massue lui servait à se défendre.",
+    ideeActivite:
+      "En coloriant, on compte les pointes de la carapace avec l'enfant : un bon exercice de numération en grande section, qui donne une raison de finir chaque bande. Le total s'écrit ensuite en gros dans le coin vide en haut à gauche, en guise de signature.",
   },
   {
     slug: "parasaurolophus",
@@ -483,6 +551,16 @@ const DINOSAURES: Sujet[] = [
     intro:
       "Un parasaurolophus debout, reconnaissable à la longue crête creuse qui part de son crâne vers l'arrière. Le corps est tout en courbes, sans un seul angle vif.",
     difficulte: "enfant",
+    dessin:
+      "Le parasaurolophus se tient debout, sa longue crête striée partant du crâne en arc vers l'arrière. Il sourit, les bras repliés devant lui ; des bandes et des taches courent le long de son cou, de son dos et de sa queue. Derrière lui, un paysage complet : nuages, collines, fougères, buissons, rochers et un sentier au premier plan.",
+    colorier:
+      "Le corps est fait de grandes courbes, mais les bandes de la crête, du cou et de la queue ajoutent beaucoup de petites zones : il est annoncé dès cinq ans. Une idée : la crête d'une couleur vive, orange ou rouge, et le corps d'un ton plus calme. Le décor peut rester léger, quelques verts et un ciel bleu pâle. C'était un herbivore du Crétacé.",
+    ideeActivite:
+      "Un après-midi où l'on ne peut pas sortir, on invente le cri du parasaurolophus et toute une histoire autour du dessin : où va-t-il, qui croise-t-il sur le sentier ? Pour d'autres idées à la maison, voir nos activités pour un jour de pluie.",
+    lienIdeeActivite: {
+      ancre: "activités pour un jour de pluie",
+      href: "/guides/activites-enfants-jour-de-pluie",
+    },
   },
   {
     slug: "pteranodon",
@@ -491,6 +569,12 @@ const DINOSAURES: Sujet[] = [
     intro:
       "Un ptéranodon en vol, les ailes déployées d'un bord à l'autre de la feuille. Les membranes des ailes sont deux grandes surfaces vides : parfaites pour essayer un ciel au feutre.",
     difficulte: "enfant",
+    dessin:
+      "Le ptéranodon traverse le ciel, une aile levée vers le haut à droite, l'autre abaissée vers le bas à gauche. Sa tête porte un long bec pointu et une crête dirigée vers l'arrière ; les os de ses ailes sont dessinés en fines lignes, avec de petites griffes au pli de l'aile. Ses pattes pendent sous lui, et des nuages flottent tout autour.",
+    colorier:
+      "Les membranes des ailes sont deux grandes surfaces : un feutre large ou des crayons de couleur couchés les remplissent vite. Le corps, la tête et les os des ailes demandent plus de précision, d'où l'âge annoncé de cinq ans. Un brun-orange pour l'animal, un ciel bleu autour des nuages laissés blancs. Ce n'était pas un dinosaure mais un reptile volant.",
+    ideeActivite:
+      "Une fois colorié, on le découpe en suivant le contour, on le colle sur un carton fin et on le suspend à un fil au plafond de la chambre : le ptéranodon vole pour de bon. Avec deux ou trois exemplaires de couleurs différentes, cela fait un mobile.",
   },
   {
     slug: "iguanodon",
@@ -499,6 +583,12 @@ const DINOSAURES: Sujet[] = [
     intro:
       "Un iguanodon debout, avec la pointe de son pouce dressée comme un éperon — le détail qui l'a fait connaître. Le reste du dessin est volontairement sobre.",
     difficulte: "enfant",
+    dessin:
+      "L'iguanodon se tient debout, la bouche ouverte en un grand sourire, et lève une main en faisant un pouce en l'air : la pointe de son pouce se dresse comme un éperon. Des rayures et des taches courent sur son cou, son dos et ses pattes ; sa queue remonte en courbe derrière lui. Autour, de grandes feuilles et des rochers arrondis.",
+    colorier:
+      "Le ventre et le cou forment de larges zones claires, les rayures du dos de petites bandes : on colorie d'abord le corps d'une couleur moyenne, puis les rayures plus foncées. Annoncé dès cinq ans. Les feuilles du décor sont grandes et faciles, les rochers peuvent rester gris. L'iguanodon, herbivore du Crétacé, est l'un des premiers dinosaures décrits par les scientifiques.",
+    ideeActivite:
+      "Son pouce levé en fait une carte de félicitations toute trouvée : pour une dent tombée, un premier vélo sans roulettes ou une bonne note, on colorie l'iguanodon, on écrit « Bravo ! » dans le coin libre en haut à droite et on l'offre à l'enfant félicité.",
   },
   {
     slug: "allosaure",
@@ -507,6 +597,12 @@ const DINOSAURES: Sujet[] = [
     intro:
       "Un allosaure en marche, la gueule entrouverte et deux petites crêtes au-dessus des yeux. Plus élancé que le tyrannosaure, avec des bras nettement plus longs.",
     difficulte: "enfant",
+    dessin:
+      "L'allosaure marche vers la gauche, gueule ouverte sur ses dents pointues, deux petites cornes sur le haut du crâne. Son corps est couvert d'un quadrillage d'écailles et de plis, ses bras sont tendus vers l'avant, griffes recourbées, et sa queue se relève en arc derrière lui. Une simple ligne de terrain caillouteux sert de sol : pas d'autre décor.",
+    colorier:
+      "Le quadrillage d'écailles découpe le corps en petites cases, plus nombreuses sur la queue et le dos. Sans décor, on peut tout donner à l'animal : un dos plus foncé que le ventre, des cornes rouges ou orangées. Annoncé dès cinq ans, il demande un feutre fin pour les dents et les griffes. L'allosaure était un carnivore du Jurassique.",
+    ideeActivite:
+      "Imprimé à côté du T-Rex de la série, il permet de comparer deux grands carnivores : la forme de la tête, la longueur des bras, la position de la queue. Deux enfants prennent chacun le leur, et la discussion se fait toute seule pendant qu'ils colorient.",
   },
   {
     slug: "mosasaure",
@@ -515,6 +611,12 @@ const DINOSAURES: Sujet[] = [
     intro:
       "Un mosasaure qui file dans l'eau, corps de lézard allongé, quatre nageoires et une queue large. Ce n'était pas un dinosaure mais un reptile marin — la page le dit, autant l'apprendre en coloriant.",
     difficulte: "enfant",
+    dessin:
+      "Le mosasaure s'enroule dans l'eau, gueule ouverte et dents en avant, le corps couvert de grosses écailles. Ses quatre nageoires sont striées, et sa queue se termine par une nageoire dressée, comme celle d'un poisson. Autour de lui montent des bulles et ondulent des vagues ; en bas, des algues et un corail. Un cadre fait le tour de la page.",
+    colorier:
+      "Les écailles forment des centaines de petites cases, mais elles sont régulières : on peut les colorier par rangées. Annoncé dès cinq ans, il convient mieux aux enfants patients. Un bleu-vert pour le dos, un blanc crème pour le ventre, et un fond d'eau bleu entre les bulles laissées blanches. Les algues et le corail appellent du vert et de l'orange.",
+    ideeActivite:
+      "Pour l'eau, on peut essayer l'aquarelle ou la peinture diluée : un lavis bleu passé sur tout le fond, puis le mosasaure au feutre une fois sec. Mieux vaut alors imprimer sur un papier épais pour qu'il ne gondole pas. Le mosasaure vivait au Crétacé, dans les mers.",
   },
   {
     slug: "plesiosaure",
@@ -523,6 +625,12 @@ const DINOSAURES: Sujet[] = [
     intro:
       "Un plésiosaure qui sort la tête de l'eau au bout de son long cou, le corps porté par quatre nageoires. La ligne d'eau coupe le dessin en deux : deux ambiances à colorier différemment.",
     difficulte: "enfant",
+    dessin:
+      "Le plésiosaure sort de l'eau son long cou rayé, la tête souriante tournée vers la gauche. Ses nageoires, où l'on voit les os dessinés comme ceux d'une main, éclaboussent la surface. Derrière lui, une rive avec des arbres à gauche, des palmiers à droite, des collines, quelques nuages et un soleil qui rayonne en haut à droite.",
+    colorier:
+      "La surface de l'eau partage la feuille : au-dessus, le ciel et la rive ; en dessous, les vagues autour du corps. Le cou et le dos portent des rayures larges, faciles à suivre dès cinq ans. Deux bleus différents pour le ciel et la mer, un vert pour le plésiosaure et ses rayures en plus foncé. C'était un reptile marin, contemporain des dinosaures.",
+    ideeActivite:
+      "Avant des vacances au bord de la mer ou d'un lac, ce coloriage lance la conversation sur ce qui vit sous l'eau. On le glisse dans le sac de voyage avec quelques crayons : il occupe un enfant le soir de l'arrivée, pendant qu'on défait les valises.",
   },
   {
     slug: "dimetrodon",
@@ -531,6 +639,12 @@ const DINOSAURES: Sujet[] = [
     intro:
       "Un dimétrodon de profil, la voile de son dos tendue sur de longues épines. Il vivait bien avant les dinosaures : c'est le plus ancien de toute la série.",
     difficulte: "enfant",
+    dessin:
+      "Le dimétrodon avance à quatre pattes, écartées sur les côtés comme celles d'un lézard, la gueule ouverte sur des dents pointues. Sa voile se dresse sur son dos, tendue entre une douzaine de longues épines, le bord festonné entre chacune. Une rangée d'écailles court du dos à la queue. Il est posé sur un carré de terre avec quelques herbes et cailloux.",
+    colorier:
+      "La voile est la pièce maîtresse : chaque bande entre deux épines est une zone fermée, qu'on peut colorier en alternant deux couleurs ou en dégradé. Le corps est grand et sans détail, idéal pour un vert ou un brun uni. Annoncé dès cinq ans, pour les dents et les écailles du dos. Il vivait au Permien, bien avant les premiers dinosaures.",
+    ideeActivite:
+      "C'est le point de départ d'une frise du temps : le dimétrodon en premier, puis les dinosaures du Jurassique comme le stégosaure, puis ceux du Crétacé comme le T-Rex. On colle les coloriages dans l'ordre sur une longue bande de papier, et l'enfant voit que les dinosaures n'ont pas tous vécu ensemble.",
   },
   {
     slug: "archeopteryx",
@@ -539,6 +653,12 @@ const DINOSAURES: Sujet[] = [
     intro:
       "Un archéoptéryx posé sur une branche, ailes emplumées et longue queue à plumes. Le plumage demande beaucoup de petits traits : c'est le dessin le plus exigeant de la série.",
     difficulte: "ado",
+    dessin:
+      "L'archéoptéryx est perché sur une branche feuillue où pendent de petites baies. Une aile est levée, l'autre ramenée devant lui, et l'on voit au bout de ses ailes de petites griffes. Son bec porte des dents, sa tête et son corps sont couverts de plumes, et sa très longue queue emplumée tombe jusqu'au bas de la feuille.",
+    colorier:
+      "Chaque plume est tracée : il y en a des centaines, longues sur les ailes et la queue, petites sur le corps. C'est pour cela qu'il est annoncé dès huit ans. On colorie de préférence aux crayons de couleur, en suivant le sens des plumes. Un brun, un roux, le bout des ailes plus sombre ; les feuilles en vert, les baies en rouge.",
+    ideeActivite:
+      "Il a des plumes comme un oiseau, mais des dents et des griffes comme un dinosaure ; il vivait au Jurassique. Après l'avoir colorié, on peut observer les oiseaux d'un parc ou d'une mangeoire et comparer leurs plumes avec celles du dessin, carnet en main.",
   },
   {
     slug: "bebe-dinosaure",
@@ -547,6 +667,12 @@ const DINOSAURES: Sujet[] = [
     intro:
       "Un bébé dinosaure qui sort d'un œuf fendu, entouré de morceaux de coquille. Les formes sont rondes et les zones larges : c'est le plus facile de la série avec le dinosaure sympathique.",
     difficulte: "tout-petit",
+    dessin:
+      "Un bébé dinosaure sort d'un gros œuf fendu, un morceau de coquille posé sur la tête comme un chapeau. Il sourit, ses yeux sont deux ronds noirs, une tache ronde orne sa joue et des taches ovales décorent son dos. Une de ses mains est posée sur le bord de la coquille. Des éclats de coquille sont tombés au sol tout autour de l'œuf.",
+    colorier:
+      "La coquille et le bébé sont faits de grandes formes rondes, tracées d'un trait épais : parfait dès trois ans, au gros feutre. Les fissures de la coquille ne ferment presque aucune zone, on peut colorier par-dessus sans s'en soucier. Une coquille blanche ou crème, un bébé vert ou bleu, la joue en rose : trois couleurs suffisent.",
+    ideeActivite:
+      "Pour un aîné qui attend un petit frère ou une petite sœur, ce coloriage donne une façon douce de parler de l'arrivée du bébé. Il peut aussi décorer une invitation d'anniversaire sur le thème des dinosaures : on écrit la date et l'heure dans l'espace libre au-dessus de l'œuf.",
   },
   {
     slug: "oeuf-de-dinosaure",
@@ -555,6 +681,12 @@ const DINOSAURES: Sujet[] = [
     intro:
       "Trois œufs posés dans un nid de branchages, dont un qui commence à se fendre. Les branches du nid forment un entrelacs à colorier au feutre fin, autour de trois grandes formes simples.",
     difficulte: "tout-petit",
+    dessin:
+      "Trois œufs reposent dans un nid de branches entrelacées. Les deux du fond sont couverts de ronds de toutes tailles ; celui du milieu s'est fendu en haut, et une petite tête à bec en sort, qui ressemble plus à celle d'un poussin qu'à celle d'un dinosaure. Les branches du nid se croisent en tous sens au bas de la feuille.",
+    colorier:
+      "Les œufs sont trois grandes formes faciles à remplir dès trois ans ; les ronds qui les décorent font de petites zones à colorier d'une autre couleur. Le nid demande plus d'attention, ses branches formant un entrelacs serré : un marron et un beige en alternance. Des œufs vert pâle à pois foncés, ou chacun d'une couleur.",
+    ideeActivite:
+      "Au printemps, il trouve sa place à Pâques : imprimé en plusieurs exemplaires, il sert d'indice pour une chasse aux œufs ou de décor de table. Les plus grands peuvent dessiner, dans l'œuf fendu, le petit dinosaure qu'ils imaginent à la place de la tête à bec.",
   },
   {
     slug: "squelette-de-dinosaure",
@@ -563,6 +695,12 @@ const DINOSAURES: Sujet[] = [
     intro:
       "Un squelette de tyrannosaure monté comme au musée, chaque os détouré séparément. Des dizaines de petites zones : à réserver aux enfants qui aiment prendre leur temps.",
     difficulte: "ado",
+    dessin:
+      "Le squelette d'un tyrannosaure est monté comme au musée, la gueule grande ouverte sur ses dents. On reconnaît les côtes, les petits bras griffus, les os des pattes avec leurs articulations et les vertèbres de la queue. Deux tiges métalliques verticales le soutiennent, plantées dans un socle rectangulaire.",
+    colorier:
+      "Chaque os est une zone fermée, et il y en a des dizaines, souvent étroites : un coloriage annoncé dès huit ans, qui se fait au feutre fin ou au crayon bien taillé. On peut garder les os en beige ou en ivoire, et passer du gris sur les tiges et le socle. Pour un effet de musée, un fond foncé tout autour fait ressortir le squelette.",
+    ideeActivite:
+      "Avant une visite au muséum d'histoire naturelle, ce coloriage prépare l'œil : l'enfant reconnaîtra ensuite le crâne, les côtes et les vertèbres sur les vrais squelettes. Au retour, il peut en colorier un second de mémoire et le comparer avec les photos prises pendant la visite.",
   },
   {
     slug: "volcan-et-dinosaures",
@@ -571,6 +709,16 @@ const DINOSAURES: Sujet[] = [
     intro:
       "Un paysage préhistorique complet : deux dinosaures au premier plan, des fougères géantes et un volcan qui fume à l'horizon. C'est le seul de la série qui raconte une scène entière.",
     difficulte: "enfant",
+    dessin:
+      "Au premier plan, un tricératops et un dinosaure au long cou se tiennent côte à côte au milieu des fougères. Derrière eux, une forêt de palmiers et de plantes géantes s'étage jusqu'à un volcan dont le panache de fumée monte en volutes dans le ciel. Des rochers, des nuages et des collines complètent la scène, qui occupe toute la feuille.",
+    colorier:
+      "Il y a beaucoup de zones, mais de taille moyenne : annoncé dès cinq ans, il se colorie en plusieurs fois. On commence par les deux dinosaures, puis le volcan en gris et brun, la fumée en gris clair, et toute la végétation dans plusieurs verts. Aucune lave n'est dessinée, mais rien n'empêche d'ajouter une coulée orange au sommet.",
+    ideeActivite:
+      "Pour un anniversaire, on l'imprime en plusieurs exemplaires et chaque invité prend une partie de la scène : l'un les dinosaures, l'autre le volcan, un troisième la forêt. Notre guide pour un anniversaire autour du coloriage donne la liste de ce qu'il faut préparer.",
+    lienIdeeActivite: {
+      ancre: "guide pour un anniversaire autour du coloriage",
+      href: "/guides/anniversaire-enfant-coloriage",
+    },
   },
   {
     slug: "famille-de-dinosaures",
@@ -579,6 +727,16 @@ const DINOSAURES: Sujet[] = [
     intro:
       "Un grand dinosaure suivi de ses deux petits, tous les trois de profil. Les trois tailles permettent de choisir un feutre par personnage sans jamais déborder.",
     difficulte: "tout-petit",
+    dessin:
+      "Un grand dinosaure au long cou, souriant, se tient de profil, la tête tournée vers la gauche. Près de sa queue, en bas à droite, marchent deux bébés qui lui ressemblent trait pour trait, chacun avec son long cou et son sourire. Une simple ligne de sol, et une grande page blanche autour pour ajouter ce qu'on veut.",
+    colorier:
+      "Le grand dinosaure est une seule grande surface, parfaite pour un tout-petit dès trois ans. Les deux bébés sont plus petits mais bien fermés, avec des traits fins. On peut donner la même couleur aux trois, en plus clair pour les petits, ou une couleur à chacun. Le ciel et le sol restent à inventer.",
+    ideeActivite:
+      "Avec un prénom écrit sous chaque dinosaure, papa ou maman sous le grand, les enfants sous les petits, la famille de dinosaures devient celle de la maison. C'est un dessin à offrir, par exemple en cadeau fait main pour des grands-parents.",
+    lienIdeeActivite: {
+      ancre: "cadeau fait main pour des grands-parents",
+      href: "/guides/cadeau-grands-parents",
+    },
   },
 ];
 

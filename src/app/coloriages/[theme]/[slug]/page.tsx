@@ -149,6 +149,7 @@ export default async function ColoriagePage({ params }: Params) {
     { titre: "Ce que montre le dessin", texte: sujet.dessin },
     { titre: "Pour le colorier", texte: sujet.colorier },
     { titre: "Une idée pour Noël", texte: sujet.ideeNoel, lien: sujet.lienIdeeNoel },
+    { titre: "Une idée d'activité", texte: sujet.ideeActivite, lien: sujet.lienIdeeActivite },
   ].filter(
     (section): section is { titre: string; texte: string; lien?: LienDansTexte } =>
       !!section.texte,
