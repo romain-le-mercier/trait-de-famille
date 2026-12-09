@@ -139,3 +139,19 @@ Revue adversariale du 2026-12-09 (niveau léger, `reviewer-seo` seul) : 2 défau
 - Mineur : les sections `colorier` partagent des tournures (« annoncé dès cinq ans », « herbivore du Jurassique »). Le texte commun de page entière, mesuré, baisse de 73,4 % à 44,4 %, et le critère est tenu. Laissé tel quel.
 
 ## Validation PM
+
+**VALIDÉ** le 2026-12-09 par /valider (agent valideur), sur la branche `ticket/T-034` (commit 85af59c).
+Le ticket reste en `review/` : le passage en `done/`, le merge, le push et la MEP reviennent au chef d'orchestre.
+
+Critères rejoués :
+- Sections sur les 22 fiches, HTML Noël et animaux inchangé : atteint pour l'essentiel. La comparaison 57/57 n'a pas été rejouée. Elle est remplacée par la lecture du diff : `page.tsx` ajoute une seule entrée « Une idée d'activité » à une liste déjà filtrée sur `!!texte`. `ideeActivite` est présent sur 22 sujets seulement, et `ideeNoel` n'est pas touché.
+- ≥ 150 mots propres par fiche : atteint. Le recomptage du valideur donne 180 à 210 mots, minimum 180 (famille-de-dinosaures).
+- Texte commun 73,4 % → 44,4 % : non rejoué, parce qu'il faut les pages rendues. Le diff va dans le sens annoncé.
+- 22 textes avec relecture « vu sur l'image » : atteint. Les faits se limitent à la période, au régime et aux plumes, sans taille ni poids.
+- Title, meta, canonical, JSON-LD et sitemap inchangés : atteint, constaté indirectement. Seul `lastmod` bouge, par `reviseLe`. `pnpm typecheck` passe. `pnpm test` : 38 réussis, 6 ignorés.
+- Guides cités existants : atteint (anniversaire-enfant-coloriage, activites-enfants-jour-de-pluie, cadeau-grands-parents).
+
+Réserves du valideur, recopiées telles quelles :
+- `reviseLe` vaut 2026-12-09, avant la MEP prévue après le 15/12. Il faudra le recaler à la date de MEP, comme le ticket l'indique déjà.
+- `pnpm lint` ne tourne pas dans cet environnement (`eslint-plugin-react-hooks` introuvable). Le dev l'a signalé, et ce n'est pas lié au diff.
+- La comparaison HTML 57/57 et la mesure de texte commun ne sont pas rejouées par moi. Elles reposent sur la déclaration du dev.
