@@ -117,3 +117,4 @@ Ce que personne d'autre ne peut relever : la date exacte de mise en production, 
 | 2026-12-07 | T-033 | validé | 303fb58 | — | reviseLe à recaler si MEP > 1 j ; MEP avant le 12/12 ; indexation ≥ 7/9 au 20/12 à relever |
 - 2026-12-07 — T-033 en prod (1d6da00, image servie = commit) : fiches Noël servies 470-552 mots dans <main> (avant 272-281). gsc-inspect à la MEP : 10/10 indexées, dernier crawl 01-07/12, donc avant la version étoffée ; recrawl à suivre au 20/12.
 | 2026-12-09 | T-034 | pris | | | |
+| 2026-12-09 | T-034 | livré (fait) | c415d54 | mots propres 25-35 → 180-207 (22 fiches) ; mots dans <main> 208-221 → 380-409 ; texte commun moyen entre fiches dinos 73,4 % → 44,4 % (max 84,8 → 50,7) | baseline 53 imp. / 1 clic sur 90 j au 27/11 (12/22 vues) ; MEP après le 15/12 ; reviseLe à recaler à la date de MEP ; indexation gsc-inspect à relever à la MEP |
