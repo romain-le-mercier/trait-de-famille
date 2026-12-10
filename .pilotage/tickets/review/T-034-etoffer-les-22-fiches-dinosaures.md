@@ -155,3 +155,6 @@ Réserves du valideur, recopiées telles quelles :
 - `reviseLe` vaut 2026-12-09, avant la MEP prévue après le 15/12. Il faudra le recaler à la date de MEP, comme le ticket l'indique déjà.
 - `pnpm lint` ne tourne pas dans cet environnement (`eslint-plugin-react-hooks` introuvable). Le dev l'a signalé, et ce n'est pas lié au diff.
 - La comparaison HTML 57/57 et la mesure de texte commun ne sont pas rejouées par moi. Elles reposent sur la déclaration du dev.
+
+## Validation
+Valideur (/valider, le 2026-12-10) : **VALIDÉ** — 22 sujets dinosaures, 180 à 210 mots propres ; diff limité à page.tsx (+1) et themes.ts (+180, 0 suppression) ; typecheck OK, 38 tests passés. Non rejoués : HTML 57/57 et texte commun 44,4 % (build avec Postgres). **MEP après le 2026-12-15** : avant le merge, recaler les 22 `reviseLe` sur la date de MEP et rejouer le build comparé main / branche.
