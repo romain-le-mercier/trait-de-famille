@@ -119,3 +119,4 @@ Ce que personne d'autre ne peut relever : la date exacte de mise en production, 
 | 2026-12-09 | T-034 | pris | | | |
 | 2026-12-09 | T-034 | livré (fait) | c415d54 | mots propres 25-35 → 180-207 (22 fiches) ; mots dans <main> 208-221 → 380-409 ; texte commun moyen entre fiches dinos 73,4 % → 44,4 % (max 84,8 → 50,7) | baseline 53 imp. / 1 clic sur 90 j au 27/11 (12/22 vues) ; MEP après le 15/12 ; reviseLe à recaler à la date de MEP ; indexation gsc-inspect à relever à la MEP |
 | 2026-12-09 | T-034 | validé | 85af59c | — | reviseLe à recaler à la date de MEP ; comparaison HTML 57/57 et texte commun non rejoués par le valideur ; lint non exécutable ici |
+| 2026-12-16 | T-039 | pris | | | |

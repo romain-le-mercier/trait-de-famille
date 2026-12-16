@@ -191,6 +191,8 @@ describe("rendu des 4 cellules", () => {
 
   it("le lien retour du tunnel sert un href nu côté serveur", async () => {
     const { LienRetour } = await import("@/components/layout/LienRetour");
+    // TS exige `children` dans les props de LienRetour : la règle React ne s'applique pas à ce rendu de test.
+    // eslint-disable-next-line react/no-children-prop
     const html = renderToStaticMarkup(createElement(LienRetour, { href: "/apercu", children: "Retour" }));
     expect(html).toContain('href="/apercu"');
   });
