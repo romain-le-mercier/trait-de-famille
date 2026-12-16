@@ -105,3 +105,19 @@ Revue adversariale du 2026-12-16 (niveau complet) : 13 défauts rapportés, 1 re
 ## Validation PM
 
 *(rempli par pm-lead au passage en done/ ou au renvoi en todo/)*
+
+**VALIDÉ** le 2026-12-16 par /valider (agent valideur, branche `ticket/T-039` exportée par `git archive`, arbre non touché). Reste en review/ : done/, merge, push et MEP reviennent au chef d'orchestre.
+
+Critères rejoués :
+- [atteint] `pnpm install --frozen-lockfile` sans erreur ; `pnpm ls` → `next@15.5.31`, `eslint-config-next@15.5.31`.
+- [atteint] `pnpm audit --prod` → 9 avis (6 modérés, 3 hauts : `sharp` ×3, `glob`, `minimatch`, `semver`) ; 0 critique, 0 avis `next`. Les 3 hauts `sharp` expliqués en Retour dev.
+- [atteint] `pnpm build` exit 0 ; `pnpm test` 38 réussis / 6 ignorés (comme avant) ; `pnpm typecheck` exit 0 ; `pnpm lint` exit 0.
+- [atteint, partie non rejouée] `next start` (port 3961, sans DATABASE_URL) : `/` 200, `/sitemap.xml` 200, `/_next/image?url=%2Ffavicon.ico&w=64&q=75` 200 `image/x-icon` ; `/coloriages` 500 faute de base chez le valideur (le dev l'a eu en 200 avec un Postgres jetable). sha256 du filigrane non rejoué (tests `filigrane` passent). Serveur arrêté par son PID.
+- Périmètre respecté ; le `eslint-disable` de `tests/ab-encart.test.ts` est hors périmètre strict mais déclaré en Retour dev (lint déjà en échec sur main, critère exit 0) : accepté.
+
+Réserves du valideur (recopiées) :
+- Il n'y a pas encore de MEP. Il reste à arbitrer entre le gel des déploiements de mi-décembre et cette obligation de sécurité. Après la MEP, il faut relever sur l'origine `/_next/image` en 200, le sitemap à 98 URL et une fiche (canonical, title), puis ajouter la ligne de MEP au journal.
+- `minimumReleaseAgeExclude` (12 entrées) est à retirer une fois 15.5.31 assez ancienne. Les `overrides` n'ont pas de date de retrait.
+- Il reste 3 hauts `sharp`, sans correctif possible sans passer à 0.35. Le dev dit qu'un ticket `sharp ^0.35.5` est à écrire, et le PM doit le créer.
+- Le premier build Coolify passera avec un `pnpm-workspace.yaml` modifié. Il faut surveiller ce build.
+- `sitemap.ts` renvoie `[]` si la base ne répond pas, ce qui amputerait le sitemap. Ce défaut existait avant ce ticket.
