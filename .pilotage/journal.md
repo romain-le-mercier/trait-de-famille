@@ -130,3 +130,4 @@ Ce que personne d'autre ne peut relever : la date exacte de mise en production, 
 | 2026-12-17 | T-040 | validé | 8e2e6be | — | reviseLe à recaler à la MEP ; MEP avec ou après T-043 (lien lapin) ; intros fausses chat, mouton, hérisson, chien à ticketer ; similarité et build non rejoués, eslint non exécutable |
 | 2026-12-17 | T-041 | pris | | | |
 | 2026-12-17 | T-041 | livré (fait) | e0a4e76 | mots propres 18-25 → 192-217 (18 fiches) ; <main> 193-202 → 380-403 ; texte commun moyenne 75,1 % → 42,7 %, max 87,4 % → 49,9 % | baseline 0 imp. sur les 18 du 01/11 au 13/12, 18/18 indexées au 16/12 ; pingouin non tranché (texte neutre + fait manchot/pingouin) ; reviseLe à recaler à la MEP ; intros fausses lion, éléphant à ticketer ; eslint non exécutable ici |
+| 2026-12-17 | T-041 | validé | 7bd84c3 | — | reviseLe à recaler à la MEP ; intros fausses lion, éléphant à ticketer ; similarité, build et identité HTML non rejoués ; eslint non exécutable |

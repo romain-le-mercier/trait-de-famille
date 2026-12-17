@@ -185,3 +185,22 @@ ces trois animaux et répond 200 en local.
 ## Validation PM
 
 *(rempli par pm-lead au passage en done/ ou au renvoi en todo/)*
+
+**VALIDÉ** le 2026-12-17 par /valider (agent valideur). Le ticket reste en `review/` : done/, merge, push et MEP reviennent au chef d'orchestre.
+
+Critères rejoués :
+- ≥ 150 mots propres par fiche : **atteint**, recompté sur `themes.ts` (intro + dessin + colorier + ideeActivite) : 193 à 219 mots, minimum poisson (193).
+- 18 textes cités avec ligne « vu sur l'image » : **atteint** (textes dans le diff, 18 lignes au Retour dev ; images non rouvertes).
+- `tsc --noEmit` : 0 ; `vitest` : 38 passés, 6 ignorés.
+- Trois `<h2>` / HTML hors lot identique : non rejoué (builds non relancés) ; diff `themes.ts` = 138 lignes ajoutées, 0 supprimée, uniquement des chaînes sur les 18 sujets.
+- Texte commun 75,1 % → 42,7 % : non rejoué (pages servies non reconstruites).
+- title, meta, canonical, JSON-LD, sitemap : non touchés par le diff ; 19 `<lastmod>` = conséquence déclarée de `reviseLe`.
+- eslint : non exécutable (plugin `eslint-plugin-react-hooks` introuvable), panne d'environnement déjà vue à T-040.
+- Périmètre : respecté.
+
+Réserves du valideur (telles quelles) :
+- **`reviseLe` à recaler sur la date de MEP.** Il vaut 2026-12-17T16:14 sur les 18 fiches, et le hub reprend cette date dans son lastmod.
+- **Les builds et les tests d'identité HTML ne sont pas rejoués.** Ce que j'ai vérifié, c'est que le diff se limite à des chaînes. Le lint reste non exécutable : à rejouer dès que l'environnement est réparé.
+- **Intros fausses lion et éléphant.** Le dev les signale et les laisse hors périmètre : à mettre dans le ticket PM à écrire.
+- **Pingouin.** Le texte décrit « l'oiseau » sans trancher l'espèce, ce qui est conforme au ticket.
+- **Journal à compléter.** La ligne de MEP vérifiée en ligne reste à ajouter après déploiement.
