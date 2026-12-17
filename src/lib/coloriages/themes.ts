@@ -184,6 +184,13 @@ const ANIMAUX: Sujet[] = [
     intro:
       "Un éléphant trompe levée, les oreilles bien déployées. Sa silhouette massive laisse d'immenses zones à remplir — parfait pour les feutres épais.",
     difficulte: "tout-petit",
+    dessin:
+      "Un éléphanteau tourné vers la gauche lève sa trompe en l'air, le bout recourbé comme pour saluer. Il a l'air ravi : un œil rond, un sourcil, un sourire. Une seule grande oreille se voit, posée sur le côté de sa tête. Ses quatre pattes, épaisses, montrent leurs ongles arrondis, et sa petite queue se termine par une touffe. Il n'a pas de défenses, et il n'y a aucun décor autour.",
+    colorier:
+      "C'est l'un des plus simples du lot : un grand corps, une tête, une oreille, quatre pattes, rien d'autre. Il se colorie dès trois ans, au gros feutre. Gris est le choix naturel, en deux tons pour séparer l'oreille du corps ; un éléphant bleu, rose ou à pois est tout aussi drôle. Les ongles restent blancs, l'intérieur de l'oreille rose.",
+    ideeActivite:
+      "La trompe de l'éléphant, c'est son nez : il s'en sert pour respirer, pour boire et pour attraper sa nourriture. Les grandes zones vides se prêtent au collage : des bouts de papier gris déchirés, collés en mosaïque, donnent un éléphant tout en relief, une activité qui occupe bien un jour de pluie.",
+    reviseLe: "2026-12-17T16:14:53+01:00", // T-041
   },
   {
     slug: "lion",
@@ -192,6 +199,13 @@ const ANIMAUX: Sujet[] = [
     intro:
       "Un lion assis de face, crinière fournie. Chaque mèche est une zone fermée : on peut la colorier d'un seul ton ou jouer les dégradés.",
     difficulte: "enfant",
+    dessin:
+      "Le lion est assis bien de face et nous regarde droit dans les yeux. Sa crinière, faite de mèches en forme de flammes, entoure toute sa tête et descend en pointe sur sa poitrine. On voit ses sourcils, ses moustaches qui partent de petits points, son menton barbu. Ses deux pattes avant sont posées devant lui, les griffes sorties, et sa queue, terminée par une touffe, se dresse à droite.",
+    colorier:
+      "Les mèches de la crinière demandent de la patience : il est annoncé dès cinq ans. On peut colorier la crinière d'un seul brun, ou alterner orange, brun et roux d'une mèche à l'autre pour lui donner du volume. Le corps en jaune doré ou en ocre, le museau plus clair, le nez en rose ou en brun. Les griffes restent blanches.",
+    ideeActivite:
+      "Chez le lion, seul le mâle porte une crinière. On peut le colorier en lisant une fable de La Fontaine, Le Lion et le Rat, puis demander à l'enfant de dessiner le rat à ses pieds. Avec le zèbre, la girafe et l'éléphant, il fait le roi d'une affiche de la savane.",
+    reviseLe: "2026-12-17T16:14:53+01:00", // T-041
   },
   {
     slug: "girafe",
@@ -200,6 +214,13 @@ const ANIMAUX: Sujet[] = [
     intro:
       "Une girafe debout, le cou tendu. Ses taches sont dessinées une à une : de quoi occuper un enfant longtemps, et travailler la précision.",
     difficulte: "enfant",
+    dessin:
+      "La girafe se tient debout, tournée vers la droite, son long cou tendu vers le haut de la page. Sur sa tête, deux petites cornes à bout rond, des oreilles et un œil en amande. Une courte crinière court le long de son cou. Ses taches, aux formes arrondies, sont toutes fermées, de la tête jusqu'aux pattes. Sa queue se termine par une touffe. Pas de décor, juste une ligne de sol.",
+    colorier:
+      "Les taches font des dizaines de cases fermées : un bon exercice de précision, annoncé dès cinq ans. Brun ou orange foncé pour les taches, jaune pâle ou crème pour le fond entre elles. Les sabots en gris, la crinière et la touffe de la queue en brun. On peut ajouter au feutre un acacia et un ciel pour faire la savane.",
+    ideeActivite:
+      "La girafe est le plus haut des animaux terrestres, et ses cornes sont recouvertes de peau et de poils. Pour mesurer l'enfant, on la colorie, on la colle en haut d'une toise en papier fixée au mur de sa chambre, et on marque sa taille à chaque anniversaire. Avec le zèbre, le lion et l'éléphant, elle complète l'affiche de la savane.",
+    reviseLe: "2026-12-17T16:14:53+01:00", // T-041
   },
   {
     slug: "panda",
@@ -208,6 +229,13 @@ const ANIMAUX: Sujet[] = [
     intro:
       "Un panda assis, une tige de bambou entre les pattes. Les taches noires sont délimitées, ce qui aide à comprendre où poser la couleur.",
     difficulte: "tout-petit",
+    dessin:
+      "Un panda tout rond, assis bien droit, tient entre ses pattes une tige de bambou qui porte trois feuilles en haut. Sa tête est un grand cercle, avec deux oreilles rondes doublées d'un second trait. Autour de ses yeux, deux taches en forme de goutte sont déjà tracées ; son nez est un petit triangle arrondi, sa bouche sourit. Ses pattes arrière, énormes, reposent sur une simple ligne de sol.",
+    colorier:
+      "Il y a très peu de zones, et toutes sont immenses : on le colorie dès trois ans, au gros feutre. Le noir va aux oreilles, aux taches des yeux, aux bras et aux pattes ; la tête et le ventre restent blancs, ou se passent d'un gris très léger. Le bambou en vert clair avec ses nœuds plus foncés, les feuilles en vert franc.",
+    ideeActivite:
+      "Le panda vit en Chine et passe presque toute sa journée à manger du bambou. Pour un exposé sur les animaux d'Asie, l'enfant le colorie, le découpe et le colle sur une carte du monde, à côté du tigre. Il fait aussi une belle étiquette de porte de chambre, avec le prénom écrit sur la tige.",
+    reviseLe: "2026-12-17T16:14:53+01:00", // T-041
   },
   {
     slug: "dauphin",
@@ -216,6 +244,13 @@ const ANIMAUX: Sujet[] = [
     intro:
       "Un dauphin en plein saut au-dessus des vagues. Le corps lisse se colorie vite, les vagues offrent le détail pour ceux qui veulent continuer.",
     difficulte: "tout-petit",
+    dessin:
+      "Le dauphin bondit hors de l'eau, le corps courbé en arc, la tête tournée vers la droite. Son museau allongé sourit, son œil est grand et rond, et une ligne sépare son ventre de son dos. On voit sa nageoire sur le dos, ses deux nageoires de côté et sa queue en bas. Des gouttes giclent autour de lui, et des vagues aux crêtes enroulées remplissent le bas de la page.",
+    colorier:
+      "Le dauphin fait une grande zone, son ventre une autre, et les vagues de larges bandes : il se colorie dès trois ans, au gros feutre. Gris bleuté pour le dos, blanc ou gris clair pour le ventre. Les vagues en bleus différents, plus foncés vers le bas, et les gouttes laissées blanches ou passées d'un bleu très pâle.",
+    ideeActivite:
+      "Le dauphin est un mammifère : il respire à la surface, par un trou sur le dessus de la tête. Après une sortie en bateau ou des vacances à la mer, l'enfant le colorie et colle à côté une photo ou un coquillage ramassé sur la plage, pour faire une page de souvenirs.",
+    reviseLe: "2026-12-17T16:14:53+01:00", // T-041
   },
   {
     slug: "tortue",
@@ -224,6 +259,13 @@ const ANIMAUX: Sujet[] = [
     intro:
       "Une tortue à la carapace découpée en écailles géométriques. Chaque écaille peut prendre sa propre couleur : le résultat est toujours réussi.",
     difficulte: "enfant",
+    dessin:
+      "Une tortue de terre avance vers la gauche, la tête tendue, un sourire au coin du bec. Sa carapace bombée est faite de grandes plaques à plusieurs côtés, chacune doublée d'un second trait à l'intérieur, et bordée de plaques plus petites. Ses pattes et son cou sont couverts d'écailles rondes, ses doigts ont des griffes, et une petite queue pointe à l'arrière. Au sol, des cailloux et des touffes d'herbe.",
+    colorier:
+      "Chaque plaque de la carapace forme deux zones, l'intérieur et le cadre : on les colorie de deux tons, plus clair au centre. Il est annoncé dès cinq ans, à cause des petites écailles des pattes. Brun, ocre et vert olive vont bien à une tortue de terre ; une carapace aux plaques de toutes les couleurs plaît aussi beaucoup.",
+    ideeActivite:
+      "La carapace de la tortue fait partie de son corps : elle ne peut pas en sortir. L'enfant qui en a une à la maison la colorie d'après son modèle. Pour un imagier, la tortue de terre se range avec le crocodile et le serpent parmi les reptiles, à côté des animaux de la mer.",
+    reviseLe: "2026-12-17T16:14:53+01:00", // T-041
   },
   {
     slug: "hibou",
@@ -270,6 +312,17 @@ const ANIMAUX: Sujet[] = [
     intro:
       "Un ours dressé sur ses pattes arrière au milieu d'une clairière. Grandes surfaces pour l'animal, petits détails pour les herbes autour.",
     difficulte: "tout-petit",
+    dessin:
+      "L'ours se tient debout sur ses pattes arrière, bien de face, les bras le long du corps. Sa tête est ronde, ses oreilles aussi, et son museau forme un ovale autour d'un nez en triangle et d'une bouche souriante. Un trait marque son ventre. Le dessin est encadré : derrière lui, des arbres aux feuillages ronds, un nuage et un soleil à rayons ; à ses pieds, des herbes et des rochers.",
+    colorier:
+      "L'ours lui-même tient en quelques grandes zones : la tête, le corps, les bras, les pattes. Il se colorie dès trois ans. Brun pour le pelage, beige pour le museau et l'intérieur des oreilles, noir pour le nez. Le décor, plus chargé, se fait ensuite : les arbres en vert, les troncs en brun, le soleil en jaune, les rochers en gris.",
+    ideeActivite:
+      "L'ours passe l'hiver endormi dans sa tanière. On peut lui en fabriquer une : une boîte à chaussures couchée, garnie de coton, où l'on glisse le dessin colorié et découpé. Il fait partie de nos coloriages d'hiver, avec le loup et le manchot, pour les après-midi où l'on reste au chaud.",
+    lienIdeeActivite: {
+      ancre: "coloriages d'hiver",
+      href: "/guides/coloriages-d-hiver",
+    },
+    reviseLe: "2026-12-17T16:14:53+01:00", // T-041
   },
   {
     slug: "loup",
@@ -278,6 +331,17 @@ const ANIMAUX: Sujet[] = [
     intro:
       "Un loup assis, la tête levée en plein hurlement. Le pelage est dessiné par mèches : un coloriage qui plaît aux plus grands.",
     difficulte: "ado",
+    dessin:
+      "Assis sur un rocher, le loup lève la tête vers un croissant de lune et hurle, la gueule grande ouverte. Son pelage n'est pas fait de simples poils : il est découpé en motifs, spirales, plumes et volutes, du museau jusqu'au bout de la queue qui s'étale sur la pierre. Derrière lui, des sapins, des collines et une falaise ; dans le ciel, des étoiles et des petits points.",
+    colorier:
+      "C'est le plus fin du lot : des centaines de petites cases dans le pelage, à faire au feutre fin ou au crayon taillé. Il est annoncé dès huit ans et plaît aussi aux adultes. Gris, bleu nuit et blanc pour un loup d'hiver, ou une couleur par motif comme un mandala. La lune en jaune pâle, le ciel en bleu foncé autour des étoiles laissées blanches.",
+    ideeActivite:
+      "Le loup hurle pour appeler sa meute, et ce dessin fait un bon compagnon pour une soirée de contes : on le colorie en écoutant Pierre et le loup, ou après avoir lu une histoire du Petit Chaperon rouge. Avec l'ours et le manchot, il fait partie de nos coloriages d'hiver, pour les longues soirées froides.",
+    lienIdeeActivite: {
+      ancre: "coloriages d'hiver",
+      href: "/guides/coloriages-d-hiver",
+    },
+    reviseLe: "2026-12-17T16:14:53+01:00", // T-041
   },
   {
     slug: "ecureuil",
@@ -482,6 +546,13 @@ const ANIMAUX: Sujet[] = [
     intro:
       "Un poisson tropical aux écailles dessinées une à une, entouré de bulles. Chaque écaille peut prendre une couleur différente.",
     difficulte: "enfant",
+    dessin:
+      "Un poisson tropical nage vers la gauche, avec un gros œil rond et une bouche qui sourit. Son corps est couvert d'écailles en demi-cercles, rangées en lignes. Sa grande nageoire du dos se recourbe vers l'arrière, et sa queue comme ses autres nageoires sont rayées de fines lignes et découpées en petites cases. Des bulles de toutes les tailles montent autour de lui, chacune avec son reflet.",
+    colorier:
+      "Les écailles et les nageoires font beaucoup de petites cases : il est annoncé dès cinq ans. Chaque rangée d'écailles peut prendre sa couleur, du jaune au rouge en passant par l'orange, ou alterner deux tons pour un poisson rayé. Les nageoires en bleu ou en violet, et les bulles en bleu pâle avec leur reflet laissé blanc.",
+    ideeActivite:
+      "Le poisson respire dans l'eau grâce à ses branchies. Après une visite à l'aquarium, l'enfant colorie celui qui l'a le plus marqué. Imprimé en plusieurs exemplaires, colorié de couleurs différentes puis découpé, il remplit aussi un aquarium en papier, collé sur une grande feuille bleue avec des algues dessinées.",
+    reviseLe: "2026-12-17T16:14:53+01:00", // T-041
   },
   {
     slug: "pingouin",
@@ -490,6 +561,17 @@ const ANIMAUX: Sujet[] = [
     intro:
       "Un manchot debout sur la banquise. Le ventre blanc et le dos noir sont nettement séparés : le dessin se lit tout de suite.",
     difficulte: "tout-petit",
+    dessin:
+      "L'oiseau se tient debout, bien de face, sur un bloc de glace qui flotte. Son visage clair dessine deux arrondis au-dessus de son petit bec souriant, ses yeux sont deux points noirs avec un reflet, et son grand ventre ovale occupe presque tout son corps. Ses ailes, courtes, pendent le long de ses flancs. Derrière lui, des montagnes de glace, l'eau, et un autre petit glaçon à droite.",
+    colorier:
+      "Très peu de zones, et grandes : il se colorie dès trois ans. Le dos, la tête et les ailes en noir ou en bleu très foncé, le visage et le ventre laissés blancs, le bec et les pattes en orange. La glace en bleu très pâle, l'eau en bleu plus franc, et les montagnes du fond en gris bleuté pour qu'elles restent loin.",
+    ideeActivite:
+      "En français, on dit souvent pingouin pour le manchot. Le manchot vit dans l'hémisphère Sud et ne vole pas ; le pingouin, lui, vit dans le Nord et vole. On peut en parler en coloriant, avant de chercher des photos des deux. Avec l'ours et le loup, il fait partie de nos coloriages d'hiver.",
+    lienIdeeActivite: {
+      ancre: "coloriages d'hiver",
+      href: "/guides/coloriages-d-hiver",
+    },
+    reviseLe: "2026-12-17T16:14:53+01:00", // T-041
   },
   {
     slug: "singe",
@@ -498,6 +580,13 @@ const ANIMAUX: Sujet[] = [
     intro:
       "Un singe suspendu à sa branche, une banane à la main. La pose amuse et le feuillage donne de quoi continuer une fois l'animal terminé.",
     difficulte: "enfant",
+    dessin:
+      "Le singe se balance, suspendu par un bras à une branche feuillue. De l'autre main, il tient une banane à moitié épluchée, et il sourit de toutes ses dents, les yeux brillants. Son visage, en forme de cœur, se détache du pelage, ses oreilles sont rondes, et son ventre forme une grande zone claire. Sa longue queue s'enroule en spirale derrière lui, et ses jambes pendent dans le vide.",
+    colorier:
+      "Le corps et la tête sont de belles zones, la branche et les feuilles donnent un peu de détail : il est annoncé dès cinq ans. Brun pour le pelage, beige clair pour le visage, les oreilles et le ventre ; la banane en jaune avec sa peau un peu plus foncée. Les feuilles en vert, la branche en brun plus sombre que le singe.",
+    ideeActivite:
+      "Un jour de pluie, on le colorie, on le découpe avec sa branche, et on le suspend au plafond par un fil : il se balance au-dessus du lit. Il fait aussi une affiche de la forêt tropicale avec le perroquet et le serpent, ou une carte d'invitation pour un anniversaire sur le thème de la jungle.",
+    reviseLe: "2026-12-17T16:14:53+01:00", // T-041
   },
   {
     slug: "zebre",
@@ -506,6 +595,13 @@ const ANIMAUX: Sujet[] = [
     intro:
       "Un zèbre de profil, rayures nettes. À colorier en noir et blanc comme il se doit, ou en n'importe quoi d'autre — c'est encore mieux.",
     difficulte: "enfant",
+    dessin:
+      "Le zèbre se tient debout sur une petite colline, tourné vers la gauche. Des rayures couvrent tout son corps : elles descendent le long de son cou, s'incurvent sur ses flancs et cerclent ses pattes jusqu'aux sabots. Sa crinière, courte et dressée, est rayée elle aussi, et sa queue finit par une touffe. Autour de lui, des touffes d'herbe, quelques cailloux et des nuages dans le ciel.",
+    colorier:
+      "Les rayures font de longues bandes étroites, à suivre sans dépasser : il est annoncé dès cinq ans. Le noir et blanc est le choix évident, et on peut ne colorier qu'une bande sur deux. Mais un zèbre rose et violet, ou aux rayures de toutes les couleurs, est tout aussi réussi. L'herbe en vert et jaune, comme celle de la savane.",
+    ideeActivite:
+      "Le zèbre vit dans la savane africaine, et ses rayures ne sont jamais les mêmes d'un zèbre à l'autre. Pour un exposé sur la savane, on l'imprime avec la girafe, le lion et l'éléphant, et l'enfant dessine autour d'eux un point d'eau. Pour un défi entre frères et sœurs, chacun invente les couleurs de ses rayures.",
+    reviseLe: "2026-12-17T16:14:53+01:00", // T-041
   },
   {
     slug: "tigre",
@@ -514,6 +610,13 @@ const ANIMAUX: Sujet[] = [
     intro:
       "Un tigre en marche, le regard droit devant. Les rayures suivent la courbe du corps : un beau travail de patience pour les plus grands.",
     difficulte: "ado",
+    dessin:
+      "Le tigre marche vers la gauche sur un chemin de forêt, une patte avant levée, la tête tournée vers nous. Ses rayures suivent la courbe de son corps, de son front à sa queue enroulée, et ses moustaches sont longues et fines. Autour de lui, tout un décor : un grand arbre à gauche, des feuillages ronds, des herbes, de larges feuilles au premier plan, des cailloux et des feuilles tombées sur le chemin.",
+    colorier:
+      "Entre les rayures, le décor et les cailloux, c'est l'un des plus détaillés du lot : il est annoncé dès huit ans, pour un enfant patient. L'orange vif pour le pelage, le blanc pour le museau et le ventre, et les rayures en noir, à faire en dernier pour ne pas baver. La forêt se colorie en plusieurs verts, le chemin en brun clair.",
+    ideeActivite:
+      "Le tigre vit en Asie, et chaque tigre a ses propres rayures, comme une empreinte. Après une visite au zoo, l'enfant le colorie en se souvenant de celui qu'il a vu. On peut aussi le garder pour un exposé sur les grands félins, avec le lion, en notant sous chacun le continent où il vit.",
+    reviseLe: "2026-12-17T16:14:53+01:00", // T-041
   },
   {
     slug: "crocodile",
@@ -522,6 +625,13 @@ const ANIMAUX: Sujet[] = [
     intro:
       "Un crocodile gueule entrouverte, la rangée d'écailles bien visible sur le dos. Les dents font toujours leur effet.",
     difficulte: "enfant",
+    dessin:
+      "Un crocodile marche vers la gauche, de profil, la gueule entrouverte sur un large sourire plein de dents pointues. Ses narines forment une bosse au bout du museau, son œil est posé sur le dessus de la tête. Tout son corps est couvert d'écailles en petites cases, et une crête dentelée court sur son dos jusqu'au bout de sa queue, qui se recourbe vers l'arrière. Une ligne de sol, et c'est tout.",
+    colorier:
+      "Les écailles font des dizaines de petites cases régulières : il est annoncé dès cinq ans et demande un feutre moyen. Plusieurs verts, du clair au foncé, ou un vert olive avec un ventre jaune pâle. Les dents restent blanches, la gueule en rose ou en rouge. La crête du dos peut prendre une couleur plus sombre pour bien se détacher du reste.",
+    ideeActivite:
+      "Le crocodile est un reptile qui vit dans les rivières et les marais des pays chauds. Pour un jour de pluie, on fabrique une marionnette : le dessin colorié est collé sur du carton, découpé, et la gueule s'ouvre grâce à une attache parisienne. Avec le serpent et la tortue, il ouvre un petit livre des reptiles.",
+    reviseLe: "2026-12-17T16:14:53+01:00", // T-041
   },
   {
     slug: "serpent",
@@ -530,6 +640,13 @@ const ANIMAUX: Sujet[] = [
     intro:
       "Un serpent enroulé sur lui-même, le dos couvert de motifs. La spirale guide la main du centre vers l'extérieur.",
     difficulte: "enfant",
+    dessin:
+      "Le serpent est enroulé en une grande spirale qui remplit la page, la tête posée au centre. Il sourit, avec de grands yeux ronds et deux narines, et tire une langue fourchue. Son ventre, tourné vers nous près de la tête, est rayé de bandes. Son dos est couvert de motifs : des ronds, des losanges et des lignes ondulées. Le bout de sa queue s'échappe en bas, à droite.",
+    colorier:
+      "Le corps est une seule bande qui tourne, mais les motifs du dos font beaucoup de petites cases : il est annoncé dès cinq ans. On peut suivre la spirale du centre vers l'extérieur, une couleur pour le fond, une autre pour les ronds, une troisième pour les losanges. Vert et jaune pour une couleuvre, rouge, jaune et noir pour un serpent de fantaisie.",
+    ideeActivite:
+      "Le serpent n'a pas de pattes, et il sent les odeurs avec sa langue fourchue. Après une visite au vivarium d'un zoo, l'enfant invente les motifs du sien. Découpé en suivant la spirale, le dessin devient même un serpent qui se déroule : suspendu par la tête à un fil, il tourne au moindre courant d'air.",
+    reviseLe: "2026-12-17T16:14:53+01:00", // T-041
   },
   {
     slug: "perroquet",
@@ -538,6 +655,13 @@ const ANIMAUX: Sujet[] = [
     intro:
       "Un perroquet perché, la longue queue tombant sous la branche. Les plumes sont séparées : c'est le dessin idéal pour sortir toutes les couleurs.",
     difficulte: "enfant",
+    dessin:
+      "Le perroquet est perché sur une branche, tourné vers la gauche, son gros bec crochu entrouvert. Son œil est cerclé de plusieurs anneaux, les petites plumes de sa poitrine se chevauchent comme des écailles, et son aile repliée montre ses rangées de plumes. Ses griffes serrent la branche. Sous elle tombe sa très longue queue. La branche porte des feuilles et trois petits fruits ronds.",
+    colorier:
+      "Les plumes sont nombreuses mais assez grandes, une case par plume : il est annoncé dès cinq ans. Rouge, bleu et jaune comme l'ara, vert comme beaucoup de perroquets, ou une couleur par rangée de plumes pour un oiseau arc-en-ciel. Le bec en gris ou en noir, la branche en brun, les feuilles en vert et les fruits en orange ou en rouge.",
+    ideeActivite:
+      "Le perroquet vit dans les forêts tropicales et certains savent répéter des mots. Le jeu du perroquet va avec : l'enfant colorie, et chaque fois qu'il change de couleur, il la nomme et tout le monde la répète. Pour un exposé sur la forêt tropicale, il rejoint le singe et le serpent sur une même affiche.",
+    reviseLe: "2026-12-17T16:14:53+01:00", // T-041
   },
   {
     slug: "flamant-rose",
@@ -546,6 +670,13 @@ const ANIMAUX: Sujet[] = [
     intro:
       "Un flamant sur une patte, le cou en S. Une silhouette élégante et peu de zones : le coloriage se termine vite et rend bien.",
     difficulte: "tout-petit",
+    dessin:
+      "Le flamant se tient sur une seule patte, l'autre repliée en arrière, le genou plié. Son long cou fait un S et porte une tête ronde, avec un grand œil et un sourire. Son bec, courbé vers le bas, a déjà la pointe noircie. Son aile se dessine en festons sur son corps, et sa queue pointe vers la gauche. Il est posé sur une petite butte d'où sortent deux grandes feuilles.",
+    colorier:
+      "Le corps, le cou et l'aile sont de grandes surfaces simples : un coloriage pour les tout-petits, dès trois ans. Le rose s'impose, en deux tons si l'on veut, plus soutenu pour l'aile ; le bec blanc ou rose pâle jusqu'à sa pointe noire, les pattes en rose plus vif. Les feuilles en vert, la butte en sable ou en brun clair.",
+    ideeActivite:
+      "Le flamant doit sa couleur rose à ce qu'il mange, des petites crevettes et des algues. On peut jouer à se tenir sur une patte comme lui, et compter jusqu'où on tient, puis colorier. Imprimé en plusieurs exemplaires et découpé, il décore aussi une fête d'anniversaire sur le thème de l'été ou des tropiques.",
+    reviseLe: "2026-12-17T16:14:53+01:00", // T-041
   },
   {
     slug: "baleine",
@@ -554,6 +685,13 @@ const ANIMAUX: Sujet[] = [
     intro:
       "Une baleine qui souffle son jet d'eau au-dessus des vagues. L'animal occupe presque toute la page : parfait pour les gros feutres.",
     difficulte: "tout-petit",
+    dessin:
+      "Une grosse baleine souriante nage sur les vagues, tournée vers la gauche, et souffle par le dessus de sa tête un grand jet d'eau qui retombe en gouttes. Son œil rond brille d'un reflet, des plis rayent sa gorge sous la bouche, et sa nageoire de côté sort de l'eau. Sa queue se dresse à droite. Au-dessus, deux nuages et un soleil à rayons ; en bas, trois lignes de vagues.",
+    colorier:
+      "La baleine forme une seule grande zone, et les vagues de larges bandes : elle se colorie dès trois ans, au gros feutre. Bleu, gris ou violet pour la baleine, une couleur plus claire pour la gorge rayée. Les vagues en plusieurs bleus, du plus clair en haut au plus foncé en bas. Le soleil en jaune, et le jet d'eau peut rester blanc, ou bleu très pâle.",
+    ideeActivite:
+      "La baleine n'est pas un poisson : c'est un mammifère, qui remonte respirer à la surface, et son jet d'eau, c'est son souffle. Pour un imagier de la mer, on l'imprime avec le dauphin, la tortue et le poisson, une page par animal, et l'enfant classe ensuite ceux qui respirent dans l'air et ceux qui respirent dans l'eau.",
+    reviseLe: "2026-12-17T16:14:53+01:00", // T-041
   },
 ];
 

@@ -128,3 +128,4 @@ Ce que personne d'autre ne peut relever : la date exacte de mise en production, 
 | 2026-12-17 | T-040 | pris | | | |
 | 2026-12-17 | T-040 | livré (fait) | 8e2e6be | mots propres 19-29 → 195-218 (18 fiches) ; <main> 192-204 → 379-404 ; texte commun moyenne 75,2 % → 42,7 %, max 86,2 % → 49,4 % | baseline 0 imp. sur les 18 du 01/11 au 13/12, 18/18 indexées au 16/12 ; reviseLe à recaler à la MEP ; lien lapin → guide Pâques : MEP avec ou après T-043 ; intros fausses chat, mouton, hérisson, chien (meta) à ticketer ; eslint non exécutable ici |
 | 2026-12-17 | T-040 | validé | 8e2e6be | — | reviseLe à recaler à la MEP ; MEP avec ou après T-043 (lien lapin) ; intros fausses chat, mouton, hérisson, chien à ticketer ; similarité et build non rejoués, eslint non exécutable |
+| 2026-12-17 | T-041 | pris | | | |
