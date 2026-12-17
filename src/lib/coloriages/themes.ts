@@ -656,7 +656,7 @@ const ANIMAUX: Sujet[] = [
       "Un perroquet perché, la longue queue tombant sous la branche. Les plumes sont séparées : c'est le dessin idéal pour sortir toutes les couleurs.",
     difficulte: "enfant",
     dessin:
-      "Le perroquet est perché sur une branche, tourné vers la gauche, son gros bec crochu entrouvert. Son œil est cerclé de plusieurs anneaux, les petites plumes de sa poitrine se chevauchent comme des écailles, et son aile repliée montre ses rangées de plumes. Ses griffes serrent la branche. Sous elle tombe sa très longue queue. La branche porte des feuilles et trois petits fruits ronds.",
+      "Le perroquet est perché sur une branche, tourné vers la gauche, son gros bec crochu entrouvert. Son œil rond est cerclé d'un anneau, les petites plumes de sa poitrine se chevauchent comme des écailles, et son aile repliée montre ses rangées de plumes. Ses griffes serrent la branche. Sous elle tombe sa très longue queue. La branche porte des feuilles et deux petits fruits ronds.",
     colorier:
       "Les plumes sont nombreuses mais assez grandes, une case par plume : il est annoncé dès cinq ans. Rouge, bleu et jaune comme l'ara, vert comme beaucoup de perroquets, ou une couleur par rangée de plumes pour un oiseau arc-en-ciel. Le bec en gris ou en noir, la branche en brun, les feuilles en vert et les fruits en orange ou en rouge.",
     ideeActivite:
@@ -690,7 +690,7 @@ const ANIMAUX: Sujet[] = [
     colorier:
       "La baleine forme une seule grande zone, et les vagues de larges bandes : elle se colorie dès trois ans, au gros feutre. Bleu, gris ou violet pour la baleine, une couleur plus claire pour la gorge rayée. Les vagues en plusieurs bleus, du plus clair en haut au plus foncé en bas. Le soleil en jaune, et le jet d'eau peut rester blanc, ou bleu très pâle.",
     ideeActivite:
-      "La baleine n'est pas un poisson : c'est un mammifère, qui remonte respirer à la surface, et son jet d'eau, c'est son souffle. Pour un imagier de la mer, on l'imprime avec le dauphin, la tortue et le poisson, une page par animal, et l'enfant classe ensuite ceux qui respirent dans l'air et ceux qui respirent dans l'eau.",
+      "La baleine n'est pas un poisson : c'est un mammifère, qui remonte respirer à la surface, et son jet d'eau, c'est son souffle. Pour un imagier de la mer, on l'imprime avec le dauphin et le poisson, une page par animal, et l'enfant classe ensuite ceux qui respirent dans l'air et ceux qui respirent dans l'eau.",
     reviseLe: "2026-12-17T16:14:53+01:00", // T-041
   },
 ];
