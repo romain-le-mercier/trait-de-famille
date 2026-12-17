@@ -139,4 +139,18 @@ Ce que le PM ne voit pas :
 
 ## Validation PM
 
-*(rempli par pm-lead au passage en done/ ou au renvoi en todo/)*
+**VALIDÉ** le 2026-12-17 par /valider (agent valideur, branche ticket/T-043 vs main).
+
+Critères rejoués :
+- 200 en local, 1 `<h1`, 8 à 12 liens fiches : NON VÉRIFIABLE par rejeu (page force-dynamic, base non semée) ; par le code : `GuideArticle` porte un seul `<h1`, `DESSINS` contient exactement 10 fiches distinctes.
+- Chaque fiche liée répond 200, phrases distinctes : atteint (curl prod sur les 10 `/coloriages/animaux/<slug>` → 10 × 200 ; 11 phrases, 0 doublon ; mouton : « nuage aux bords ondulés »).
+- Dates et sources : atteint (une seule date 2027 : dimanche 28 mars 2027, lundi 29 mars ; aucune date de vacances ; sources au Retour dev).
+- Sitemap +1 `<loc>` et liens entrants : NON VÉRIFIABLE par rejeu du build (prod 98 `<loc>`, guide en 404, normal avant MEP) ; diff conforme (entrée `GUIDES`, paragraphe guide hiver, phrase hub animaux).
+- Title/meta/tsc/tests : atteint (title 59 car. avec suffixe ; meta « gratuits à imprimer » et « PDF A4 » ; `tsc --noEmit` 0 ; vitest 38 passés, 6 ignorés) ; eslint NON VÉRIFIABLE (plugin `eslint-plugin-react-hooks` introuvable localement) ; `next build` et 726 mots non rejoués.
+- Périmètre : respecté (7 fichiers ; changement `GUIDE_DE_SAISON` → `GUIDES_DE_SAISON` déclaré au Retour dev).
+
+Réserves du valideur (telles quelles) :
+- Le rendu local (200, nombre de `<h1`, 10 liens, +1 au sitemap) repose sur la déclaration du dev et sur ma lecture du code. Le contrôle en ligne reste à faire après la MEP : 200 sur l'URL, 99 `<loc>`.
+- `updated: "2026-12-17"` est en dur dans `src/lib/guides.ts`. Il faut l'aligner sur la date réelle de MEP, ce que le dev signale lui-même.
+- Le gel des déploiements de mi-décembre entre en conflit avec « MEP avant le 2027-01-31 ». C'est au chef d'orchestre d'arbitrer.
+- Le dev signale la fiche `mouton` et le guide hiver, qui décrivent des boucles absentes de l'image. C'est hors périmètre et à ticketer.
