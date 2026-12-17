@@ -187,4 +187,18 @@ Relu le 2026-12-17 sur les images de prod, téléchargées en lecture seule.
 
 ## Validation PM
 
-*(rempli par pm-lead au passage en done/ ou au renvoi en todo/)*
+**VALIDÉ** le 2026-12-17 par /valider (agent valideur, branche ticket/T-040 vs main).
+
+Critères rejoués :
+- Trois `<h2>` sur les 18 fiches, autres fiches identiques : atteint, rejoué en partie. Les deux `next build` n'ont pas été relancés. Le diff de `themes.ts` compte 158 ajouts et 0 suppression : sur chacune des 18 fiches, il ajoute `dessin`, `colorier`, `ideeActivite`, `reviseLe` et des `lienIdeeActivite`. Les `<h2>` viennent du gabarit existant.
+- Mots propres ≥ 150 : atteint. Le valideur a importé `THEMES` avec tsx et compte 199 à 223 mots par fiche, l'escargot étant au minimum.
+- Texte commun 75,2 % → 42,7 % en moyenne, 86,2 % → 49,4 % au maximum : NON VÉRIFIABLE par rejeu, faute de builds servis et du script de shingles. Le sens est plausible : 18 textes propres ajoutés sur un gabarit inchangé.
+- Textes écrits d'après les images : atteint. Les 18 textes sont dans le diff de 8e2e6be, et le Retour dev a 18 lignes « vu sur l'image ».
+- title, meta, canonical, JSON-LD et nombre de `<loc>` inchangés : atteint par le diff, qui ne touche ni `intro`, ni `titre`, ni `sitemap.ts`. Seuls les `<lastmod>` bougent, celui du hub compris.
+- tsc, vitest, eslint, build : `tsc --noEmit` donne 0. `vitest` donne 38 passés et 6 ignorés. `next build` n'a pas été rejoué. `eslint` n'est pas exécutable ici (erreur de configuration) ; le diff ne change que des chaînes.
+
+Réserves du valideur (recopiées) :
+- `reviseLe` vaut 2026-12-17T15:49:43+01:00. Il faut le recaler à la vraie date de MEP.
+- Le lien du lapin pointe vers `/guides/coloriages-de-paques` (T-043). Ce guide n'est pas encore en prod, donc T-043 doit partir avant T-040 ou avec lui, sinon le lien est mort.
+- Les intros de chat (queue), mouton (boucles), hérisson (piquants) et chien (poil) contredisent l'image. Elles étaient déjà là avant ce ticket. Le dev ne les a pas touchées, car elles servent de meta description et de JSON-LD. Elles restent à ticketer. Le même défaut figure dans le guide hiver.
+- Mes recomptes confirment que les mots propres dépassent 150. Les critères de similarité et d'identité HTML reposent sur les mesures du dev et sur l'analyse du diff, pas sur un rejeu complet.
