@@ -125,3 +125,4 @@ Ce que personne d'autre ne peut relever : la date exacte de mise en production, 
 | 2026-12-17 | T-043 | pris | | | |
 | 2026-12-17 | T-043 | livré (fait) | 8fbfc36 | /guides/coloriages-de-paques : 404 → 200 en local ; sitemap 98 → 99 ; 10 fiches liées ; title 59 car., meta 146 car. | MEP non faite (gel mi-déc. vs MEP avant 31/01) ; aligner `updated` sur la MEP ; fiches : coccinelle, lapin, mouton, escargot, poule, abeille, canard, grenouille, herisson, papillon ; mouton sans boucles sur l'image (fiche à corriger) |
 | 2026-12-17 | T-043 | validé | 8fbfc36 | — | après MEP : 200 sur l'URL et 99 `<loc>` à vérifier en ligne ; aligner `updated` (guides.ts) sur la MEP ; gel mi-déc. vs MEP avant 31/01 à arbitrer ; eslint/next build non rejoués ; mouton et guide hiver (boucles absentes) à ticketer |
+| 2026-12-17 | T-040 | pris | | | |

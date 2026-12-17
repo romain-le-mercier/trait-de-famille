@@ -116,6 +116,13 @@ const ANIMAUX: Sujet[] = [
     intro:
       "Un chat assis bien de face, la queue enroulée autour des pattes. Les zones sont larges et fermées : c'est un bon premier coloriage pour une main qui débute.",
     difficulte: "tout-petit",
+    dessin:
+      "Le chat est assis bien de face sur un coussin rond, les pattes avant serrées l'une contre l'autre. Ses grands yeux sont deux cercles vides, sans pupille, ses oreilles pointues ont des poils à l'intérieur, et trois moustaches partent de chaque côté de sa tête. Un petit nez en triangle et une bouche en W lui donnent l'air content. Sa queue, elle, ne se voit pas sur le dessin.",
+    colorier:
+      "Tout est grand et bien fermé : la tête, le corps, les pattes et le coussin. C'est un bon tout premier coloriage, dès trois ans. Les yeux vides laissent choisir leur couleur, vert, jaune ou bleu, avec une pupille noire à ajouter au feutre. Pour le pelage, roux, gris, noir, ou tigré en traçant quelques rayures ; un coussin d'une couleur qui tranche, rouge ou violet.",
+    ideeActivite:
+      "Le chat de la maison sert de modèle : on regarde la couleur de son pelage, de ses yeux et de son nez, et l'enfant essaie de les retrouver. Imprimé en plusieurs exemplaires, il fait aussi un jeu pour un après-midi entre cousins : chacun colorie le sien, sans le montrer, puis on devine à qui appartient chaque chat.",
+    reviseLe: "2026-12-17T15:49:43+01:00", // T-040
   },
   {
     slug: "chien",
@@ -124,6 +131,13 @@ const ANIMAUX: Sujet[] = [
     intro:
       "Un chien assis, les oreilles tombantes et la langue sortie. Le poil est suggéré par quelques traits seulement, pour rester facile à colorier.",
     difficulte: "tout-petit",
+    dessin:
+      "Un chiot assis, la tête un peu penchée, qui tire la langue sur le côté. Ses grandes oreilles tombent de part et d'autre de sa tête, ses sourcils sont deux petits traits, et sa truffe est un gros ovale. Ses yeux brillent d'un reflet, sa queue se dresse en arc à gauche, et ses pattes avant, bien droites, montrent chacune leurs doigts. Pas de décor : le chiot seul au milieu de la page.",
+    colorier:
+      "Le corps, la tête et les oreilles sont de larges zones, de quoi colorier dès trois ans sans dépasser. On peut faire les oreilles d'un brun plus foncé que le corps, garder un ventre clair, la langue en rose et la truffe en noir. Pour un chien tacheté, à la manière d'un dalmatien, on trace quelques ronds au feutre avant de colorier.",
+    ideeActivite:
+      "Un enfant qui a un chien le colorie à ses couleurs, les taches à leur place, et écrit son nom sur le dessin : c'est un cadeau à accrocher près de sa panière. Pour celui qui en voudrait un, le chiot devient le sien le temps d'un après-midi : on lui choisit un nom et on lui dessine un collier.",
+    reviseLe: "2026-12-17T15:49:43+01:00", // T-040
   },
   {
     slug: "lapin",
@@ -132,6 +146,17 @@ const ANIMAUX: Sujet[] = [
     intro:
       "Un lapin aux grandes oreilles dressées, assis près d'une carotte. Les oreilles et le ventre forment de grandes surfaces faciles à remplir.",
     difficulte: "tout-petit",
+    dessin:
+      "Le lapin est assis de profil, tourné vers la droite, avec un sourire et un œil rond où brille un reflet. Une seule de ses deux longues oreilles montre son intérieur, tracé par une seconde ligne. Sa queue en pompon dépasse à gauche, ses pattes avant sont posées bien droites, et à côté de lui se dresse une carotte coiffée de fanes frisées. Une ligne de sol, et rien d'autre.",
+    colorier:
+      "Le corps, la tête et la carotte sont de grandes surfaces bien fermées : un coloriage pour les petites mains, dès trois ans. Gris, brun clair ou blanc cassé pour le lapin, rose pour l'intérieur de l'oreille et le bout du nez, orange vif pour la carotte et vert pour ses fanes. Le pompon peut rester blanc : il ressort mieux sur un corps coloré.",
+    ideeActivite:
+      "Au printemps, colorié puis découpé, il devient une carte de Pâques : on colle le lapin sur un carton plié en deux et l'enfant écrit son message à l'intérieur. La poule, le mouton et d'autres dessins de la saison l'attendent dans nos coloriages de Pâques et de printemps.",
+    lienIdeeActivite: {
+      ancre: "coloriages de Pâques et de printemps",
+      href: "/guides/coloriages-de-paques",
+    },
+    reviseLe: "2026-12-17T15:49:43+01:00", // T-040
   },
   {
     slug: "cheval",
@@ -140,6 +165,17 @@ const ANIMAUX: Sujet[] = [
     intro:
       "Un cheval au galop, crinière au vent. La crinière et la queue offrent des mèches séparées, agréables à colorier en plusieurs tons.",
     difficulte: "enfant",
+    dessin:
+      "Le cheval galope vers la droite, une jambe avant repliée sous lui, l'autre tendue. Le trait est plus réaliste que dans le reste du lot : des lignes fines dessinent les muscles de l'épaule, de la cuisse et des jambes. Sa longue crinière ondulée flotte en arrière en mèches qui s'enroulent, et sa queue, aussi fournie, ondule derrière lui. Aucun décor : le cheval occupe toute la feuille.",
+    colorier:
+      "Les mèches de la crinière et de la queue sont nombreuses et fines, et les lignes des muscles découpent le corps en zones moyennes : c'est pourquoi il est annoncé dès cinq ans. Un alezan se colorie en roux, crinière comprise ; un cheval bai en brun, avec la crinière, la queue et le bas des jambes en noir ; un gris en laissant parler le blanc du papier. Les sabots en gris foncé.",
+    ideeActivite:
+      "Pour un enfant qui monte à poney, ou qui en rêve, on le colorie aux couleurs d'un cheval qu'il connaît, celui du club ou celui d'un livre, et on écrit son nom en dessous. Pour une fête d'anniversaire sur le thème des chevaux, le déroulé est dans notre guide pour animer un anniversaire avec des coloriages.",
+    lienIdeeActivite: {
+      ancre: "animer un anniversaire avec des coloriages",
+      href: "/guides/anniversaire-enfant-coloriage",
+    },
+    reviseLe: "2026-12-17T15:49:43+01:00", // T-040
   },
   {
     slug: "elephant",
@@ -196,6 +232,17 @@ const ANIMAUX: Sujet[] = [
     intro:
       "Un hibou perché, les yeux grands ouverts. Les plumes du poitrail forment des rangées régulières, très satisfaisantes à colorier.",
     difficulte: "enfant",
+    dessin:
+      "Le hibou est perché de face sur une branche de chêne, ses serres agrippées au bois. Ses deux aigrettes pointent au-dessus de sa tête, ses grands yeux sont faits de cercles emboîtés, et son petit bec crochu sourit. Sa poitrine est couverte de plumes en chevrons, son ventre de plumes en gouttes, ses ailes de rangées de plumes. Des feuilles et des glands poussent sur la branche, et sa queue tombe dessous.",
+    colorier:
+      "Les plumes de la poitrine et du ventre forment des dizaines de petites zones régulières : il est annoncé dès cinq ans et se fait bien au feutre fin, rangée par rangée. Brun et beige pour un hibou des bois, ou une couleur vive par plume pour un hibou de fantaisie. Les yeux en jaune ou en orange, la branche en brun, les feuilles et les glands en vert.",
+    ideeActivite:
+      "Le hibou chasse la nuit : on peut le colorier sur un fond bleu nuit, avec une lune et des étoiles dessinées au-dessus de la branche, et l'accrocher dans la chambre comme gardien du sommeil. Il est aussi l'un des animaux des bois de nos coloriages d'hiver.",
+    lienIdeeActivite: {
+      ancre: "coloriages d'hiver",
+      href: "/guides/coloriages-d-hiver",
+    },
+    reviseLe: "2026-12-17T15:49:43+01:00", // T-040
   },
   {
     slug: "renard",
@@ -204,6 +251,17 @@ const ANIMAUX: Sujet[] = [
     intro:
       "Un renard assis, sa queue touffue ramenée devant lui. Une silhouette simple, avec juste ce qu'il faut de détail dans le pelage.",
     difficulte: "tout-petit",
+    dessin:
+      "Le renard est assis de trois quarts, la tête tournée vers la gauche, l'air malicieux avec son sourire en coin et son œil qui regarde de côté. Ses oreilles sont pointues, son museau fin finit par une truffe ronde, et un plastron touffu descend sur sa poitrine. Sa grosse queue passe devant ses pattes, avec un bout séparé par une ligne en zigzag. Il est posé sur un rond d'herbe, entre deux touffes.",
+    colorier:
+      "Le corps, la tête et la queue sont de grandes zones, faciles dès trois ans. Roux ou orangé pour le pelage, blanc pour le plastron et le bout de la queue, comme le renard roux de nos campagnes. La truffe en noir, l'herbe en vert. Un renard polaire, blanc ou gris argent sur un fond bleu, est une autre idée, pour les jours de neige.",
+    ideeActivite:
+      "Le renard vit à la lisière des bois et sort surtout au crépuscule : de quoi inventer une histoire du soir pendant qu'on colorie. Imprimé avec le hérisson, l'écureuil et le hibou, il forme une série d'animaux de la forêt, réunis aussi dans nos coloriages d'hiver.",
+    lienIdeeActivite: {
+      ancre: "coloriages d'hiver",
+      href: "/guides/coloriages-d-hiver",
+    },
+    reviseLe: "2026-12-17T15:49:43+01:00", // T-040
   },
   {
     slug: "ours",
@@ -228,6 +286,17 @@ const ANIMAUX: Sujet[] = [
     intro:
       "Un écureuil assis, un gland entre les pattes et la queue en panache. La queue occupe la moitié du dessin et se colorie d'un trait.",
     difficulte: "enfant",
+    dessin:
+      "Assis sur une branche de chêne, l'écureuil serre entre ses pattes avant un gros gland coiffé de sa cupule. Sa queue, plus grande que lui, se dresse en panache dans son dos et s'enroule au sommet, dessinée par de longues mèches. Il sourit, les oreilles pointues, les moustaches fines. Des feuilles de chêne lobées poussent sur la branche ; d'autres feuilles et quelques cailloux jonchent le sol.",
+    colorier:
+      "La queue et le corps sont de grandes zones, mais les mèches, les feuilles lobées et les doigts demandent de la précision : il est annoncé dès cinq ans. Le roux est la couleur de l'écureuil d'Europe, avec un ventre blanc crème. Le gland en deux bruns, plus foncé pour la cupule ; les feuilles en vert ou, pour un écureuil d'automne, en orange et en jaune.",
+    ideeActivite:
+      "L'écureuil fait des réserves de glands et de noisettes pour l'hiver. Après une promenade en forêt, on colle sur le dessin un vrai gland ou une feuille ramassés en chemin. Avec le hérisson, le hibou et le renard, il a sa place dans nos coloriages d'hiver.",
+    lienIdeeActivite: {
+      ancre: "coloriages d'hiver",
+      href: "/guides/coloriages-d-hiver",
+    },
+    reviseLe: "2026-12-17T15:49:43+01:00", // T-040
   },
   {
     slug: "herisson",
@@ -236,6 +305,17 @@ const ANIMAUX: Sujet[] = [
     intro:
       "Un hérisson de profil, piquants bien séparés. Chaque piquant est un trait fermé — un bon exercice pour apprendre à ne pas dépasser.",
     difficulte: "enfant",
+    dessin:
+      "Le hérisson trotte vers la droite sur un chemin de terre semé de cailloux, une patte avant levée. Ses piquants forment une masse hérissée de pointes, striée de petits traits, qui couvre tout son dos. Sa tête est ronde, avec une oreille, une joue marquée d'un rond, des moustaches et un nez en boule. Tout autour, des buissons, des feuilles, des fleurs, des baies et deux champignons.",
+    colorier:
+      "Le dessin compte beaucoup de petits éléments, fleurs, baies, cailloux et feuilles : il est annoncé dès cinq ans et se colorie en plusieurs fois. Les piquants prennent un brun foncé, ou deux bruns qui alternent d'un trait à l'autre, la face et le ventre un beige clair. Les champignons à chapeau rouge ou brun, les fleurs de toutes les couleurs, le chemin couleur sable.",
+    ideeActivite:
+      "Le hérisson hiberne : il passe l'hiver endormi dans un nid de feuilles mortes. On peut le colorier quand il fait froid et le garder jusqu'à son réveil au printemps. Il fait partie des animaux de saison réunis dans nos coloriages d'hiver, avec l'écureuil, le hibou et le renard.",
+    lienIdeeActivite: {
+      ancre: "coloriages d'hiver",
+      href: "/guides/coloriages-d-hiver",
+    },
+    reviseLe: "2026-12-17T15:49:43+01:00", // T-040
   },
   {
     slug: "vache",
@@ -244,6 +324,13 @@ const ANIMAUX: Sujet[] = [
     intro:
       "Une vache dans son pré, la cloche au cou et les taches bien marquées sur le flanc. Les taches se colorient en noir, le reste en blanc… ou pas.",
     difficulte: "tout-petit",
+    dessin:
+      "Une vache souriante, de trois quarts, tournée vers la gauche, avec deux petites cornes, des oreilles bien ouvertes et un large museau où l'on voit ses deux narines. Une cloche pend à son collier. De grandes taches aux bords arrondis marquent son flanc, et sa queue se termine par une houppe. Elle se tient sur un rond d'herbe, devant des collines ; quelques touffes et une fleur occupent le bas de la page.",
+    colorier:
+      "Annoncée dès trois ans : les taches, la tête et le corps sont de larges zones bien fermées. Le noir et blanc des vaches laitières reste le classique, mais des taches rousses sur fond crème rendent aussi bien. La cloche peut être dorée ou grise, les collines de deux verts différents pour qu'elles se détachent, le museau rose. Le ciel, laissé vide, attend un soleil ou des nuages.",
+    ideeActivite:
+      "La vache donne le lait : on la colorie au goûter, un verre de lait ou un yaourt sur la table, en cherchant ensemble tout ce qu'on fabrique avec. Imprimée avec le cochon, la poule et le mouton, elle ouvre aussi un cahier de la ferme à remplir page après page.",
+    reviseLe: "2026-12-17T15:49:43+01:00", // T-040
   },
   {
     slug: "mouton",
@@ -252,6 +339,17 @@ const ANIMAUX: Sujet[] = [
     intro:
       "Un mouton à la toison bouclée. Les boucles forment un motif régulier qui occupe tout le corps : long à colorier, très reposant.",
     difficulte: "tout-petit",
+    dessin:
+      "Le mouton est tourné vers la gauche, de profil. Son corps est un grand nuage aux bords ondulés, sans boucles dessinées à l'intérieur, et une houppe frisée coiffe sa tête, entre une oreille tombante et un œil rond. Il sourit. Ses quatre pattes droites et fines finissent par des sabots arrondis, et une petite touffe de laine fait office de queue.",
+    colorier:
+      "C'est l'un des plus simples du lot : le nuage du corps fait une immense zone vide, parfaite pour le gros feutre dès trois ans. Blanc cassé, crème ou gris très clair pour la laine, ou franchement rose ou bleu ciel pour un mouton de fantaisie ; la tête et les pattes en gris foncé ou en noir, comme chez beaucoup de races. On peut aussi dessiner des boucles dans le nuage avant de colorier.",
+    ideeActivite:
+      "Le nuage du corps se prête au collage : des boules de coton ou des brins de laine collés dessus donnent un mouton qu'on a envie de toucher. C'est une activité de printemps, la saison des agneaux, qui remplit sans peine un après-midi pluvieux. D'autres idées de ce genre sont dans nos activités pour les jours de pluie.",
+    lienIdeeActivite: {
+      ancre: "activités pour les jours de pluie",
+      href: "/guides/activites-enfants-jour-de-pluie",
+    },
+    reviseLe: "2026-12-17T15:49:43+01:00", // T-040
   },
   {
     slug: "cochon",
@@ -260,6 +358,13 @@ const ANIMAUX: Sujet[] = [
     intro:
       "Un cochon au groin rond et à la queue en tire-bouchon. Trois ou quatre zones en tout : le coloriage se termine avant que l'attention ne parte.",
     difficulte: "tout-petit",
+    dessin:
+      "Un cochon tout rond, de profil, tourné vers la gauche. Son groin est un grand ovale percé de deux narines, ses oreilles retombent en pointe vers l'avant, et sa queue fait une vraie spirale en tire-bouchon à l'arrière. Il sourit, l'œil vif, et se tient sur ses quatre pattes aux sabots fendus, posé sur une simple ligne de sol, sans aucun décor.",
+    colorier:
+      "Le corps est une seule grande surface, la tête et le groin deux autres : on en vient à bout en quelques minutes, dès trois ans. Le rose est attendu, en deux tons si l'on veut, plus soutenu pour le groin et l'intérieur des oreilles ; un cochon brun, ou rose taché de noir, est tout aussi vrai. Faute de décor, on peut ajouter une flaque de boue au feutre marron sous ses sabots.",
+    ideeActivite:
+      "Pour un cahier de la ferme, on l'imprime avec la vache, le mouton, la poule et le canard : une page par animal, et l'enfant écrit ou dicte sous chacun le cri qu'il pousse. Le cochon grogne, et c'est souvent le cri qui fait le plus rire quand on le lit à voix haute.",
+    reviseLe: "2026-12-17T15:49:43+01:00", // T-040
   },
   {
     slug: "poule",
@@ -268,6 +373,13 @@ const ANIMAUX: Sujet[] = [
     intro:
       "Une poule et ses poussins qui la suivent. Les poussins sont assez petits pour être coloriés d'un seul geste, la poule demande un peu plus.",
     difficulte: "tout-petit",
+    dessin:
+      "Une poule bien ronde, tournée vers la gauche, avec une crête festonnée, un bec pointu et un barbillon qui pend sous le bec. Son aile est dessinée par quelques traits souples, et les plumes de sa queue se relèvent à droite. Trois poussins l'entourent : un à gauche, un juste devant ses pattes, un autre à droite, au milieu de touffes d'herbe et de petits cailloux.",
+    colorier:
+      "La poule occupe presque toute la page, et son corps est une seule grande zone, facile à remplir dès trois ans. Les poussins, plus petits, se font d'un coup de feutre jaune. Pour la poule, du roux, du brun ou du blanc, avec la crête et le barbillon en rouge, le bec et les pattes en orange. L'herbe en vert et les cailloux en gris terminent la scène.",
+    ideeActivite:
+      "La poule pond des œufs, et c'est tout naturellement un dessin de Pâques. Imprimée en plusieurs exemplaires, elle sert de set de table pour le repas de fête, ou d'étiquette collée sur le panier de la chasse aux œufs, un poussin par enfant.",
+    reviseLe: "2026-12-17T15:49:43+01:00", // T-040
   },
   {
     slug: "canard",
@@ -276,6 +388,13 @@ const ANIMAUX: Sujet[] = [
     intro:
       "Un canard sur l'eau, entre deux roseaux. Le reflet et les ondulations donnent un motif simple à remplir tout autour de l'animal.",
     difficulte: "tout-petit",
+    dessin:
+      "Le canard nage vers la gauche, le bec ouvert en un large sourire qui laisse voir sa langue. Un collier entoure son cou, et une grande aile arrondie se détache sur son flanc. De chaque côté se dressent des massettes, ces roseaux coiffés d'un épi en forme de cigare. Autour de lui l'eau fait des ronds, et deux lignes de vagues ferment le bas du dessin.",
+    colorier:
+      "Le corps et la tête forment deux grandes zones, l'aile une troisième : il se colorie dès trois ans. Jaune pour un caneton de livre d'images, ou tête verte et collier blanc comme le colvert, avec un bec orange. Les épis des massettes en brun, leurs feuilles en vert, l'eau en bleu clair entre les vagues. Les ronds dans l'eau peuvent rester blancs : ce sont les reflets.",
+    ideeActivite:
+      "Après une promenade au bord d'un étang ou d'une rivière, l'enfant le colorie en se rappelant les canards qu'il a vus, puis on note sous le dessin la date et le lieu. Au printemps, on peut y ajouter une file de canetons dessinés derrière lui, sur les vagues.",
+    reviseLe: "2026-12-17T15:49:43+01:00", // T-040
   },
   {
     slug: "grenouille",
@@ -284,6 +403,13 @@ const ANIMAUX: Sujet[] = [
     intro:
       "Une grenouille posée sur son nénuphar, les pattes repliées. La feuille ronde en dessous fait une grande zone à colorier d'un seul vert.",
     difficulte: "tout-petit",
+    dessin:
+      "Une grenouille de face, assise sur un nénuphar, sourit de toute sa bouche. Ses yeux ronds dépassent du haut de sa tête, ses joues sont marquées de deux ronds, et des taches parsèment ses pattes. Son ventre est une zone bien délimitée, ses doigts s'étalent sur la feuille. Autour d'elle, l'eau de la mare fait des ronds, des bulles flottent, et de grands roseaux se dressent de chaque côté.",
+    colorier:
+      "La feuille de nénuphar fait une grande zone, la grenouille trois ou quatre de plus : elle se colorie dès trois ans. Vert pour le corps, avec des taches plus foncées et un ventre jaune pâle ; les joues peuvent rosir. L'eau en bleu, les bulles laissées blanches avec leur reflet, et les roseaux en vert sombre pour qu'ils ne se confondent pas avec la grenouille.",
+    ideeActivite:
+      "Au printemps, les mares se remplissent d'œufs puis de têtards. Après une sortie pour les observer, l'enfant colorie la grenouille et dessine sous le nénuphar les étapes qu'il a vues, de l'œuf au têtard puis à la petite grenouille : le coloriage devient une affiche à épingler dans sa chambre.",
+    reviseLe: "2026-12-17T15:49:43+01:00", // T-040
   },
   {
     slug: "escargot",
@@ -292,6 +418,17 @@ const ANIMAUX: Sujet[] = [
     intro:
       "Un escargot sur sa feuille, la coquille en spirale bien dessinée. La spirale se colorie en anneaux successifs : simple et joli.",
     difficulte: "tout-petit",
+    dessin:
+      "L'escargot avance vers la gauche sur une grande feuille nervurée. Ses deux yeux ronds sont perchés au bout de ses longues cornes. Sa coquille est une spirale qui part d'un petit enroulement au centre et s'élargit en deux anneaux découpés en tranches. Son corps s'allonge sous la coquille jusqu'à la pointe de sa queue, qui dépasse à droite, au bout de la feuille.",
+    colorier:
+      "Le corps et la feuille sont deux grandes zones, et la coquille se colorie tranche par tranche, en alternant deux couleurs ou en faisant tout l'arc-en-ciel : c'est à la portée d'un enfant de trois ans. Le brun et le beige donnent un escargot de jardin ; la feuille en vert, avec les bandes entre les nervures de tons différents. Les yeux restent blancs autour de leur pupille noire.",
+    ideeActivite:
+      "Après une averse, les escargots sortent : c'est le moment d'en chercher un au jardin, de le regarder avancer sur une feuille, puis de rentrer le colorier. Quand la pluie dure, d'autres idées pour occuper l'après-midi attendent dans nos activités pour les jours de pluie.",
+    lienIdeeActivite: {
+      ancre: "activités pour les jours de pluie",
+      href: "/guides/activites-enfants-jour-de-pluie",
+    },
+    reviseLe: "2026-12-17T15:49:43+01:00", // T-040
   },
   {
     slug: "papillon",
@@ -300,6 +437,13 @@ const ANIMAUX: Sujet[] = [
     intro:
       "Un papillon ailes déployées, aux motifs parfaitement symétriques. On peut colorier les deux ailes à l'identique — ou pas du tout.",
     difficulte: "enfant",
+    dessin:
+      "Vu de dessus, ailes grandes ouvertes, le papillon est parfaitement symétrique. Ses ailes du haut sont découpées en cases et bordées de petits croissants ; celles du bas, ondulées, finissent par deux longues queues et sont semées de ronds et de gouttes. Au centre, son corps est fait d'anneaux successifs, sous une petite tête aux yeux ronds et deux fines antennes. Pas de décor : les ailes remplissent la page.",
+    colorier:
+      "C'est le plus chargé de la série : des dizaines de petites cases, de ronds et de gouttes, à faire au feutre fin. Annoncé dès cinq ans, il plaît surtout aux enfants patients, et aux adultes. La règle du jeu est la symétrie : chaque couleur posée à gauche se reporte à la même place à droite. Le jaune et le noir rappellent le machaon, mais toutes les couleurs vont.",
+    ideeActivite:
+      "Imprimé en plusieurs exemplaires, colorié puis découpé, il devient une guirlande de papillons pour la fenêtre au printemps, ou un mobile suspendu par un fil. On peut aussi en faire un jeu à deux : l'enfant colorie une aile, et un adulte reproduit l'autre en miroir, sans regarder le modèle plus d'une fois.",
+    reviseLe: "2026-12-17T15:49:43+01:00", // T-040
   },
   {
     slug: "coccinelle",
@@ -308,6 +452,13 @@ const ANIMAUX: Sujet[] = [
     intro:
       "Une coccinelle posée sur une feuille, les points bien détachés. Peu de zones, très contrastées : idéal pour les tout-petits.",
     difficulte: "tout-petit",
+    dessin:
+      "Vue de dessus, la coccinelle est posée au milieu d'une grande feuille dont on voit la tige et les nervures. Ses élytres, séparés par une fente qui s'ouvre en V vers le bas, portent huit gros points ronds. Sa tête a deux yeux faits de deux cercles, ses antennes finissent en boule, et six pattes coudées dépassent de part et d'autre de son corps.",
+    colorier:
+      "Peu de zones, mais grandes : les élytres, les points et la feuille se remplissent sans difficulté dès trois ans. Le rouge à points noirs est le classique ; une coccinelle jaune ou orange, à points noirs, existe aussi. La feuille, découpée en bandes par ses nervures, peut prendre plusieurs verts, du plus clair au plus foncé. La tête et les pattes en noir, les yeux en blanc.",
+    ideeActivite:
+      "Au printemps, on part chercher des coccinelles au jardin ou au parc, et au retour l'enfant colorie celle qu'il a trouvée, avec sa couleur et le bon nombre de points. La coccinelle mange les pucerons, ce qui en fait l'amie du jardinier : collée sur la porte de la cabane, elle veille sur les plantations.",
+    reviseLe: "2026-12-17T15:49:43+01:00", // T-040
   },
   {
     slug: "abeille",
@@ -316,6 +467,13 @@ const ANIMAUX: Sujet[] = [
     intro:
       "Une abeille en vol devant une fleur, les rayures bien séparées. Les ailes restent transparentes : on les laisse blanches, ou pas.",
     difficulte: "tout-petit",
+    dessin:
+      "Une abeille souriante vole vers une grande fleur, à droite de la page. Son corps est barré de larges rayures, ses deux ailes arrondies se chevauchent dans son dos, et un petit dard pointe à l'arrière. Ses antennes se terminent par des boules, ses yeux ont un reflet, et elle replie ses pattes sous elle. La fleur a un gros cœur rond, des pétales arrondis, une tige et deux feuilles.",
+    colorier:
+      "La fleur et l'abeille sont faites de grandes zones, faciles à remplir dès trois ans. Jaune et noir en alternance pour les rayures, les ailes laissées blanches ou passées d'un bleu très pâle pour qu'elles paraissent légères. Le cœur de la fleur en orange ou en jaune, chaque pétale d'une couleur différente pour une fleur arc-en-ciel, la tige et les feuilles en vert.",
+    ideeActivite:
+      "L'abeille butine les fleurs et fabrique le miel : on colorie le dessin au goûter, une tartine de miel à côté, en racontant le voyage du nectar jusqu'au pot. Découpée, elle décore aussi l'étiquette d'un pot de confiture maison, collée sur le couvercle, ou une carte pour la fête des mères.",
+    reviseLe: "2026-12-17T15:49:43+01:00", // T-040
   },
   {
     slug: "poisson",
