@@ -122,3 +122,4 @@ Ce que personne d'autre ne peut relever : la date exacte de mise en production, 
 | 2026-12-16 | T-039 | pris | | | |
 | 2026-12-16 | T-039 | livré (fait) | 8476807 | next 15.5.22 → 15.5.31 ; pnpm audit --prod 34 avis (3 critiques, 11 hauts) → 9 (0 critique, 3 hauts sharp) ; avis next 9 → 0 | MEP non faite (gel mi-décembre vs obligation sécu, à arbitrer) ; sharp ^0.35.5 à ticketer ; après MEP relever /_next/image 200 et sitemap 98 URL |
 | 2026-12-16 | T-039 | validé | 6935980 | — | MEP non faite (gel mi-déc. vs obligation sécu) ; sha256 filigrane et /coloriages avec base non rejoués par le valideur ; sharp ^0.35.5 à ticketer ; minimumReleaseAgeExclude/overrides à retirer plus tard ; surveiller le 1er build Coolify |
+| 2026-12-17 | T-043 | pris | | | |

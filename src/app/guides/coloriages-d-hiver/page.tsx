@@ -192,6 +192,15 @@ export default async function Page() {
         ))}
       </ol>
 
+      <p>
+        Après l&apos;hiver, le lapin, la poule et ses poussins, le papillon et
+        les petites bêtes du jardin prennent le relais dans nos{" "}
+        <Link href="/guides/coloriages-de-paques">
+          coloriages de Pâques et de printemps
+        </Link>
+        .
+      </p>
+
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(itemList) }}

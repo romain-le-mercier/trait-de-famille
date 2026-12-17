@@ -1173,7 +1173,7 @@ export const THEMES: Theme[] = [
     excerpt:
       "Du chat de salon à la baleine : des dessins au trait, à imprimer et à colorier tout de suite.",
     sujets: ANIMAUX,
-    reviseLe: "2026-11-30T19:22:37+01:00", // T-020
+    reviseLe: "2026-12-17T15:31:21+01:00", // T-043
   },
   {
     slug: "dinosaures",

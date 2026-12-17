@@ -109,6 +109,18 @@ export const GUIDES: Guide[] = [
     updated: "2026-11-30",
     readingMinutes: 4,
   },
+  {
+    slug: "coloriages-de-paques",
+    title: "Coloriages de Pâques gratuits à imprimer",
+    heading: "Des coloriages de Pâques et de printemps",
+    description:
+      "Coloriages de Pâques gratuits à imprimer en PDF A4 : lapin, poule et poussins, papillon, coccinelle, abeille, canard. Pour Pâques et le printemps.",
+    excerpt:
+      "Le lapin, la poule et ses poussins, les petites bêtes du jardin : de quoi colorier pendant le week-end de Pâques et les vacances de printemps.",
+    // Date de mise en ligne : à aligner sur la MEP réelle (ticket T-043).
+    updated: "2026-12-17",
+    readingMinutes: 4,
+  },
 ];
 
 export function getGuide(slug: string): Guide | undefined {

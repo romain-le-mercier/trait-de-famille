@@ -31,15 +31,29 @@ const AUTRES_THEMES: Record<string, string[]> = {
 };
 
 /**
- * Une phrase qui mène d'un hub à un guide de saison (pari T-020 : le guide
- * hiver, lié depuis le hub animaux qui n'a pas de texte propre).
+ * Les phrases qui mènent d'un hub à ses guides de saison (pari T-020 : le
+ * guide hiver ; pari T-043 : le guide de Pâques), liées depuis le hub animaux
+ * qui n'a pas de texte propre.
  */
-const GUIDE_DE_SAISON: Record<string, { texte: string; lien: LienDansTexte }> = {
-  animaux: {
-    texte:
-      "En janvier et février, le manchot, l'ours, le renard, le loup, le hibou et les autres animaux du froid sont réunis avec le bonhomme de neige dans nos coloriages d'hiver.",
-    lien: { ancre: "coloriages d'hiver", href: "/guides/coloriages-d-hiver" },
-  },
+const GUIDES_DE_SAISON: Record<
+  string,
+  { texte: string; lien: LienDansTexte }[]
+> = {
+  animaux: [
+    {
+      texte:
+        "En janvier et février, le manchot, l'ours, le renard, le loup, le hibou et les autres animaux du froid sont réunis avec le bonhomme de neige dans nos coloriages d'hiver.",
+      lien: { ancre: "coloriages d'hiver", href: "/guides/coloriages-d-hiver" },
+    },
+    {
+      texte:
+        "Au printemps, le lapin, la poule et ses poussins, le papillon, la coccinelle et les autres petites bêtes du jardin sont réunis pour le week-end de Pâques dans nos coloriages de Pâques.",
+      lien: {
+        ancre: "coloriages de Pâques",
+        href: "/guides/coloriages-de-paques",
+      },
+    },
+  ],
 };
 
 export const dynamic = "force-dynamic";
@@ -120,7 +134,7 @@ export default async function ThemePage({ params }: Params) {
     .map((slug) => getTheme(slug))
     .filter((autre): autre is NonNullable<typeof autre> => !!autre);
 
-  const saison = GUIDE_DE_SAISON[theme.slug];
+  const saisons = GUIDES_DE_SAISON[theme.slug] ?? [];
   const guide = theme.guide;
   const parAge = guide
     ? NIVEAUX.map((niveau) => ({
@@ -213,11 +227,14 @@ export default async function ThemePage({ params }: Params) {
         ))}
       </ul>
 
-      {saison && (
-        <p className="mx-auto mt-10 max-w-2xl text-center text-muted">
+      {saisons.map((saison, i) => (
+        <p
+          key={saison.lien.href}
+          className={`mx-auto max-w-2xl text-center text-muted ${i === 0 ? "mt-10" : "mt-3"}`}
+        >
           <TexteAvecLien texte={saison.texte} lien={saison.lien} />
         </p>
-      )}
+      ))}
 
       {guide && (
         <div className="mt-14 grid gap-10 md:grid-cols-2">
