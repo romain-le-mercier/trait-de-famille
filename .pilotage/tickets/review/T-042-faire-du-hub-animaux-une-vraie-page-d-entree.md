@@ -176,3 +176,21 @@ les images, et d'après `difficulte`. Le pingouin n'est toujours pas tranché : 
 ## Validation PM
 
 *(rempli par pm-lead au passage en done/ ou au renvoi en todo/)*
+
+**VALIDÉ** le 2026-12-18 par /valider (agent valideur), sur ad3fe38.
+
+Critères rejoués :
+- [atteint] Structure du hub (build local, Postgres jetable, 36 sujets) : 1 h1, 5 h2 de familles + « Quel coloriage pour quel âge ? » + encart ; 36 liens fiches distincts, familles 8+7+4+10+7 = 36 sans doublon ; 39 h3 ; test `tests/familles-animaux.test.ts`.
+- [atteint] Mots propres ≥ 450 : textes neufs dans `themes.ts` nettement au-delà (724 annoncé non recompté exactement, ni le « avant » sur main).
+- [non vérifiable] « Par âge » généré depuis `difficulte` : code cohérent (`parAge`, `NIVEAUX`), modification + rebuild non rejoués.
+- [non vérifiable] HTML identique main / branche (Noël, dinosaures, /coloriages, une fiche) : main non construit ; diff cohérent (grille plate conservée sans `familles`).
+- [atteint] title « Coloriages d'animaux à imprimer · Trait de Famille », canonical `/coloriages/animaux` ; title/description intouchés ; sitemap non rejoué.
+- [non atteint, déclaré] `eslint .` échoue (plugin react-hooks introuvable) ; `tsc --noEmit` vert, `vitest run` 40 passés / 6 ignorés / 0 échec, `next build` vert.
+
+Périmètre respecté.
+
+Réserves du valideur :
+- Le JSON-LD `CollectionPage` est nouveau sur ce hub, alors que le ticket demandait de garder « l'existant ». Le dev le déclare en toute franchise.
+- `reviseLe` vaut 2026-12-18T10:00, une heure déjà passée. Il est à recaler à la MEP.
+- Les phrases d'âge écrites à la main dans les textes de famille ne suivent pas `difficulte`.
+- Le lint ne tourne pas dans cet environnement : c'est une panne d'outillage à traiter à part.

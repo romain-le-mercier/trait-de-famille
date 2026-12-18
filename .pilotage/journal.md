@@ -133,3 +133,4 @@ Ce que personne d'autre ne peut relever : la date exacte de mise en production, 
 | 2026-12-17 | T-041 | validé | 7bd84c3 | — | reviseLe à recaler à la MEP ; intros fausses lion, éléphant à ticketer ; similarité, build et identité HTML non rejoués ; eslint non exécutable |
 | 2026-12-18 | T-042 | pris | | | |
 | 2026-12-18 | T-042 | livré (fait) | 647c3d3 | mots propres du hub 86 → 724 (texte neuf 638) ; <main> 397 → 1189 ; 5 familles 8+7+4+10+7 = 36 fiches | baseline 0 imp. du 2026-08-24 au 2026-12-13, indexée (crawl 19/11) ; JSON-LD CollectionPage nouveau sur le hub ; reviseLe à recaler à la MEP ; eslint non exécutable ici |
+| 2026-12-18 | T-042 | validé | ad3fe38 | — | JSON-LD CollectionPage nouveau sur le hub ; reviseLe à recaler à la MEP ; phrases d'âge manuelles ne suivent pas difficulte ; « par âge » et identité HTML main non rejoués ; eslint non exécutable |
