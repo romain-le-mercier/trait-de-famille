@@ -98,14 +98,34 @@ export interface Theme {
 
 export interface GuideTheme {
   /**
+   * Texte d'entrée, sous le H1 (pari T-042). `{nombre}` y est remplacé par le
+   * nombre de dessins réellement servis : aucun chiffre écrit à la main.
+   */
+  introduction?: string;
+  /**
+   * La grille rangée par familles, un `<h2>` chacune (pari T-042). Chaque
+   * sujet du thème figure dans une famille et une seule (vérifié par
+   * `tests/familles-animaux.test.ts`) ; un dessin publié qui n'en aurait pas
+   * s'affiche quand même, dans une grille sans titre après les familles.
+   */
+  familles?: FamilleTheme[];
+  /**
    * Ce qui place un dessin à cet âge. La liste des dessins qui suit est
    * calculée depuis `difficulte` et les publications, jamais écrite à la main.
    */
   parAge: Record<DetailLevel, string>;
   /** Ce que donne réellement le téléchargement : voir `TelechargerColoriage`. */
-  imprimer: string;
+  imprimer?: string;
   /** Des usages concrets, tirés des fiches du thème. */
-  idees: { titre: string; idees: string[]; liens?: LienDansTexte[] };
+  idees?: { titre: string; idees: string[]; liens?: LienDansTexte[] };
+}
+
+export interface FamilleTheme {
+  titre: string;
+  /** Ce que les dessins ont en commun, pour quel âge. */
+  texte: string;
+  /** Slugs des sujets, dans l'ordre d'affichage. */
+  sujets: string[];
 }
 
 const ANIMAUX: Sujet[] = [
@@ -1469,7 +1489,51 @@ export const THEMES: Theme[] = [
     excerpt:
       "Du chat de salon à la baleine : des dessins au trait, à imprimer et à colorier tout de suite.",
     sujets: ANIMAUX,
-    reviseLe: "2026-12-17T15:31:21+01:00", // T-043
+    reviseLe: "2026-12-18T10:00:00+01:00", // T-042
+    guide: {
+      introduction:
+        "Voici {nombre} animaux dessinés au trait, du chat de la maison à la baleine du large. Chaque dessin a des contours nets et des zones bien fermées, pour colorier sans déborder. Tout est gratuit et sans compte : on ouvre la fiche, on télécharge le PDF au format A4 et on imprime. Ci-dessous, les animaux sont rangés par familles, de la ferme à la savane, et chaque vignette indique l'âge à partir duquel le dessin se colorie. Plus bas, une sélection par âge aide à choisir le premier coloriage d'un tout-petit ou un défi pour un plus grand.",
+      familles: [
+        {
+          titre: "À la maison et à la ferme",
+          texte:
+            "Les animaux qu'un enfant connaît en premier : le chat sur son coussin, le chiot qui tire la langue, le lapin et sa carotte, puis la vache, le mouton, le cochon et la poule entourée de ses poussins. Ils sont dessinés tout ronds, souriants, avec de grandes zones fermées : presque tous se colorient dès trois ans, au gros feutre. Seul le cheval au galop, au trait plus réaliste, avec ses muscles et sa crinière en mèches fines, attend les cinq ans.",
+          sujets: ["chat", "chien", "lapin", "vache", "mouton", "cochon", "poule", "cheval"],
+        },
+        {
+          titre: "Au jardin et dans la forêt",
+          texte:
+            "Le hérisson sur son chemin, l'écureuil et son gland, le renard roux de nos campagnes, le hibou perché sur une branche de chêne, l'ours devant ses arbres, une tortue de terre et le loup qui hurle à la lune. Le renard et l'ours tiennent en quelques grandes zones, dès trois ans. Les autres demandent un feutre fin pour les piquants, les plumes ou les écailles ; le loup, au pelage découpé en spirales et en volutes, est fait pour les grands et pour les adultes.",
+          sujets: ["renard", "ours", "herisson", "ecureuil", "hibou", "tortue", "loup"],
+        },
+        {
+          titre: "Les petites bêtes",
+          texte:
+            "L'escargot sur sa feuille, la coccinelle et ses huit points, l'abeille qui vole vers une fleur : trois dessins aux grandes zones, que l'on colorie dès trois ans, et qui prolongent bien une promenade au jardin. Le papillon, lui, est un coloriage de patience : ses ailes symétriques sont découpées en dizaines de petites cases, et chaque couleur posée d'un côté se répète de l'autre.",
+          sujets: ["escargot", "coccinelle", "abeille", "papillon"],
+        },
+        {
+          titre: "Savane, jungle et forêts lointaines",
+          texte:
+            "Les animaux que l'on va voir au zoo : l'éléphanteau qui lève la trompe, la girafe, le lion, le zèbre, le singe et sa banane, le perroquet, le crocodile, le serpent enroulé, le tigre, et le panda venu des forêts de bambous de Chine. L'éléphant et le panda sont parmi les plus simples de la page. Les autres jouent sur les motifs, taches, rayures, écailles ou crinière, qui obligent à suivre des contours étroits : dès cinq ans. Le tigre, avec tout son décor de forêt, est pour les plus grands.",
+          sujets: ["elephant", "panda", "girafe", "lion", "zebre", "singe", "perroquet", "crocodile", "serpent", "tigre"],
+        },
+        {
+          titre: "Dans l'eau et au bord de l'eau",
+          texte:
+            "Le canard parmi les roseaux, la grenouille sur son nénuphar, le flamant rose sur une patte, puis, plus loin, le dauphin qui bondit, la baleine qui souffle et l'oiseau de la banquise sur son bloc de glace. Vagues, bulles et glace se colorient en plusieurs bleus. Ce sont presque tous de grandes formes simples, dès trois ans ; le poisson tropical, couvert d'écailles en demi-cercles, demande un feutre fin et un peu plus de patience.",
+          sujets: ["canard", "grenouille", "flamant-rose", "dauphin", "baleine", "pingouin", "poisson"],
+        },
+      ],
+      parAge: {
+        "tout-petit":
+          "Traits épais, grandes zones bien fermées, peu de détails : ces animaux se colorient au gros feutre ou à la craie grasse. Un enfant de trois ans en vient à bout presque seul. C'est par eux qu'on commence.",
+        enfant:
+          "Ces dessins ajoutent des détails étroits à de grandes surfaces : taches, rayures, écailles, plumes, mèches de crinière. Il faut suivre un contour fin sans déborder, ce qui vient vers cinq ans, avec des feutres fins. Les plus chargés se colorient en plusieurs fois.",
+        ado:
+          "Beaucoup de petites cases et un décor complet autour de l'animal : ces dessins se font aux crayons bien taillés, en plusieurs séances. Ils conviennent aux enfants patients à partir de huit ans, et les adultes s'y mettent aussi.",
+      },
+    },
   },
   {
     slug: "dinosaures",

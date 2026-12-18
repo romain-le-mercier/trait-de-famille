@@ -11,7 +11,9 @@ import {
   ageConseille,
   getTheme,
   nomFichierImage,
+  type FamilleTheme,
   type LienDansTexte,
+  type Sujet,
 } from "@/lib/coloriages/themes";
 import type { DetailLevel } from "@/lib/lineart/types";
 import { listerPublies } from "@/lib/server/coloriages";
@@ -136,6 +138,11 @@ export default async function ThemePage({ params }: Params) {
 
   const saisons = GUIDES_DE_SAISON[theme.slug] ?? [];
   const guide = theme.guide;
+  const familles = guide?.familles && rangerParFamilles(sujets, guide.familles);
+  // Le JSON-LD suit l'ordre de la page.
+  const sujetsAffiches = familles
+    ? [...familles.groupes.flatMap((groupe) => groupe.sujets), ...familles.reste]
+    : sujets;
   const parAge = guide
     ? NIVEAUX.map((niveau) => ({
         niveau,
@@ -155,8 +162,8 @@ export default async function ThemePage({ params }: Params) {
     url: absoluteUrl(`/coloriages/${theme.slug}`),
     mainEntity: {
       "@type": "ItemList",
-      numberOfItems: sujets.length,
-      itemListElement: sujets.map((sujet, index) => ({
+      numberOfItems: sujetsAffiches.length,
+      itemListElement: sujetsAffiches.map((sujet, index) => ({
         "@type": "ListItem",
         position: index + 1,
         name: sujet.titre,
@@ -190,6 +197,12 @@ export default async function ThemePage({ params }: Params) {
         subtitle={theme.description}
       />
 
+      {guide?.introduction && (
+        <p className="mx-auto mb-12 max-w-2xl text-center text-muted">
+          {guide.introduction.replaceAll("{nombre}", String(sujets.length))}
+        </p>
+      )}
+
       {THEMES_EN_PACK.has(theme.slug) && (
         <div className="mx-auto mb-8 max-w-xl">
           <TelechargerPack
@@ -204,28 +217,24 @@ export default async function ThemePage({ params }: Params) {
         </div>
       )}
 
-      <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {sujets.map((sujet) => (
-          <Card as="li" key={sujet.slug} className="p-0">
-            <Link
-              href={`/coloriages/${theme.slug}/${sujet.slug}`}
-              className="flex h-full flex-col p-4 transition-colors hover:bg-paper"
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={`/coloriages/image/${sujet.fichier}`}
-                alt={sujet.titre}
-                loading="lazy"
-                className="aspect-square w-full rounded-tile border-2 border-line bg-white object-contain"
-              />
-              <h2 className="mt-3 font-display font-bold">{sujet.titre}</h2>
-              <div className="mt-2">
-                <Badge tone="ink">{ageConseille(sujet.difficulte)}</Badge>
-              </div>
-            </Link>
-          </Card>
-        ))}
-      </ul>
+      {familles ? (
+        <>
+          {familles.groupes.map(({ famille, sujets: groupe }) => (
+            <section key={famille.titre} className="mt-12 first:mt-0">
+              <h2 className="font-display text-2xl font-bold">{famille.titre}</h2>
+              <p className="mt-2 mb-5 max-w-3xl text-muted">{famille.texte}</p>
+              <Vignettes theme={theme.slug} sujets={groupe} titre="h3" />
+            </section>
+          ))}
+          {familles.reste.length > 0 && (
+            <div className="mt-12">
+              <Vignettes theme={theme.slug} sujets={familles.reste} titre="h3" />
+            </div>
+          )}
+        </>
+      ) : (
+        <Vignettes theme={theme.slug} sujets={sujets} titre="h2" />
+      )}
 
       {saisons.map((saison, i) => (
         <p
@@ -266,24 +275,28 @@ export default async function ThemePage({ params }: Params) {
             </div>
           </section>
 
-          <section>
-            <h2 className="font-display text-2xl font-bold">Imprimer</h2>
-            <p className="mt-2 text-muted">{guide.imprimer}</p>
-          </section>
+          {guide.imprimer && (
+            <section>
+              <h2 className="font-display text-2xl font-bold">Imprimer</h2>
+              <p className="mt-2 text-muted">{guide.imprimer}</p>
+            </section>
+          )}
 
-          <section>
-            <h2 className="font-display text-2xl font-bold">{guide.idees.titre}</h2>
-            <ul className="mt-2 space-y-2 text-muted">
-              {guide.idees.idees.map((idee) => (
-                <li key={idee}>
-                  · <TexteAvecLien
-                    texte={idee}
-                    lien={guide.idees.liens?.find((l) => idee.includes(l.ancre))}
-                  />
-                </li>
-              ))}
-            </ul>
-          </section>
+          {guide.idees && (
+            <section>
+              <h2 className="font-display text-2xl font-bold">{guide.idees.titre}</h2>
+              <ul className="mt-2 space-y-2 text-muted">
+                {guide.idees.idees.map((idee) => (
+                  <li key={idee}>
+                    · <TexteAvecLien
+                      texte={idee}
+                      lien={guide.idees?.liens?.find((l) => idee.includes(l.ancre))}
+                    />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
         </div>
       )}
 
@@ -309,5 +322,68 @@ export default async function ThemePage({ params }: Params) {
         <EtSiCetaitToi origine="hub-coloriage" theme={theme.slug} />
       </div>
     </div>
+  );
+}
+
+type SujetServi = Sujet & { fichier: string };
+
+/**
+ * Range les dessins servis dans les familles du guide, dans l'ordre des
+ * familles. Une famille sans dessin publié disparaît ; un dessin publié qu'aucune
+ * famille ne nomme va dans `reste`, pour ne jamais sortir de la page.
+ */
+function rangerParFamilles(
+  sujets: SujetServi[],
+  familles: FamilleTheme[],
+): { groupes: { famille: FamilleTheme; sujets: SujetServi[] }[]; reste: SujetServi[] } {
+  const parSlug = new Map(sujets.map((sujet) => [sujet.slug, sujet]));
+  const ranges = new Set<string>();
+  const groupes = familles
+    .map((famille) => ({
+      famille,
+      sujets: famille.sujets.flatMap((slug) => {
+        const sujet = parSlug.get(slug);
+        if (!sujet || ranges.has(slug)) return [];
+        ranges.add(slug);
+        return [sujet];
+      }),
+    }))
+    .filter((groupe) => groupe.sujets.length > 0);
+  const reste = sujets.filter((sujet) => !ranges.has(sujet.slug));
+  return { groupes, reste };
+}
+
+function Vignettes({
+  theme,
+  sujets,
+  titre: Titre,
+}: {
+  theme: string;
+  sujets: SujetServi[];
+  titre: "h2" | "h3";
+}) {
+  return (
+    <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {sujets.map((sujet) => (
+        <Card as="li" key={sujet.slug} className="p-0">
+          <Link
+            href={`/coloriages/${theme}/${sujet.slug}`}
+            className="flex h-full flex-col p-4 transition-colors hover:bg-paper"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={`/coloriages/image/${sujet.fichier}`}
+              alt={sujet.titre}
+              loading="lazy"
+              className="aspect-square w-full rounded-tile border-2 border-line bg-white object-contain"
+            />
+            <Titre className="mt-3 font-display font-bold">{sujet.titre}</Titre>
+            <div className="mt-2">
+              <Badge tone="ink">{ageConseille(sujet.difficulte)}</Badge>
+            </div>
+          </Link>
+        </Card>
+      ))}
+    </ul>
   );
 }
