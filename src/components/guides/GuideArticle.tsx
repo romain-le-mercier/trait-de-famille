@@ -22,7 +22,7 @@ export function GuideArticle({
     "@type": "Article",
     headline: guide.title,
     description: guide.description,
-    datePublished: guide.updated,
+    datePublished: guide.published,
     dateModified: guide.updated,
     inLanguage: "fr-FR",
     mainEntityOfPage: absoluteUrl(`/guides/${guide.slug}`),

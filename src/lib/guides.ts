@@ -14,6 +14,11 @@ export interface Guide {
   description: string;
   /** Accroche de la page d'index. */
   excerpt: string;
+  /**
+   * Date de première mise en ligne, au format ISO : celle du premier commit de
+   * la page. Elle ne bouge plus ensuite, contrairement à `updated`.
+   */
+  published: string;
   /** Date de dernière révision, au format ISO. */
   updated: string;
   readingMinutes: number;
@@ -28,6 +33,7 @@ export const GUIDES: Guide[] = [
       "Les trois méthodes pour convertir une photo en dessin au trait à colorier : filtres gratuits, logiciels de retouche, génération automatique. Ce que chacune donne vraiment.",
     excerpt:
       "Filtre gratuit, Photoshop ou génération automatique : ce que donne vraiment chaque méthode, et laquelle choisir selon la photo.",
+    published: "2026-08-25",
     updated: "2026-03-12",
     readingMinutes: 6,
   },
@@ -39,6 +45,7 @@ export const GUIDES: Guide[] = [
       "Lumière, cadrage, netteté, arrière-plan : les critères qui font la différence entre un coloriage réussi et un dessin illisible, avec les cas qui ne marchent pas.",
     excerpt:
       "Lumière, cadrage, arrière-plan : les critères qui séparent un coloriage réussi d'un dessin illisible.",
+    published: "2026-08-25",
     updated: "2026-04-28",
     readingMinutes: 5,
   },
@@ -50,6 +57,7 @@ export const GUIDES: Guide[] = [
       "Un cadeau fait main qui ne coûte presque rien et qui touche : le portrait des petits-enfants en dessin au trait, à colorier ensemble puis à encadrer.",
     excerpt:
       "Un cadeau qui ne coûte presque rien, se prépare en une soirée, et se garde des années.",
+    published: "2026-08-25",
     updated: "2026-05-19",
     readingMinutes: 4,
   },
@@ -61,6 +69,7 @@ export const GUIDES: Guide[] = [
       "Neuf activités calmes qui tiennent vraiment une après-midi, avec ce qu'elles demandent de préparation et l'âge auquel elles fonctionnent.",
     excerpt:
       "Neuf activités calmes qui tiennent une après-midi, classées par temps de préparation.",
+    published: "2026-08-25",
     updated: "2026-06-30",
     readingMinutes: 7,
   },
@@ -72,6 +81,7 @@ export const GUIDES: Guide[] = [
       "L'atelier coloriage comme temps calme au milieu d'un goûter d'anniversaire : quand le placer, comment le préparer, et ce qu'il faut prévoir par enfant.",
     excerpt:
       "Le temps calme qui sauve un goûter d'anniversaire : quand le placer et quoi prévoir.",
+    published: "2026-08-25",
     updated: "2026-08-11",
     readingMinutes: 5,
   },
@@ -83,6 +93,7 @@ export const GUIDES: Guide[] = [
       "24 coloriages gratuits à imprimer, un par jour du 1er au 24 décembre : du chat du premier soir au traîneau de la nuit de Noël, un calendrier de l'Avent fait main.",
     excerpt:
       "Vingt-quatre dessins à imprimer d'avance, un par soir de décembre, du plus simple au traîneau de la nuit de Noël.",
+    published: "2026-11-15",
     updated: "2026-11-15",
     readingMinutes: 6,
   },
@@ -94,7 +105,8 @@ export const GUIDES: Guide[] = [
       "Une carte de Noël à colorier gratuite à imprimer : {nombre} dessins en PDF A4 à plier en deux, le dessin sur la face, l'intérieur libre pour un mot écrit à la main.",
     excerpt:
       "Les dessins de Noël en carte à plier : on imprime, on plie, on colorie la face et on écrit dedans.",
-    updated: "2026-11-16",
+    published: "2026-11-16",
+    updated: "2026-11-30",
     readingMinutes: 4,
   },
   {
@@ -105,8 +117,8 @@ export const GUIDES: Guide[] = [
       "Coloriages d'hiver gratuits à imprimer en PDF A4 : bonhomme de neige, bonnet, manchot, ours, renard, loup, hibou. Pour les mercredis et vacances d'hiver.",
     excerpt:
       "Le bonhomme de neige, le bonnet et les animaux du froid : de quoi colorier au chaud pendant les mercredis et les vacances d'hiver.",
-    // Date de mise en ligne : à aligner sur la MEP réelle si elle glisse.
-    updated: "2026-11-30",
+    published: "2026-11-30",
+    updated: "2026-12-17",
     readingMinutes: 4,
   },
   {
@@ -117,6 +129,7 @@ export const GUIDES: Guide[] = [
       "Coloriages de Pâques gratuits à imprimer en PDF A4 : lapin, poule et poussins, papillon, coccinelle, abeille, canard. Pour Pâques et le printemps.",
     excerpt:
       "Le lapin, la poule et ses poussins, les petites bêtes du jardin : de quoi colorier pendant le week-end de Pâques et les vacances de printemps.",
+    published: "2026-12-17",
     // Date de mise en ligne : à aligner sur la MEP réelle (ticket T-045).
     updated: "2026-12-22",
     readingMinutes: 4,
@@ -129,6 +142,7 @@ export const GUIDES: Guide[] = [
       "Carte de Saint-Valentin à colorier et à imprimer, depuis une photo ou un dessin gratuit : idées pour maman, papa, un couple, les grands-parents, et pliage.",
     excerpt:
       "Une photo ou un dessin gratuit, une feuille pliée en deux et un mot à l'intérieur : des idées pour maman, papa, son amoureux ou les grands-parents.",
+    published: "2026-12-22",
     // Date de mise en ligne : à aligner sur la MEP réelle (ticket T-044).
     updated: "2026-12-22",
     readingMinutes: 5,

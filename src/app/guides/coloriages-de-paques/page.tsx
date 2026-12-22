@@ -147,12 +147,16 @@ export default async function Page() {
           <strong>Des étiquettes pour les paniers.</strong> Le lapin, le
           poussin ou la coccinelle, coloriés puis découpés, se collent sur un
           carton plié : chaque enfant reconnaît son panier avant de partir
-          chercher les œufs.
+          chercher les œufs. Pour cette taille, on choisit « 9 pages par
+          feuille » dans la boîte d&apos;impression : le dessin sort à environ
+          6 cm de large. Chaque PDF n&apos;a qu&apos;une page, la feuille ne
+          porte donc qu&apos;un seul petit dessin.
         </li>
         <li>
           <strong>Un décor de table.</strong> Posé à côté de chaque assiette,
           un dessin colorié sert de marque-place, et ceux qui finissent de
-          manger avant les autres en colorient un deuxième.
+          manger avant les autres en colorient un deuxième. Avec « 4 pages par
+          feuille », il fait environ 9 cm de large et tient à côté du verre.
         </li>
       </ul>
       <p>
