@@ -30,7 +30,7 @@ const DESSINS: { theme: string; slug: string; phrase: string }[] = [
     theme: "animaux",
     slug: "chien",
     phrase:
-      "Un chiot assis, la tête penchée, la langue sortie sur le côté. Autour de lui, la page est vide : la place d'écrire « Je t'aime » en grand.",
+      "Un chiot assis, la tête penchée, la langue sortie sur le côté. Aucun décor autour de lui : il se découpe facilement, et « Je t'aime » s'écrit à l'intérieur.",
   },
   {
     theme: "animaux",
@@ -149,7 +149,8 @@ export default async function Page() {
       <h2>À quoi ça ressemble</h2>
       <p>
         Une mère, sa fille et leur chien assis dans l&apos;herbe : la photo,
-        puis le dessin obtenu avec Trait de Famille.
+        puis le dessin obtenu avec Trait de Famille, ici en pleine page. Pour
+        une carte, on recadrerait en hauteur autour des visages.
       </p>
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
         <Image
@@ -178,8 +179,8 @@ export default async function Page() {
       </p>
       <ul>
         <li>
-          <strong>Une ou deux personnes, de près.</strong> Au-delà, les visages
-          deviennent trop petits pour être coloriés.
+          <strong>Une ou deux personnes, de près.</strong> Plus on est
+          nombreux, plus les visages sont petits à colorier.
         </li>
         <li>
           <strong>Une photo en hauteur.</strong> La face de la carte est plus
