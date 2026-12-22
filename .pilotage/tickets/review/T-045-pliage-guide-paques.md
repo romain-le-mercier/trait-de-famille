@@ -24,7 +24,7 @@ Date de MEP, commit, ancienne phrase remplacée (citée), nouvelle phrase.
 
 ## Retour dev
 
-**Fait**, sauf la date de MEP, qui se constate à la mise en ligne. Code : `9ac6538`, branche `ticket/T-045`. Non déployé.
+**Partiel** : tout est fait, reste la date de MEP, qui se constate à la mise en ligne. Code : `9ac6538`, branche `ticket/T-045`. Non déployé.
 
 Revue adversariale du 2026-12-22 (niveau léger, reviewer-seo seul) : 2 défauts rapportés, 0 retenu, 2 hérités remontés au PM, 0 réfuté.
 
