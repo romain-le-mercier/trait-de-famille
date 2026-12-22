@@ -117,8 +117,8 @@ export const GUIDES: Guide[] = [
       "Coloriages de Pâques gratuits à imprimer en PDF A4 : lapin, poule et poussins, papillon, coccinelle, abeille, canard. Pour Pâques et le printemps.",
     excerpt:
       "Le lapin, la poule et ses poussins, les petites bêtes du jardin : de quoi colorier pendant le week-end de Pâques et les vacances de printemps.",
-    // Date de mise en ligne : à aligner sur la MEP réelle (ticket T-043).
-    updated: "2026-12-17",
+    // Date de mise en ligne : à aligner sur la MEP réelle (ticket T-045).
+    updated: "2026-12-22",
     readingMinutes: 4,
   },
   {

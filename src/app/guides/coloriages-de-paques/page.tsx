@@ -137,9 +137,11 @@ export default async function Page() {
       <ul>
         <li>
           <strong>Une carte de Pâques à plier.</strong> Chaque fiche donne un
-          PDF A4 gratuit, sans compte. Plié en deux, le dessin colorié sur la
-          face, l&apos;intérieur reste libre pour un mot aux grands-parents ou
-          une invitation au déjeuner.
+          PDF A4 gratuit, sans compte, en pleine page : plié tel quel, il
+          aurait le pli au milieu du dessin. On l&apos;imprime donc à 70 %, on
+          découpe le dessin, et on le colle sur la face d&apos;une feuille
+          cartonnée pliée en deux. L&apos;intérieur reste libre pour un mot
+          aux grands-parents ou une invitation au déjeuner.
         </li>
         <li>
           <strong>Des étiquettes pour les paniers.</strong> Le lapin, le

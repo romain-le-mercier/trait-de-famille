@@ -137,3 +137,4 @@ Ce que personne d'autre ne peut relever : la date exacte de mise en production, 
 | 2026-12-22 | T-044 | pris | | | |
 | 2026-12-22 | T-044 | livré (fait) | 64903d2 | /guides/carte-de-saint-valentin-a-colorier : 404 → 856 mots servis (en local) | baseline 0 imp. ; `updated` à recaler à la MEP ; next/font échoue parfois au build (2 sur 4 ici), relancer ; pliage du guide Pâques faux, à ticketer |
 | 2026-12-22 | T-044 | validé | 64903d2 | — | reste en review/ ; 855 mots rejoués ; `updated` à recaler à la MEP ; `creer-clique` « guide » n'isole pas ce guide ; pliage du guide Pâques à ticketer (non revérifié) ; gel levé par la ROADMAP (6adf169) |
+| 2026-12-22 | T-045 | pris | | | |
