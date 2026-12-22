@@ -39,3 +39,21 @@ Nouvelle : « Chaque fiche donne un PDF A4 gratuit, sans compte, en pleine page 
 À ticketer (hérité, hors périmètre) :
 - `GuideArticle.tsx:25` : `datePublished` reprend `updated`. Cette MEP déplacera donc la date de publication du guide de Pâques (2026-12-17 avant ce ticket). Vaut pour tous les guides ; il faudrait un champ `published` distinct.
 - Même guide, puces « étiquettes pour les paniers » et « décor de table » : aucune taille d'impression indiquée, alors que le PDF est en pleine page A4. Trop grand pour une étiquette.
+
+---
+
+## Validation PM
+
+Validé le 2026-12-22 par /valider. Verdict du valideur : **VALIDÉ** (ticket `partiel` : reste la date de MEP à constater).
+
+Critères rejoués :
+- [atteint] Consigne de pliage remplacée par la méthode de T-044 : `next start` local, base Postgres jetable, 200, 0 occurrence de « Plié en deux, le dessin », nouvelle phrase servie (70 %, découper, coller sur la face d'une feuille cartonnée pliée en deux) ; même logique que le guide Saint-Valentin.
+- [non vérifiable] `updated` = date de MEP : la MEP n'a pas eu lieu. 2026-12-22 est servi en `datePublished`, `dateModified` et `lastmod`. Case laissée décochée à juste titre.
+- [atteint] Build de production vert : `next build`, `tsc --noEmit`, `eslint` (`src/app/guides`, `src/lib/guides.ts`) en 0 ; `vitest run` 40 passés, 6 ignorés.
+
+En production au moment du contrôle : 200, ancienne consigne et dates au 2026-12-17 (attendu avant MEP). Périmètre respecté.
+
+Réserves du valideur :
+- **Date à la MEP :** si elle ne tombe pas le 22/12, recaler `updated` avant le déploiement et cocher alors le deuxième critère.
+- **Gel :** la ROADMAP (ligne 122) gèle jusqu'au 26/12 le code hors contenu. Ce diff ne change que du contenu et une date.
+- **Date de publication :** `src/components/guides/GuideArticle.tsx:25` fait `datePublished: guide.updated`, donc la MEP déplacera la date de publication du guide. Le dev l'a signalé, à ticketer.
