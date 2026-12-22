@@ -56,3 +56,25 @@ Effets visibles : la date « Mis à jour le » et le `lastmod` de ces sept guide
 - `next/font` a fait échouer un build sur quatre (Google Fonts, déjà vu en T-044) : relancer.
 
 Limites : les tailles sont calculées (`src/lib/pdf.ts` et dimensions des 10 images en ligne), pas mesurées sur une impression papier. Un PDF n'a qu'une page, donc une feuille ne porte qu'un petit dessin : la page le dit. Le « poussin » cité pour les étiquettes n'a pas de dessin à lui, il figure sur celui de la poule, donc bien plus petit que 6 cm (texte existant, hors périmètre).
+
+---
+
+## Validation PM
+
+Validé le 2026-12-22 par `/valider` : **VALIDÉ**. Le ticket reste en `review/` : passage en `done/`, merge, push et MEP au chef d'orchestre.
+
+Rejoué par le valideur sur une copie de la branche (tête `8797ac1`, code `dc84b18`), base Postgres jetable et `next start` local. Rien n'est prouvé en production.
+
+Critères rejoués :
+- [atteint] `datePublished` = `published`, distinct de `dateModified` quand le guide a été retouché : 10 `/guides/<slug>` en 200. Noël 2026-11-16 / 11-30, hiver 11-30 / 12-17, Pâques 12-17 / 12-22 ; les 7 autres ont deux dates égales (aucune retouche ultérieure de leur page dans git). Les 10 `published` = date du premier commit de chaque `page.tsx` ; `lastmod` du sitemap = `updated` pour les 10.
+- [atteint] Taille sur la page de Pâques : « 9 pages par feuille » / environ 6 cm, « 4 pages par feuille » / environ 9 cm. Recalculé avec `src/lib/pdf.ts` et les 10 images en ligne : à 4 par feuille, 9,4 cm pour 7 dessins sur 10 ; à 9 par feuille, 6,3 cm pour lapin, coccinelle et poule. Calcul, pas une impression papier.
+- [atteint] `next build` : 0 au premier essai ; `tsc --noEmit` : 0 ; `eslint` sur les fichiers des guides : 0 ; `vitest run` : 40 passés, 6 ignorés.
+
+Périmètre respecté. Seul écart avec la demande : 7 valeurs de `updated` corrigées, annoncé et justifié dans « Retour dev ».
+
+Réserves du valideur :
+- À refaire en ligne après la MEP : la production sert encore `datePublished` = `dateModified` (vérifié sur Pâques, hiver, Noël), ce qui est attendu avant déploiement.
+- `updated` de Pâques (2026-12-22) à recaler si la MEP tombe un autre jour ; même commentaire dans guides.ts pour la Saint-Valentin.
+- Gel noté à la ROADMAP (ligne 122) : changement de code hors contenu gelé jusqu'au 26/12. Ce diff est du contenu, des dates et une ligne de JSON-LD ; la date de MEP reste au chef.
+- Effets visibles : « Mis à jour le » et `lastmod` changent sur 7 guides ; les 5 guides d'août, ex aequo, s'affichent dans l'ordre inverse sur /guides (déclaré).
+- Tailles : escargot et hérisson sortent plus petits (environ 5 cm à 9 par feuille) ; le mouton, en paysage, plus grand (13,8 cm à 4 par feuille). Les dessins cités pour les étiquettes sont bien à 6 cm ; le poussin n'est qu'un détail du dessin de la poule (déclaré).
