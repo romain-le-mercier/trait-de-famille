@@ -120,6 +120,7 @@ elles répondaient en boucle, plus maintenant. C'est un candidat à la chute des
 Décisions écrites. Ne se discutent pas dans un ticket ; se contestent dans `_pilotage/retours-romain.md`.
 - 2026-09-09 — Gel des déploiements à partir de mi-décembre.
   → 2026-12-22, chef d'orchestre : le gel protégeait la saison de Noël, il ne retient pas les pages de la saison suivante. T-044 (guide carte de Saint-Valentin) part en ligne dès sa validation : il lui faut trois à quatre semaines d'indexation avant février. Le gel reste valable pour tout changement de code hors contenu jusqu'au 26/12.
+  → 2026-12-22, chef : T-045 et T-046 partent aussi dès validation. T-046 touche du code, mais seulement une date dans le JSON-LD des guides ; avec un trafic quasi nul, le gel ne protège rien. Le gel est levé.
 - 2026-09-12 — Pas de nouvelles pages coloriage hors thème Noël avant d'avoir mesuré le taux de clic des 58 existantes vers `/creer` (règle du README, reprise ici).
 - 2026-09-12 — Pas de publicité payante avant que `/admin/ventes` existe : on n'achète pas un trafic qu'on ne peut pas lire.
 
