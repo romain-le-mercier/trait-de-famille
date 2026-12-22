@@ -121,6 +121,18 @@ export const GUIDES: Guide[] = [
     updated: "2026-12-17",
     readingMinutes: 4,
   },
+  {
+    slug: "carte-de-saint-valentin-a-colorier",
+    title: "Carte de Saint-Valentin à colorier et à imprimer",
+    heading: "Une carte de Saint-Valentin à colorier, faite à la maison",
+    description:
+      "Carte de Saint-Valentin à colorier et à imprimer, depuis une photo ou un dessin gratuit : idées pour maman, papa, un couple, les grands-parents, et pliage.",
+    excerpt:
+      "Une photo ou un dessin gratuit, une feuille pliée en deux et un mot à l'intérieur : des idées pour maman, papa, son amoureux ou les grands-parents.",
+    // Date de mise en ligne : à aligner sur la MEP réelle (ticket T-044).
+    updated: "2026-12-22",
+    readingMinutes: 5,
+  },
 ];
 
 export function getGuide(slug: string): Guide | undefined {
