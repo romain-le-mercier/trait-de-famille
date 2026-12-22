@@ -156,7 +156,8 @@ export default async function Page() {
           <strong>Un décor de table.</strong> Posé à côté de chaque assiette,
           un dessin colorié sert de marque-place, et ceux qui finissent de
           manger avant les autres en colorient un deuxième. Avec « 4 pages par
-          feuille », il fait environ 9 cm de large et tient à côté du verre.
+          feuille », la plupart des dessins font environ 9 cm de large et
+          tiennent à côté du verre.
         </li>
       </ul>
       <p>

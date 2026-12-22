@@ -34,7 +34,7 @@ export const GUIDES: Guide[] = [
     excerpt:
       "Filtre gratuit, Photoshop ou génération automatique : ce que donne vraiment chaque méthode, et laquelle choisir selon la photo.",
     published: "2026-08-25",
-    updated: "2026-03-12",
+    updated: "2026-08-25",
     readingMinutes: 6,
   },
   {
@@ -46,7 +46,7 @@ export const GUIDES: Guide[] = [
     excerpt:
       "Lumière, cadrage, arrière-plan : les critères qui séparent un coloriage réussi d'un dessin illisible.",
     published: "2026-08-25",
-    updated: "2026-04-28",
+    updated: "2026-08-25",
     readingMinutes: 5,
   },
   {
@@ -58,7 +58,7 @@ export const GUIDES: Guide[] = [
     excerpt:
       "Un cadeau qui ne coûte presque rien, se prépare en une soirée, et se garde des années.",
     published: "2026-08-25",
-    updated: "2026-05-19",
+    updated: "2026-08-25",
     readingMinutes: 4,
   },
   {
@@ -70,7 +70,7 @@ export const GUIDES: Guide[] = [
     excerpt:
       "Neuf activités calmes qui tiennent une après-midi, classées par temps de préparation.",
     published: "2026-08-25",
-    updated: "2026-06-30",
+    updated: "2026-08-25",
     readingMinutes: 7,
   },
   {
@@ -82,7 +82,7 @@ export const GUIDES: Guide[] = [
     excerpt:
       "Le temps calme qui sauve un goûter d'anniversaire : quand le placer et quoi prévoir.",
     published: "2026-08-25",
-    updated: "2026-08-11",
+    updated: "2026-08-25",
     readingMinutes: 5,
   },
   {
