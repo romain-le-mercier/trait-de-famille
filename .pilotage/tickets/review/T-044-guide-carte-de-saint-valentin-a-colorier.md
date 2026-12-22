@@ -62,3 +62,23 @@ Faux ou imprécis dans le ticket :
 
 ## Validation PM
 
+**VALIDÉ** le 2026-12-22 par /valider (valideur, sur une copie de `ticket/T-044` : build de prod, `next start`, base jetable avec les 7 dessins de production). Reste en `review/` : passage en `done/`, merge et MEP au chef d'orchestre.
+
+Critères rejoués :
+- [atteint] 200, canonical, sitemap, lien depuis `/guides` : `curl` local donne 200, un canonical auto-référent, l'URL au sitemap, le lien dans `/guides` et un seul `<h1>`.
+- [atteint] Au moins 600 mots servis : 855 mots dans `<main>` (le ticket annonce 856).
+- [atteint] Phrases sur les images fidèles : les 7 dessins publiés en production et la paire photo/trait regardés, chaque description correspond.
+- [atteint] Aucun prix en dur : `formatPrice(PACKS[0].amount)`, affiché « 2,99 € ».
+- [atteint] CTA `/creer` mesuré : clic joué dans Chromium à 1100 et 390 px, le témoin reçoit `["creer-clique",{"origine":"guide"}]`, navigation vers `/creer`.
+- [atteint] Annexes du Retour dev : ni débordement ni image cassée aux deux largeurs ; `tsc` et `eslint` en 0, 40 tests passent et 6 ignorés, build au premier coup.
+- [NON VÉRIFIABLE] Date et commit de mise en production dans le journal : la mise en production n'a pas eu lieu.
+
+Périmètre respecté. L'écart avec le format du guide de Noël (dessins gratuits à imprimer à 70 % puis coller) est déclaré.
+
+Réserves du valideur :
+- **Date de mise en production :** la ROADMAP gèle les déploiements à partir de mi-décembre, et nous sommes le 22/12. Le pari exige une publication avant le 15/01 : la date est à trancher avant tout merge.
+- **`updated` :** la valeur 2026-12-22 dans `src/lib/guides.ts` est à aligner sur la date réelle de mise en production. Elle sert aussi de `datePublished`.
+- **Mesure du pari :** `creer-clique` d'origine `guide` est commun à tous les guides, il n'isole donc pas celui-ci. La ligne T-044 de `/home/romain/LM Phoenix/_pilotage/tests.md` le cite comme mesure.
+- **Guide Pâques :** le défaut de pliage signalé par le dev reste à mettre en ticket. Je ne l'ai pas revérifié.
+
+Note du dev sur la première réserve : la ROADMAP (« Décisions », 2026-12-22, commit `6adf169`) lève déjà le gel pour T-044, qui part en ligne dès sa validation.
