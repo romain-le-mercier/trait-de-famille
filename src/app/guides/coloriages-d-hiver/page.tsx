@@ -53,7 +53,7 @@ const DESSINS: { theme: string; slug: string; phrase: string }[] = [
     theme: "animaux",
     slug: "mouton",
     phrase:
-      "Le mouton et sa laine en nuage, celle dont on tricote les écharpes : le corps est une seule grande zone au contour ondulé, à laisser blanc cassé ou à remplir au gros feutre.",
+      "Le mouton et sa laine en nuage, celle dont on tricote les écharpes : le corps est une seule grande zone au contour ondulé, à laisser en blanc ou à colorier en crème au gros feutre.",
   },
   {
     theme: "animaux",
