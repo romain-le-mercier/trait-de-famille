@@ -51,3 +51,21 @@ Niveau léger, reviewer-seo seul, sans contre-expert, deux tours (le second : au
 - Fiche écureuil (`src/lib/coloriages/themes.ts`, `intro`, donc aussi meta et JSON-LD) : « la queue […] se colorie d'un trait », alors que le dessin et le champ `dessin` montrent de longues mèches. Le guide dit maintenant l'inverse. Fiches hors périmètre ici.
 - `updated` des deux guides laissé inchangé, comme dans T-047 (sinon l'Avent remplace la Saint-Valentin au pied de page) : pas de signal de recrawl.
 - Pages en ligne à vérifier après la MEP.
+
+## Validation PM
+
+**VALIDÉ** — validé le 2026-12-24 par /valider (valideur), le ticket reste en `review/`.
+
+Critères rejoués :
+- 1. `grep -rn "boucl\|toison"` sur les sources des deux guides : rien ; phrase du chien conforme à la fiche (`themes.ts` l.152). HTML servi non rejoué.
+- 2. Loup (2 guides) et écureuil (Avent) corrigés dans le diff ; relecture des 12 animaux déclarée par le dev, non rejouée.
+- 3. `npm run build` rc=0, typecheck et lint sans erreur, vitest 40 passés / 6 ignorés.
+
+Périmètre respecté (deux `page.tsx`, ticket, journal).
+
+Réserves du valideur :
+- Le critère parle d'un HTML servi en local avec décomptes avant/après (4 → 0) : seuls les sources et le build ont été vérifiés.
+- Rien n'est déployé : les pages en ligne restent à contrôler après la MEP.
+- La fiche écureuil dit encore « d'un trait », le guide dit « mèche après mèche » (signalé au PM).
+- `updated` des guides inchangé, donc aucun signal de recrawl.
+- Intégrer `e8d5eb1` d'origin/main avant le merge (vaut aussi pour T-048, empilé sur T-047).
