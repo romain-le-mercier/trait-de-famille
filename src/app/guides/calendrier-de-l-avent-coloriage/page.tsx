@@ -52,7 +52,7 @@ const JOURS: { theme: string; slug: string; phrase: string }[] = [
     theme: "animaux",
     slug: "ecureuil",
     phrase:
-      "L'écureuil assis, un gland entre les pattes : sa queue en panache occupe la moitié de la feuille et se colorie d'un seul geste, en roux ou en gris.",
+      "L'écureuil assis, un gland entre les pattes : sa queue en panache occupe la moitié de la feuille et se colorie mèche après mèche, en roux ou en gris.",
   },
   {
     theme: "noel",
@@ -70,7 +70,7 @@ const JOURS: { theme: string; slug: string; phrase: string }[] = [
     theme: "animaux",
     slug: "chien",
     phrase:
-      "Le chien assis, les oreilles tombantes et la langue sortie : quelques traits pour le poil, auquel on peut donner la couleur du chien de la famille.",
+      "Le chien assis, la tête un peu penchée, les oreilles tombantes et la langue sortie : de larges zones sans traits de poil, à colorier comme le chien de la famille.",
   },
   {
     theme: "animaux",
@@ -94,7 +94,7 @@ const JOURS: { theme: string; slug: string; phrase: string }[] = [
     theme: "animaux",
     slug: "mouton",
     phrase:
-      "Le mouton à la toison bouclée : les boucles couvrent tout le corps, un motif long et reposant pour un soir où l'on a le temps.",
+      "Le mouton de profil, la laine en nuage au contour ondulé : son corps est une seule grande zone, vite remplie au gros feutre, pour un soir où l'on a peu de temps.",
   },
   {
     theme: "animaux",
@@ -112,7 +112,7 @@ const JOURS: { theme: string; slug: string; phrase: string }[] = [
     theme: "animaux",
     slug: "loup",
     phrase:
-      "Le loup assis, la tête levée en plein hurlement : son pelage dessiné par mèches plaît aux plus grands, qui peuvent y passer plusieurs gris.",
+      "Le loup assis sur son rocher, la tête levée en plein hurlement : son pelage découpé en motifs et en volutes plaît aux plus grands, qui peuvent y passer plusieurs gris.",
   },
   {
     theme: "animaux",

@@ -146,3 +146,4 @@ Ce que personne d'autre ne peut relever : la date exacte de mise en production, 
 | 2026-12-24 | T-047 | pris | | | |
 | 2026-12-24 | T-047 | livré (partiel) | eda3d4f | fiches animaux contredites par leur dessin : 6 → 0 (en local), plus loup et poule | non déployé ; metas avant/après des 8 URL dans le ticket ; reste le mouton (2 guides) et le chien (guide de l'Avent), hors périmètre ; `updated` des guides inchangé pour garder la Saint-Valentin au pied de page ; `reviseLe` au 24/12 à recaler si la MEP est un autre jour |
 | 2026-12-24 | T-047 | validé (valideur) | eda3d4f | — | reste en review/ ; non déployé ; guides encore faux sur mouton et chien (suite : T-048) ; intégrer `e8d5eb1` d'origin/main avant le merge ; metas en ligne à vérifier après MEP ; `reviseLe` au 24/12 à recaler sinon |
+| 2026-12-24 | T-048 | pris | | | |

@@ -53,7 +53,7 @@ const DESSINS: { theme: string; slug: string; phrase: string }[] = [
     theme: "animaux",
     slug: "mouton",
     phrase:
-      "Le mouton et sa toison bouclée, la laine dont on tricote les écharpes : les boucles couvrent tout le corps, un motif long et reposant, à reprendre en plusieurs fois.",
+      "Le mouton et sa laine en nuage, celle dont on tricote les écharpes : le corps est une seule grande zone au contour ondulé, à laisser blanc cassé ou à remplir au gros feutre.",
   },
   {
     theme: "animaux",
@@ -89,7 +89,7 @@ const DESSINS: { theme: string; slug: string; phrase: string }[] = [
     theme: "animaux",
     slug: "loup",
     phrase:
-      "Le loup qui hurle, la tête levée vers le ciel : son pelage dessiné par mèches se prête aux gris et aux bleus d'une nuit froide, pour les plus grands.",
+      "Le loup qui hurle, la tête levée vers le ciel : son pelage découpé en motifs et en volutes se prête aux gris et aux bleus d'une nuit froide, pour les plus grands.",
   },
 ];
 
