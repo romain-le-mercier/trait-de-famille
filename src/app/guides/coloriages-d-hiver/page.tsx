@@ -83,7 +83,7 @@ const DESSINS: { theme: string; slug: string; phrase: string }[] = [
     theme: "animaux",
     slug: "herisson",
     phrase:
-      "Le hérisson de profil, qui hiberne roulé en boule sous les feuilles jusqu'au printemps : chaque piquant est un trait fermé, un bon exercice pour ne pas dépasser.",
+      "Le hérisson de profil, qui hiberne roulé en boule sous les feuilles jusqu'au printemps : ici il trotte encore sur son chemin, parmi les fleurs et les champignons, ses piquants en petits traits serrés à passer d'un ou deux bruns.",
   },
   {
     theme: "animaux",

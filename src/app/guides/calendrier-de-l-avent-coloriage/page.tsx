@@ -28,7 +28,7 @@ const JOURS: { theme: string; slug: string; phrase: string }[] = [
     theme: "animaux",
     slug: "chat",
     phrase:
-      "Le chat assis de face, la queue enroulée autour des pattes : de grandes zones bien fermées pour un premier soir sans difficulté.",
+      "Le chat assis de face sur son coussin rond : de grandes zones pour un premier soir sans difficulté.",
   },
   {
     theme: "noel",
@@ -46,7 +46,7 @@ const JOURS: { theme: string; slug: string; phrase: string }[] = [
     theme: "animaux",
     slug: "herisson",
     phrase:
-      "Le hérisson de profil, chaque piquant fermé par son trait : un soir pour apprendre à ne pas dépasser, piquant après piquant.",
+      "Le hérisson de profil sur son chemin, entre les fleurs et deux champignons : un brun pour ses piquants en petits traits serrés, puis le décor, morceau par morceau.",
   },
   {
     theme: "animaux",

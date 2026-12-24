@@ -94,7 +94,8 @@ export const GUIDES: Guide[] = [
     excerpt:
       "Vingt-quatre dessins à imprimer d'avance, un par soir de décembre, du plus simple au traîneau de la nuit de Noël.",
     published: "2026-11-15",
-    updated: "2026-11-15",
+    // Date de mise en ligne : à aligner sur la MEP réelle (ticket T-047).
+    updated: "2026-12-24",
     readingMinutes: 6,
   },
   {
@@ -118,7 +119,8 @@ export const GUIDES: Guide[] = [
     excerpt:
       "Le bonhomme de neige, le bonnet et les animaux du froid : de quoi colorier au chaud pendant les mercredis et les vacances d'hiver.",
     published: "2026-11-30",
-    updated: "2026-12-17",
+    // Date de mise en ligne : à aligner sur la MEP réelle (ticket T-047).
+    updated: "2026-12-24",
     readingMinutes: 4,
   },
   {

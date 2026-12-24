@@ -131,10 +131,10 @@ export interface FamilleTheme {
 const ANIMAUX: Sujet[] = [
   {
     slug: "chat",
-    nom: "un chat assis, de face, la queue enroulée autour des pattes",
+    nom: "un chat assis, de face, sur un coussin rond",
     titre: "Coloriage chat à imprimer",
     intro:
-      "Un chat assis bien de face, la queue enroulée autour des pattes. Les zones sont larges et fermées : c'est un bon premier coloriage pour une main qui débute.",
+      "Un chat assis bien de face sur son coussin rond, les pattes avant serrées. Les zones sont larges : un bon premier coloriage pour une main qui débute.",
     difficulte: "tout-petit",
     dessin:
       "Le chat est assis bien de face sur un coussin rond, les pattes avant serrées l'une contre l'autre. Ses grands yeux sont deux cercles vides, sans pupille, ses oreilles pointues ont des poils à l'intérieur, et trois moustaches partent de chaque côté de sa tête. Un petit nez en triangle et une bouche en W lui donnent l'air content. Sa queue, elle, ne se voit pas sur le dessin.",
@@ -142,14 +142,14 @@ const ANIMAUX: Sujet[] = [
       "Tout est grand et bien fermé : la tête, le corps, les pattes et le coussin. C'est un bon tout premier coloriage, dès trois ans. Les yeux vides laissent choisir leur couleur, vert, jaune ou bleu, avec une pupille noire à ajouter au feutre. Pour le pelage, roux, gris, noir, ou tigré en traçant quelques rayures ; un coussin d'une couleur qui tranche, rouge ou violet.",
     ideeActivite:
       "Le chat de la maison sert de modèle : on regarde la couleur de son pelage, de ses yeux et de son nez, et l'enfant essaie de les retrouver. Imprimé en plusieurs exemplaires, il fait aussi un jeu pour un après-midi entre cousins : chacun colorie le sien, sans le montrer, puis on devine à qui appartient chaque chat.",
-    reviseLe: "2026-12-17T15:49:43+01:00", // T-040
+    reviseLe: "2026-12-24T02:28:24+01:00", // T-047
   },
   {
     slug: "chien",
     nom: "un chien assis, oreilles tombantes, la langue sortie",
     titre: "Coloriage chien à imprimer",
     intro:
-      "Un chien assis, les oreilles tombantes et la langue sortie. Le poil est suggéré par quelques traits seulement, pour rester facile à colorier.",
+      "Un chien assis, la tête un peu penchée, les oreilles tombantes et la langue sortie. Corps, tête et oreilles sont de larges zones, sans traits de poil.",
     difficulte: "tout-petit",
     dessin:
       "Un chiot assis, la tête un peu penchée, qui tire la langue sur le côté. Ses grandes oreilles tombent de part et d'autre de sa tête, ses sourcils sont deux petits traits, et sa truffe est un gros ovale. Ses yeux brillent d'un reflet, sa queue se dresse en arc à gauche, et ses pattes avant, bien droites, montrent chacune leurs doigts. Pas de décor : le chiot seul au milieu de la page.",
@@ -157,7 +157,7 @@ const ANIMAUX: Sujet[] = [
       "Le corps, la tête et les oreilles sont de larges zones, de quoi colorier dès trois ans sans dépasser. On peut faire les oreilles d'un brun plus foncé que le corps, garder un ventre clair, la langue en rose et la truffe en noir. Pour un chien tacheté, à la manière d'un dalmatien, on trace quelques ronds au feutre avant de colorier.",
     ideeActivite:
       "Un enfant qui a un chien le colorie à ses couleurs, les taches à leur place, et écrit son nom sur le dessin : c'est un cadeau à accrocher près de sa panière. Pour celui qui en voudrait un, le chiot devient le sien le temps d'un après-midi : on lui choisit un nom et on lui dessine un collier.",
-    reviseLe: "2026-12-17T15:49:43+01:00", // T-040
+    reviseLe: "2026-12-24T02:28:24+01:00", // T-047
   },
   {
     slug: "lapin",
@@ -199,10 +199,10 @@ const ANIMAUX: Sujet[] = [
   },
   {
     slug: "elephant",
-    nom: "un éléphant de profil, trompe levée, grandes oreilles déployées",
+    nom: "un éléphant de profil, trompe levée, une grande oreille visible",
     titre: "Coloriage éléphant à imprimer",
     intro:
-      "Un éléphant trompe levée, les oreilles bien déployées. Sa silhouette massive laisse d'immenses zones à remplir — parfait pour les feutres épais.",
+      "Un éléphant de profil, trompe levée, une grande oreille bien visible. Sa silhouette massive laisse d'immenses zones, parfaites pour les feutres épais.",
     difficulte: "tout-petit",
     dessin:
       "Un éléphanteau tourné vers la gauche lève sa trompe en l'air, le bout recourbé comme pour saluer. Il a l'air ravi : un œil rond, un sourcil, un sourire. Une seule grande oreille se voit, posée sur le côté de sa tête. Ses quatre pattes, épaisses, montrent leurs ongles arrondis, et sa petite queue se termine par une touffe. Il n'a pas de défenses, et il n'y a aucun décor autour.",
@@ -210,14 +210,14 @@ const ANIMAUX: Sujet[] = [
       "C'est l'un des plus simples du lot : un grand corps, une tête, une oreille, quatre pattes, rien d'autre. Il se colorie dès trois ans, au gros feutre. Gris est le choix naturel, en deux tons pour séparer l'oreille du corps ; un éléphant bleu, rose ou à pois est tout aussi drôle. Les ongles restent blancs, l'intérieur de l'oreille rose.",
     ideeActivite:
       "La trompe de l'éléphant, c'est son nez : il s'en sert pour respirer, pour boire et pour attraper sa nourriture. Les grandes zones vides se prêtent au collage : des bouts de papier gris déchirés, collés en mosaïque, donnent un éléphant tout en relief, une activité qui occupe bien un jour de pluie.",
-    reviseLe: "2026-12-17T16:14:53+01:00", // T-041
+    reviseLe: "2026-12-24T02:28:24+01:00", // T-047
   },
   {
     slug: "lion",
     nom: "un lion assis de face, crinière fournie",
     titre: "Coloriage lion à imprimer",
     intro:
-      "Un lion assis de face, crinière fournie. Chaque mèche est une zone fermée : on peut la colorier d'un seul ton ou jouer les dégradés.",
+      "Un lion assis de face, à la crinière fournie. Ses mèches en forme de flammes se colorient d'un seul brun, ou en mêlant orange, brun et roux.",
     difficulte: "enfant",
     dessin:
       "Le lion est assis bien de face et nous regarde droit dans les yeux. Sa crinière, faite de mèches en forme de flammes, entoure toute sa tête et descend en pointe sur sa poitrine. On voit ses sourcils, ses moustaches qui partent de petits points, son menton barbu. Ses deux pattes avant sont posées devant lui, les griffes sorties, et sa queue, terminée par une touffe, se dresse à droite.",
@@ -225,7 +225,7 @@ const ANIMAUX: Sujet[] = [
       "Les mèches de la crinière demandent de la patience : il est annoncé dès cinq ans. On peut colorier la crinière d'un seul brun, ou alterner orange, brun et roux d'une mèche à l'autre pour lui donner du volume. Le corps en jaune doré ou en ocre, le museau plus clair, le nez en rose ou en brun. Les griffes restent blanches.",
     ideeActivite:
       "Chez le lion, seul le mâle porte une crinière. On peut le colorier en lisant une fable de La Fontaine, Le Lion et le Rat, puis demander à l'enfant de dessiner le rat à ses pieds. Avec le zèbre, la girafe et l'éléphant, il fait le roi d'une affiche de la savane.",
-    reviseLe: "2026-12-17T16:14:53+01:00", // T-041
+    reviseLe: "2026-12-24T02:28:24+01:00", // T-047
   },
   {
     slug: "girafe",
@@ -349,7 +349,7 @@ const ANIMAUX: Sujet[] = [
     nom: "un loup hurlant, assis, de profil, la tête levée vers le ciel",
     titre: "Coloriage loup à imprimer",
     intro:
-      "Un loup assis, la tête levée en plein hurlement. Le pelage est dessiné par mèches : un coloriage qui plaît aux plus grands.",
+      "Un loup assis sur un rocher, la tête levée en plein hurlement. Son pelage est découpé en motifs et en volutes : un coloriage pour les plus grands.",
     difficulte: "ado",
     dessin:
       "Assis sur un rocher, le loup lève la tête vers un croissant de lune et hurle, la gueule grande ouverte. Son pelage n'est pas fait de simples poils : il est découpé en motifs, spirales, plumes et volutes, du museau jusqu'au bout de la queue qui s'étale sur la pierre. Derrière lui, des sapins, des collines et une falaise ; dans le ciel, des étoiles et des petits points.",
@@ -361,7 +361,7 @@ const ANIMAUX: Sujet[] = [
       ancre: "coloriages d'hiver",
       href: "/guides/coloriages-d-hiver",
     },
-    reviseLe: "2026-12-17T16:14:53+01:00", // T-041
+    reviseLe: "2026-12-24T02:28:24+01:00", // T-047
   },
   {
     slug: "ecureuil",
@@ -384,10 +384,10 @@ const ANIMAUX: Sujet[] = [
   },
   {
     slug: "herisson",
-    nom: "un hérisson de profil, piquants bien séparés, museau pointu",
+    nom: "un hérisson de profil sur un chemin fleuri, piquants en petits traits serrés, museau pointu",
     titre: "Coloriage hérisson à imprimer",
     intro:
-      "Un hérisson de profil, piquants bien séparés. Chaque piquant est un trait fermé — un bon exercice pour apprendre à ne pas dépasser.",
+      "Un hérisson de profil sur un chemin bordé de fleurs et de champignons. Ses piquants, en petits traits serrés, se colorient ensemble, d'un ou deux bruns.",
     difficulte: "enfant",
     dessin:
       "Le hérisson trotte vers la droite sur un chemin de terre semé de cailloux, une patte avant levée. Ses piquants forment une masse hérissée de pointes, striée de petits traits, qui couvre tout son dos. Sa tête est ronde, avec une oreille, une joue marquée d'un rond, des moustaches et un nez en boule. Tout autour, des buissons, des feuilles, des fleurs, des baies et deux champignons.",
@@ -399,7 +399,7 @@ const ANIMAUX: Sujet[] = [
       ancre: "coloriages d'hiver",
       href: "/guides/coloriages-d-hiver",
     },
-    reviseLe: "2026-12-17T15:49:43+01:00", // T-040
+    reviseLe: "2026-12-24T02:28:24+01:00", // T-047
   },
   {
     slug: "vache",
@@ -418,10 +418,10 @@ const ANIMAUX: Sujet[] = [
   },
   {
     slug: "mouton",
-    nom: "un mouton debout de profil, toison bouclée",
+    nom: "un mouton debout de profil, toison en nuage aux bords ondulés",
     titre: "Coloriage mouton à imprimer",
     intro:
-      "Un mouton à la toison bouclée. Les boucles forment un motif régulier qui occupe tout le corps : long à colorier, très reposant.",
+      "Un mouton de profil, la laine en nuage : un contour ondulé, sans boucles à l'intérieur. Le corps est une seule grande zone, vite remplie au gros feutre.",
     difficulte: "tout-petit",
     dessin:
       "Le mouton est tourné vers la gauche, de profil. Son corps est un grand nuage aux bords ondulés, sans boucles dessinées à l'intérieur, et une houppe frisée coiffe sa tête, entre une oreille tombante et un œil rond. Il sourit. Ses quatre pattes droites et fines finissent par des sabots arrondis, et une petite touffe de laine fait office de queue.",
@@ -433,7 +433,7 @@ const ANIMAUX: Sujet[] = [
       ancre: "activités pour les jours de pluie",
       href: "/guides/activites-enfants-jour-de-pluie",
     },
-    reviseLe: "2026-12-17T15:49:43+01:00", // T-040
+    reviseLe: "2026-12-24T02:28:24+01:00", // T-047
   },
   {
     slug: "cochon",
@@ -455,7 +455,7 @@ const ANIMAUX: Sujet[] = [
     nom: "une poule debout de profil avec ses poussins",
     titre: "Coloriage poule à imprimer",
     intro:
-      "Une poule et ses poussins qui la suivent. Les poussins sont assez petits pour être coloriés d'un seul geste, la poule demande un peu plus.",
+      "Une poule entourée de ses trois poussins. Les poussins sont assez petits pour être coloriés d'un seul geste, la poule demande un peu plus.",
     difficulte: "tout-petit",
     dessin:
       "Une poule bien ronde, tournée vers la gauche, avec une crête festonnée, un bec pointu et un barbillon qui pend sous le bec. Son aile est dessinée par quelques traits souples, et les plumes de sa queue se relèvent à droite. Trois poussins l'entourent : un à gauche, un juste devant ses pattes, un autre à droite, au milieu de touffes d'herbe et de petits cailloux.",
@@ -463,7 +463,7 @@ const ANIMAUX: Sujet[] = [
       "La poule occupe presque toute la page, et son corps est une seule grande zone, facile à remplir dès trois ans. Les poussins, plus petits, se font d'un coup de feutre jaune. Pour la poule, du roux, du brun ou du blanc, avec la crête et le barbillon en rouge, le bec et les pattes en orange. L'herbe en vert et les cailloux en gris terminent la scène.",
     ideeActivite:
       "La poule pond des œufs, et c'est tout naturellement un dessin de Pâques. Imprimée en plusieurs exemplaires, elle sert de set de table pour le repas de fête, ou d'étiquette collée sur le panier de la chasse aux œufs, un poussin par enfant.",
-    reviseLe: "2026-12-17T15:49:43+01:00", // T-040
+    reviseLe: "2026-12-24T02:28:24+01:00", // T-047
   },
   {
     slug: "canard",
