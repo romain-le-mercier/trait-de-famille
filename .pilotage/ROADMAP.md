@@ -425,3 +425,6 @@ et lèvent un dénominateur faux.)*
 - Tickets : aucun. La première `/revue` en écrira au plus deux.
 - Retours de Romain transcrits : aucun.
 - Non vérifié : dates de mise en production passées (aucune dans le journal) ; moins de 30 jours de série : aucune tendance ne se juge là-dessus.
+
+### 2026-12-24 — héritage de T-048 (chef d'orchestre)
+- Fiche `/coloriages/animaux/ecureuil` : l'intro dit que la queue « se colorie d'un trait » (`src/lib/coloriages/themes.ts:371`), le dessin et le guide de l'Avent disent « mèche après mèche ». À corriger avec le prochain ticket qui touche ce fichier.
