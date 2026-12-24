@@ -96,3 +96,20 @@ Niveau léger, reviewer-seo seul, sans contre-expert, deux tours. Mineur : les d
 **Limites** : rendu local sur une base jetable aux dates de publication factices et sans les images. MEP et metas en ligne à vérifier après déploiement.
 
 ## Validation PM
+
+Validé le 2026-12-24 par /valider : **VALIDÉ** (agent `valideur`, code `eda3d4f`). Le ticket reste en `review/` : passage en `done/`, merge, push et MEP reviennent au chef d'orchestre.
+
+**Critères rejoués**
+- Tableau, 8 fiches : atteint. 8 images retéléchargées depuis la production et regardées, concordantes ; les phrases « avant » sont identiques aux metas servies.
+- 6 phrases absentes du texte, de la meta et du JSON-LD : atteint. 100 pages en HTML brut, présentes sur `main`, absentes de la branche.
+- Aucun « trait fermé » / « fermé par son trait » dans les guides : atteint (0 sur la branche).
+- Intros ≤ 155 caractères et différentes, `typecheck` et `build` verts : atteint. 138 à 152 caractères, 79 metas uniques sur 79 fiches tous thèmes, `tsc` rc=0, vitest 40 passés et 6 ignorés, `next build` rc=0 (un premier essai a échoué dans `next/font`, polices Google, le second est passé sans changement de code). Similarité sur 630 paires, identique avant et après (27,8 % en moyenne, max 30,8 % ; méthode différente de celle du Retour dev, dont les 42,4 % / 49,8 % ne sont pas reproduits).
+- Dates de mise à jour : atteint. Seuls bougent les 8 fiches et le hub `/coloriages/animaux` ; pied de page identique à `main`.
+- MEP et metas en ligne : NON VÉRIFIABLE, pas encore déployé.
+
+**Réserves du valideur**
+- **Guides encore faux :** « les boucles couvrent tout le corps » (mouton, deux guides) et « quelques traits pour le poil » (chien, guide de l'Avent). Après la MEP, ils contrediront les fiches. Le suivi existe déjà : commit `e8d5eb1`, ticket T-048.
+- **`main` local en retard d'un commit sur `origin/main`** (ce même `e8d5eb1`) : à intégrer avant le merge.
+- **`reviseLe` au 24/12 :** à recaler si la MEP a lieu un autre jour.
+- **Relecture des autres fiches :** j'en ai contrôlé 6 sur 28 par sondage (crocodile, serpent, tortue, écureuil, poisson, flamant rose) et je n'ai rien vu de franchement faux.
+- **Images citées dans le tableau :** elles sont dans le dossier temporaire d'une autre session, donc la preuve ne durera pas. Les originaux restent en production.
