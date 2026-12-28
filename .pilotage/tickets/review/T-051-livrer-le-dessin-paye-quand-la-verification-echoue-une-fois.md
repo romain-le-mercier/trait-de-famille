@@ -77,4 +77,20 @@ Revue adversariale du 2026-12-28 (niveau léger, fiabilité seule, sans contre-e
 
 ## Validation PM
 
-*(rempli au passage en done/ ou au renvoi)*
+Validé le 2026-12-28 par /valider — **VALIDÉ** (reste en review/, non déployé).
+
+Critères rejoués sur une copie de la branche (build de production, vraies routes, Postgres et session jetables, Chromium 390 px, vérification simulée, aucun appel Stripe) :
+- [atteint] 0 crédit, échec puis succès (coupure réseau, 501, 502, 402) : dessin gardé au 1er chargement, débloqué et affiché au rechargement, solde 2.
+- [atteint] Ni « Tes crédits sont ajoutés » ni « Il manque le coloriage » au 1er chargement, dans les quatre cas. Avec 1 crédit d'avant et un dessin en attente, le titre est « C'est prêt ! ».
+- [atteint] Recharger après livraison : aucun second débit, aucun nouvel appel de déblocage.
+- [atteint] Nominal : dessin affiché, un seul crédit débité, un seul appel de déblocage.
+- [atteint] Typecheck, lint, build OK ; 60 tests sur 60, intégration comprise.
+
+Périmètre : respecté.
+
+Réserves du valideur :
+- La preuve du 2e critère est mal formulée. Elle annonce le titre « On n'a pas pu confirmer ton paiement » aussi avec 1 crédit d'avant. Ce n'est vrai que sans dessin en attente ; avec un dessin, on voit « C'est prêt ! ». Le critère reste atteint, et « Retour dev » décrit le bon comportement.
+- La correction du second tour de revue n'a pas été relue par un reviewer, ce que le ticket déclare.
+- Le risque signalé par le dev reste à qualifier : un dessin en attente sans date peut être débité lors d'un achat bien plus tardif.
+- Le prérequis « T-049 en production » n'a pas été vérifié en ligne. Seule sa présence dans `main` l'a été.
+- Rien n'est déployé. La vérification en ligne et la seconde ligne au journal restent à faire après la MEP.
