@@ -282,10 +282,18 @@ export function PreviewFlow() {
   /**
    * Part payer pour le dessin affiché. L'essai est gardé : après paiement, il
    * est livré sans être redessiné.
+   *
+   * Un dessin déjà payé, réaffiché ici, ne se revend pas : on mène à son
+   * fichier, et celui qui attendait un paiement garde sa place.
    */
   const allerPayer = useCallback(() => {
     if (!activeId) return;
-    useAppStore.getState().setPendingUnlock(activeId);
+    const { items, setPendingUnlock } = useAppStore.getState();
+    if (items.find((item) => item.id === activeId)?.unlocked) {
+      router.push(`/merci?id=${activeId}`);
+      return;
+    }
+    setPendingUnlock(activeId);
     router.push(avecVariante("/debloquer", varianteDeLaPage()));
   }, [activeId, router]);
 
