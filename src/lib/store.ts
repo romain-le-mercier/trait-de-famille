@@ -65,6 +65,13 @@ const EMPTY_ACCOUNT: AccountState = {
 };
 
 /**
+ * Au-delà, un dessin mis de côté n'attend plus de paiement : un achat fait
+ * plus tard ne le concerne sans doute pas, et lui prendre un crédit serait
+ * une mauvaise surprise (T-052). Il reste dans la galerie.
+ */
+export const DUREE_ATTENTE_MS = 3 * 24 * 60 * 60 * 1000;
+
+/**
  * Ce qu'on retient d'une photo à l'autre. Le recadrage et l'effacement du
  * décor, eux, ne se reportent pas : ils dépendent de la photo.
  */
@@ -80,6 +87,8 @@ interface AppState {
    * retour, l'écran de remerciement sait quel dessin livrer.
    */
   pendingUnlockId: string | null;
+  /** Quand il a été mis de côté. Voir `DUREE_ATTENTE_MS`. */
+  pendingUnlockAt: number | null;
 
   /** Derniers réglages choisis, réappliqués à la prochaine photo. */
   lastSettings: SettingsPreset;
@@ -96,7 +105,8 @@ interface AppState {
   upsertItem: (item: GalleryItem) => void;
   markUnlocked: (id: string) => void;
   removeItem: (id: string) => void;
-  setPendingUnlock: (id: string | null) => void;
+  /** `depuis` : pour remettre de côté un dessin sans rajeunir son attente. */
+  setPendingUnlock: (id: string | null, depuis?: number | null) => void;
 }
 
 /**
@@ -113,6 +123,7 @@ export const useAppStore = create<AppState>()(
       items: [],
       draft: null,
       pendingUnlockId: null,
+      pendingUnlockAt: null,
       account: EMPTY_ACCOUNT,
       lastSettings: {
         detail: DEFAULT_SETTINGS.detail,
@@ -168,23 +179,27 @@ export const useAppStore = create<AppState>()(
             item.id === id ? { ...item, unlocked: true } : item,
           ),
           // Débloqué, d'où que ce soit : il n'attend plus de paiement.
-          pendingUnlockId: s.pendingUnlockId === id ? null : s.pendingUnlockId,
+          ...(s.pendingUnlockId === id
+            ? { pendingUnlockId: null, pendingUnlockAt: null }
+            : {}),
         })),
 
       removeItem: (id) =>
         set((s) => ({ items: s.items.filter((item) => item.id !== id) })),
 
-      setPendingUnlock: (id) => set({ pendingUnlockId: id }),
+      setPendingUnlock: (id, depuis = Date.now()) =>
+        set({ pendingUnlockId: id, pendingUnlockAt: id ? depuis : null }),
     }),
     {
       name: "trait-de-famille",
-      version: 3,
+      version: 4,
       // Le solde de crédits vient du serveur : rien de sensible en localStorage.
       partialize: (state) => ({
         items: state.items,
         draft: state.draft,
         lastSettings: state.lastSettings,
         pendingUnlockId: state.pendingUnlockId,
+        pendingUnlockAt: state.pendingUnlockAt,
       }),
       // Sans fonction de migration, Zustand jette tout l'état persisté quand
       // la version change : les galeries existantes disparaîtraient.
@@ -218,11 +233,37 @@ export const useAppStore = create<AppState>()(
           if (draft && !draft.photoKey) draft = null;
         }
 
-        return { ...state, items, draft } as AppState;
+        // Avant la v4, la mise de côté n'était pas datée. Elle prend la date de
+        // ce chargement : un acheteur dont le paiement vient d'échouer ne doit
+        // pas perdre son dessin.
+        let pendingUnlockAt = state.pendingUnlockAt ?? null;
+        if (version < 4) {
+          pendingUnlockAt = state.pendingUnlockId ? Date.now() : null;
+        }
+
+        return { ...state, items, draft, pendingUnlockAt } as AppState;
       },
     },
   ),
 );
+
+/** Vrai si la mise de côté est trop vieille pour valoir encore. */
+export function attenteExpiree(depuis: number | null): boolean {
+  return depuis === null || Date.now() - depuis > DUREE_ATTENTE_MS;
+}
+
+/**
+ * Un essai verrouillé attend-il encore son paiement ? Il a pu être supprimé,
+ * débloqué, ou oublié trop longtemps : ne rien en promettre alors.
+ */
+export function dessinEnAttente(
+  s: Pick<AppState, "items" | "pendingUnlockId" | "pendingUnlockAt">,
+): boolean {
+  return (
+    !attenteExpiree(s.pendingUnlockAt) &&
+    s.items.some((item) => item.id === s.pendingUnlockId && !item.unlocked)
+  );
+}
 
 /**
  * Vrai une fois le localStorage relu. Évite les écarts serveur/client au

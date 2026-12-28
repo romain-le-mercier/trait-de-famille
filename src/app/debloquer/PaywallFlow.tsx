@@ -26,7 +26,7 @@ import {
   PACKS,
   unitPrice,
 } from "@/lib/pricing";
-import { useAccount, useAppStore } from "@/lib/store";
+import { dessinEnAttente, useAccount, useAppStore } from "@/lib/store";
 
 interface StripeStatus {
   enabled: boolean;
@@ -36,13 +36,8 @@ export function PaywallFlow() {
   const router = useRouter();
   const params = useSearchParams();
   const account = useAccount();
-  /**
-   * Un essai a été mis de côté : il sera livré tel quel après le paiement.
-   * Il a pu être supprimé ou débloqué depuis : ne rien en promettre alors.
-   */
-  const dessinGarde = useAppStore((s) =>
-    s.items.some((item) => item.id === s.pendingUnlockId && !item.unlocked),
-  );
+  /** Un essai a été mis de côté : il sera livré tel quel après le paiement. */
+  const dessinGarde = useAppStore(dessinEnAttente);
 
   const requested = params.get("pack");
   const cancelled = params.get("annule") === "1";
@@ -92,6 +87,12 @@ export function PaywallFlow() {
       // La sonde transmet en `keepalive` : l'événement part malgré la
       // redirection immédiate vers Stripe.
       suivre("paiement-ouvert", { pack: packId });
+      // La page vient de promettre ce dessin : son attente repart d'ici, pour
+      // qu'elle n'expire pas pendant le paiement (T-052).
+      if (dessinGarde) {
+        const { pendingUnlockId, setPendingUnlock } = useAppStore.getState();
+        setPendingUnlock(pendingUnlockId);
+      }
       window.location.href = data.url as string;
     } catch (caught) {
       // Nos erreurs sont des `Error` simples. Celles du navigateur (« Failed to

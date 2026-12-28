@@ -8,6 +8,7 @@ import {
   BookOpen,
   Download,
   FileImage,
+  LogIn,
   Palette,
   Printer,
   Share2,
@@ -20,7 +21,7 @@ import { premiereFois, suivre } from "@/lib/analytics";
 import { debloquerEnAttente, reprendreOriginal } from "@/lib/artworks";
 import { downloadBlob, loadBitmap, slugDate } from "@/lib/image";
 import { buildColoringPdf } from "@/lib/pdf";
-import { useAccount, useAppStore, useHydrated } from "@/lib/store";
+import { dessinEnAttente, useAccount, useAppStore, useHydrated } from "@/lib/store";
 import { getArtworkHd, getArtworkThumb } from "@/lib/storage";
 import { BoutonCarte } from "@/components/BoutonCarte";
 import { BoutonCreer } from "@/components/BoutonCreer";
@@ -43,13 +44,12 @@ export function SuccessFlow() {
   const hydrated = useHydrated();
   const account = useAccount();
 
-  const dessinGarde = useAppStore((s) =>
-    s.items.some((item) => item.id === s.pendingUnlockId && !item.unlocked),
-  );
+  const dessinGarde = useAppStore(dessinEnAttente);
 
   const [status, setStatus] = useState<Status>("working");
   const [message, setMessage] = useState<string | null>(null);
   const [rechargeUtile, setRechargeUtile] = useState(true);
+  const [deconnecte, setDeconnecte] = useState(false);
   const [progress, setProgress] = useState(0.05);
   const [thumbUrl, setThumbUrl] = useState<string | null>(null);
   const [artId, setArtId] = useState<string | null>(null);
@@ -87,6 +87,7 @@ export function SuccessFlow() {
           });
           const data = await response.json().catch(() => null);
           autreCompte = response.status === 403;
+          setDeconnecte(response.status === 401);
           setRechargeUtile(!REFUS_DEFINITIFS.includes(response.status));
           if (response.ok && data?.paid) {
             paiementNonVerifie = false;
@@ -217,7 +218,16 @@ export function SuccessFlow() {
 
   if (status === "unverified") {
     return (
-      <EcranSansDessin titre="On n'a pas pu confirmer ton paiement" message={message}>
+      <EcranSansDessin
+        titre="On n'a pas pu confirmer ton paiement"
+        message={message}
+        // Retour ici même, `session_id` compris : la vérification est rejouée.
+        connexion={
+          deconnecte
+            ? `/connexion?next=${encodeURIComponent(`/merci?${params.toString()}`)}`
+            : undefined
+        }
+      >
         {!rechargeUtile
           ? "Tes essais restent dans « Mes coloriages »."
           : dessinGarde
@@ -373,10 +383,13 @@ export function SuccessFlow() {
 function EcranSansDessin({
   titre,
   message,
+  connexion,
   children,
 }: {
   titre: string;
   message: string | null;
+  /** Adresse de connexion, quand c'est elle qui débloque la suite. */
+  connexion?: string;
   children: ReactNode;
 }) {
   return (
@@ -390,10 +403,17 @@ function EcranSansDessin({
             {message}
           </p>
         )}
-        <BoutonCreer origine="autre" size="lg" className="mt-6">
-          <Palette className="h-5 w-5" strokeWidth={2.2} />
-          Créer mon coloriage
-        </BoutonCreer>
+        {connexion ? (
+          <ButtonLink href={connexion} size="lg" className="mt-6">
+            <LogIn className="h-5 w-5" strokeWidth={2.2} />
+            Se connecter avec Google
+          </ButtonLink>
+        ) : (
+          <BoutonCreer origine="autre" size="lg" className="mt-6">
+            <Palette className="h-5 w-5" strokeWidth={2.2} />
+            Créer mon coloriage
+          </BoutonCreer>
+        )}
         <Link
           href="/mes-coloriages"
           className="mt-4 block text-sm font-semibold text-grape underline decoration-2 underline-offset-4"

@@ -1,7 +1,7 @@
 import { suivre } from "./analytics";
 import { settingsKey, type LineArtSettings } from "./lineart/types";
 import { packageArtwork } from "./produce";
-import { makeId, useAppStore, type GalleryItem } from "./store";
+import { attenteExpiree, makeId, useAppStore, type GalleryItem } from "./store";
 import { deleteArtwork, getArtworkHd, saveArtwork, saveThumb } from "./storage";
 
 /**
@@ -134,8 +134,9 @@ export async function unlockArtwork(id: string): Promise<UnlockOutcome> {
 /**
  * Débloque l'essai mis de côté avant le paiement, s'il y a un crédit pour lui.
  *
- * Il n'est oublié qu'une fois débloqué ou introuvable : tant que le crédit
- * n'est pas là, recharger la page doit pouvoir le livrer (T-051).
+ * Il n'est oublié qu'une fois débloqué, introuvable ou trop ancien (T-052) :
+ * tant que le crédit n'est pas là, recharger la page doit pouvoir le livrer
+ * (T-051).
  *
  * Le solde affiché n'arbitre pas le chemin serveur : à zéro, le dessin peut
  * être déjà payé (réponse perdue après le débit) ou le crédit déjà arrivé par
@@ -152,12 +153,17 @@ export async function debloquerEnAttente(): Promise<{
   id: string;
   outcome: UnlockOutcome;
 } | null> {
-  const { pendingUnlockId: id, items, account, setPendingUnlock } =
-    useAppStore.getState();
+  const {
+    pendingUnlockId: id,
+    pendingUnlockAt: depuis,
+    items,
+    account,
+    setPendingUnlock,
+  } = useAppStore.getState();
   if (!id) return null;
 
   const item = items.find((i) => i.id === id);
-  if (!item) {
+  if (!item || attenteExpiree(depuis)) {
     setPendingUnlock(null);
     return null;
   }
@@ -177,7 +183,7 @@ export async function debloquerEnAttente(): Promise<{
     !rejouable &&
     (outcome.reason === "auth" || outcome.reason === "credits")
   ) {
-    setPendingUnlock(id);
+    setPendingUnlock(id, depuis);
   }
   return { id, outcome };
 }

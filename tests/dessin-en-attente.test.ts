@@ -1,5 +1,20 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+const CLE = "trait-de-famille";
+// Avant l'import du store : sans localStorage, `persist` ne s'installe pas.
+const memoire = vi.hoisted(() => {
+  const m = new Map<string, string>();
+  vi.stubGlobal("window", {
+    localStorage: {
+      getItem: (k: string) => m.get(k) ?? null,
+      setItem: (k: string, v: string) => void m.set(k, v),
+      removeItem: (k: string) => void m.delete(k),
+    },
+  });
+  vi.stubGlobal("localStorage", (globalThis as unknown as { window: { localStorage: Storage } }).window.localStorage);
+  return m;
+});
+
 // Ni canvas ni IndexedDB sous Node : seuls le débit et la mise de côté comptent ici.
 vi.mock("@/lib/produce", () => ({
   packageArtwork: async () => ({ thumb: new Blob(["vignette"]) }),
@@ -13,13 +28,15 @@ vi.mock("@/lib/storage", () => ({
 
 import { debloquerEnAttente } from "@/lib/artworks";
 import { DEFAULT_SETTINGS } from "@/lib/lineart/types";
-import { useAppStore } from "@/lib/store";
+import { dessinEnAttente, useAppStore } from "@/lib/store";
 
 const ID = "essai-1";
+const JOUR = 24 * 60 * 60 * 1000;
 
-function preparer({ credits = 1, ancien = false, unlocked = false, present = true } = {}) {
+function preparer({ credits = 1, ancien = false, unlocked = false, present = true, jours = 0 } = {}) {
   useAppStore.setState({
     pendingUnlockId: ID,
+    pendingUnlockAt: Date.now() - jours * JOUR,
     items: present
       ? [{ id: ID, photoKey: "p", fileName: "f.jpg", createdAt: 0, settings: DEFAULT_SETTINGS, unlocked, oeuvreId: ancien ? undefined : "oeuvre-1" }]
       : [],
@@ -136,5 +153,54 @@ describe("dessin mis de côté avant le paiement (T-051)", () => {
     preparer({ ancien: true });
     await debloquerEnAttente();
     expect(enAttente()).toBe(ID);
+  });
+});
+
+describe("âge de la mise de côté (T-052)", () => {
+  it.each([false, true])("4 jours : ni promis ni débité, gardé en galerie (ancien : %s)", async (ancien) => {
+    const appels = serveur(() => new Response("png"));
+    preparer({ ancien, credits: 5, jours: 4 });
+    expect(dessinEnAttente(useAppStore.getState())).toBe(false);
+    expect(await debloquerEnAttente()).toBeNull();
+    expect(appels).toEqual([]);
+    expect(enAttente()).toBeNull();
+    expect(useAppStore.getState().items).toMatchObject([{ id: ID, unlocked: false }]);
+    expect(useAppStore.getState().account.credits).toBe(5);
+  });
+
+  it("1 jour : promis et débloqué, un seul appel", async () => {
+    const appels = serveur(() => new Response("png"));
+    preparer({ credits: 5, jours: 1 });
+    expect(dessinEnAttente(useAppStore.getState())).toBe(true);
+    expect((await debloquerEnAttente())?.outcome.ok).toBe(true);
+    expect(appels).toHaveLength(1);
+  });
+
+  it.each([false, true])("un échec ne rajeunit pas l'attente (ancien : %s)", async (ancien) => {
+    serveur(() => Response.json({}, { status: 402 }));
+    preparer({ ancien, jours: 2 });
+    const avant = useAppStore.getState().pendingUnlockAt;
+    await debloquerEnAttente();
+    expect(enAttente()).toBe(ID);
+    expect(useAppStore.getState().pendingUnlockAt).toBe(avant);
+  });
+
+  it("état v3 sans date : galerie intacte, daté du premier chargement seulement", async () => {
+    preparer();
+    const { items } = useAppStore.getState();
+    memoire.set(CLE, JSON.stringify({ version: 3, state: { items, draft: null, pendingUnlockId: ID } }));
+
+    await useAppStore.persist.rehydrate();
+    const etat = useAppStore.getState();
+    expect(etat.items).toEqual(items);
+    expect(Date.now() - etat.pendingUnlockAt!).toBeLessThan(1000);
+    expect(dessinEnAttente(etat)).toBe(true);
+
+    // Rechargé quatre jours plus tard : la date posée n'a pas bougé.
+    vi.useFakeTimers({ now: Date.now() + 4 * JOUR, toFake: ["Date"] });
+    await useAppStore.persist.rehydrate();
+    expect(useAppStore.getState().pendingUnlockAt).toBe(etat.pendingUnlockAt);
+    expect(dessinEnAttente(useAppStore.getState())).toBe(false);
+    vi.useRealTimers();
   });
 });
