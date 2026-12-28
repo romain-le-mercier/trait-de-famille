@@ -80,7 +80,10 @@ export function SuccessFlow() {
             if (premiereFois(`paiement:${sessionId}`)) suivre("paiement-reussi");
           } else if (response.status === 501) {
             // Panne de configuration : le message de la route est technique.
-            setMessage("On n'a pas pu vérifier le paiement pour l'instant. Recharge la page un peu plus tard.");
+            setMessage(
+              "On n'a pas pu vérifier le paiement pour l'instant. Recharge la page un peu plus tard : " +
+                "une fois le paiement confirmé, tes crédits s'ajoutent et tu débloques ton dessin depuis « Mes coloriages ».",
+            );
           } else if (data?.message) {
             setMessage(data.message);
           }

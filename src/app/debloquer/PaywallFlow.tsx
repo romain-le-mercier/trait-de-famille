@@ -38,6 +38,10 @@ export function PaywallFlow() {
   const account = useAccount();
   /** Un essai a été mis de côté : il sera livré tel quel après le paiement. */
   const pending = useAppStore((s) => s.pendingUnlockId);
+  /** Il a pu être supprimé de la galerie depuis : ne pas le dire gardé. */
+  const dessinGarde = useAppStore((s) =>
+    s.items.some((item) => item.id === s.pendingUnlockId),
+  );
 
   const requested = params.get("pack");
   const cancelled = params.get("annule") === "1";
@@ -89,7 +93,13 @@ export function PaywallFlow() {
       suivre("paiement-ouvert", { pack: packId });
       window.location.href = data.url as string;
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : "Paiement indisponible.");
+      // Nos erreurs sont des `Error` simples. Celles du navigateur (« Failed to
+      // fetch ») portent un autre nom et ne disent rien à l'acheteur.
+      setError(
+        caught instanceof Error && caught.name === "Error"
+          ? caught.message
+          : "Le paiement n'a pas pu démarrer. Vérifie ta connexion et réessaie.",
+      );
       setBusy(false);
     }
   };
@@ -214,7 +224,7 @@ export function PaywallFlow() {
             </p>
             <p className="mt-2 text-sm text-muted">
               Le paiement est momentanément indisponible.{" "}
-              {pending && "Ton dessin est gardé dans « Mes coloriages ». "}
+              {dessinGarde && "Ton dessin est gardé dans « Mes coloriages ». "}
               Réessaie un peu plus tard.
             </p>
           </Card>

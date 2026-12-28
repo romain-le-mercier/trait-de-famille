@@ -211,8 +211,10 @@ export function PreviewFlow() {
       } catch (caught) {
         if (run === runRef.current) {
           suivre("generation-echouee");
+          // Une erreur du navigateur (« Failed to fetch ») porte un autre nom
+          // que les nôtres : son texte n'est pas pour le visiteur.
           setError(
-            caught instanceof Error
+            caught instanceof Error && caught.name === "Error"
               ? caught.message
               : "La génération a échoué. Réessaie dans un instant.",
           );
