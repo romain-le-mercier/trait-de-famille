@@ -41,11 +41,8 @@ export function AccountMenu({ compact = false }: { compact?: boolean }) {
 
   if (!account.authConfigured) {
     return (
-      <span
-        className="rounded-full border-2 border-line px-3 py-1.5 text-xs font-bold text-muted"
-        title="Renseigne GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET et AUTH_SECRET"
-      >
-        SSO non configuré
+      <span className="rounded-full border-2 border-line px-3 py-1.5 text-xs font-bold text-muted">
+        Connexion indisponible
       </span>
     );
   }

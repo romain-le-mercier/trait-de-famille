@@ -82,7 +82,7 @@ export async function GET(request: Request) {
 export async function POST(request: Request) {
   if (!engineConfigured()) {
     return NextResponse.json(
-      { message: "Le moteur de génération n'est pas configuré sur ce serveur." },
+      { message: "La création de dessins est indisponible pour l'instant. Réessaie un peu plus tard." },
       { status: 501 },
     );
   }
@@ -110,7 +110,7 @@ export async function POST(request: Request) {
     console.error("[generate] identité visiteur impossible", error);
     signaler(error, "identite");
     return NextResponse.json(
-      { message: "Le serveur n'est pas configuré pour produire des coloriages." },
+      { message: "La création de dessins est indisponible pour l'instant. Réessaie un peu plus tard." },
       { status: 501 },
     );
   }
@@ -228,14 +228,13 @@ export async function POST(request: Request) {
     if (cle) await rendre(cle).catch(() => {});
     // « fetch failed » ne veut rien dire pour un visiteur, et le code réseau
     // sous-jacent (EAI_AGAIN, ECONNREFUSED…) est une information
-    // d'infrastructure : elle reste dans les journaux.
+    // d'infrastructure : elle reste dans les journaux. Même règle pour le texte
+    // de l'erreur, qui peut nommer un fournisseur ou un chemin de fichier.
     return NextResponse.json(
       {
         message: isNetworkError(error)
           ? "Le moteur de génération est injoignable. Réessaie dans un instant."
-          : error instanceof Error
-            ? error.message
-            : "Le moteur n'a pas répondu.",
+          : "Le moteur n'a pas répondu. Réessaie dans un instant.",
       },
       { status: 502 },
     );

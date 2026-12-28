@@ -149,3 +149,4 @@ Ce que personne d'autre ne peut relever : la date exacte de mise en production, 
 | 2026-12-24 | T-048 | pris | | | |
 | 2026-12-24 | T-048 | livré (fait) | ec5000f | phrases des deux guides contredites par le dessin : 6 → 0 (en local) ; « boucl » 4 → 0 par guide | non déployé ; loup et écureuil corrigés en plus du mouton et du chien ; reste l'intro de la fiche écureuil (« d'un trait »), hors périmètre ; `updated` des guides inchangé comme T-047 |
 | 2026-12-24 | T-048 | validé (valideur) | 8ee52b6 | — | reste en review/ ; non déployé ; HTML servi non rejoué (sources + build) ; fiche écureuil « d'un trait » vs guide « mèche après mèche » ; intégrer `e8d5eb1` d'origin/main avant le merge ; `updated` inchangé |
+| 2026-12-28 | T-049 | pris | | | |

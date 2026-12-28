@@ -62,8 +62,8 @@ pas diverger de l'adresse du site. Le serveur la journalise au démarrage
 c'est la première chose à lire, avant de soupçonner la console Google.
 
 ⚠️ Une clé `sk_live_` déclenche de vrais débits. Pour la mise au point, utilise
-une clé `sk_test_` : l'écran de paiement affiche un avertissement quand il
-détecte le mode réel.
+une clé `sk_test_` : l'écran de paiement ne signale pas le mode réel,
+`GET /api/checkout` le dit (`mode`).
 
 Sans `STRIPE_SECRET_KEY`, il n'existe aucun moyen de débloquer un coloriage :
 l'écran de déblocage annonce « Paiement indisponible ». C'est délibéré — un

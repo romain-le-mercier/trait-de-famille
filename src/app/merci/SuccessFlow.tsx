@@ -78,6 +78,9 @@ export function SuccessFlow() {
           if (response.ok && data?.paid) {
             useAppStore.getState().setCredits(Number(data.credits ?? 0));
             if (premiereFois(`paiement:${sessionId}`)) suivre("paiement-reussi");
+          } else if (response.status === 501) {
+            // Panne de configuration : le message de la route est technique.
+            setMessage("On n'a pas pu vérifier le paiement pour l'instant. Recharge la page un peu plus tard.");
           } else if (data?.message) {
             setMessage(data.message);
           }

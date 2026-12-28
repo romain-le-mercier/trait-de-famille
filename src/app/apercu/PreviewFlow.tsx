@@ -433,11 +433,8 @@ export function PreviewFlow() {
             role="alert"
             className="mt-3 rounded-tile border-2 border-error bg-error/8 p-3 text-sm font-semibold"
           >
-            Le moteur de génération n&apos;est pas disponible pour l&apos;instant.
-            Réessaie plus tard — si tu administres ce site, renseigne{" "}
-            <code className="font-mono">LITELLM_BASE_URL</code> et{" "}
-            <code className="font-mono">LITELLM_API_KEY</code>, puis relance le
-            serveur.
+            La création de dessins est indisponible pour l&apos;instant. Réessaie
+            un peu plus tard.
           </p>
         )}
       </section>

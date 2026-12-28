@@ -42,7 +42,7 @@ export async function POST(
   } catch (error) {
     console.error("[oeuvres] identité visiteur impossible", error);
     return NextResponse.json(
-      { message: "Le serveur n'est pas configuré pour livrer les coloriages." },
+      { message: "Le déblocage est indisponible pour l'instant. Aucun crédit n'a été utilisé." },
       { status: 501 },
     );
   }

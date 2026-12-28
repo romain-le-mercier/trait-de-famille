@@ -30,7 +30,6 @@ import { useAccount, useAppStore } from "@/lib/store";
 
 interface StripeStatus {
   enabled: boolean;
-  mode: "live" | "test" | null;
 }
 
 export function PaywallFlow() {
@@ -54,10 +53,8 @@ export function PaywallFlow() {
   useEffect(() => {
     fetch("/api/checkout")
       .then((response) => response.json())
-      .then((data) =>
-        setStripe({ enabled: Boolean(data?.enabled), mode: data?.mode ?? null }),
-      )
-      .catch(() => setStripe({ enabled: false, mode: null }));
+      .then((data) => setStripe({ enabled: Boolean(data?.enabled) }))
+      .catch(() => setStripe({ enabled: false }));
   }, []);
 
   const pack = getPack(packId)!;
@@ -79,8 +76,12 @@ export function PaywallFlow() {
       }
       if (!response.ok || !data?.url) {
         // Stripe a pu être retiré depuis le chargement de la page : on
-        // rebascule l'affichage sur l'état « paiement indisponible ».
-        if (data?.stripeMissing) setStripe({ enabled: false, mode: null });
+        // rebascule l'affichage sur l'état « paiement indisponible ». Le message
+        // de la route parle de configuration : il n'est pas pour l'acheteur.
+        if (data?.stripeMissing) {
+          setStripe({ enabled: false });
+          throw new Error("Le paiement n'a pas pu démarrer.");
+        }
         throw new Error(data?.message ?? "Le paiement n'a pas pu démarrer.");
       }
       // La sonde transmet en `keepalive` : l'événement part malgré la
@@ -114,15 +115,6 @@ export function PaywallFlow() {
               tu reçois exactement celui-là, sans nouvelle génération.
             </p>
           )
-        )}
-
-        {stripe?.mode === "live" && (
-          <p className="mt-4 flex items-start gap-2 rounded-tile border-2 border-tangerine bg-tangerine-soft p-3 text-sm font-semibold">
-            <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={2.2} />
-            Stripe est en mode <strong>réel</strong> : tout paiement sera
-            réellement débité. Utilise une clé <code className="font-mono">sk_test_</code>{" "}
-            pour tester.
-          </p>
         )}
 
         <Card tone="soft" className="mt-6 bg-paper p-5">
@@ -221,14 +213,9 @@ export function PaywallFlow() {
               Paiement indisponible
             </p>
             <p className="mt-2 text-sm text-muted">
-              Le paiement n&apos;est pas configuré sur ce serveur. Ton aperçu
-              reste accessible, mais aucun coloriage ne peut être débloqué pour
-              l&apos;instant.
-            </p>
-            <p className="mt-3 text-sm text-muted">
-              Si tu administres ce site : renseigne{" "}
-              <code className="font-mono">STRIPE_SECRET_KEY</code> et redémarre
-              le serveur.
+              Le paiement est momentanément indisponible.{" "}
+              {pending && "Ton dessin est gardé dans « Mes coloriages ». "}
+              Réessaie un peu plus tard.
             </p>
           </Card>
         ) : (
