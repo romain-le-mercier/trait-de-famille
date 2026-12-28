@@ -277,7 +277,12 @@ async function debloquerEnLocal(id: string): Promise<UnlockOutcome> {
     return {
       ok: false,
       reason: "error",
-      message: error instanceof Error ? error.message : undefined,
+      // Une erreur du navigateur (« Failed to fetch ») porte un autre nom que
+      // les nôtres. Réseau coupé pendant le débit : on ne sait pas s'il a eu lieu.
+      message:
+        error instanceof Error && error.name === "Error"
+          ? error.message
+          : "Le déblocage a échoué. Vérifie ton solde avant de réessayer.",
     };
   }
 }

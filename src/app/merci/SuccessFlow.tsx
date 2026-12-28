@@ -82,7 +82,7 @@ export function SuccessFlow() {
             // Panne de configuration : le message de la route est technique.
             setMessage(
               "On n'a pas pu vérifier le paiement pour l'instant. Recharge la page un peu plus tard : " +
-                "une fois le paiement confirmé, tes crédits s'ajoutent et tu débloques ton dessin depuis « Mes coloriages ».",
+                "une fois le paiement confirmé, tes crédits s'ajoutent à ton compte.",
             );
           } else if (data?.message) {
             setMessage(data.message);
