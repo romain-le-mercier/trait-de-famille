@@ -73,6 +73,7 @@ export function SuccessFlow() {
     (async () => {
       const sessionId = params.get("session_id");
       let paiementNonVerifie = false;
+      let autreCompte = false;
 
       // 1. Retour de Stripe : on vérifie le paiement, le serveur crédite.
       //    (Le webhook fait la même chose ; l'opération est idempotente.)
@@ -85,6 +86,7 @@ export function SuccessFlow() {
             body: JSON.stringify({ sessionId }),
           });
           const data = await response.json().catch(() => null);
+          autreCompte = response.status === 403;
           setRechargeUtile(!REFUS_DEFINITIFS.includes(response.status));
           if (response.ok && data?.paid) {
             paiementNonVerifie = false;
@@ -114,7 +116,9 @@ export function SuccessFlow() {
       //    couvrir : on le débloque. Rien n'est régénéré — on livre exactement
       //    l'image que l'utilisateur avait approuvée dans l'aperçu.
       setProgress(0.4);
-      const livraison = await debloquerEnAttente();
+      //    Sauf sous un autre compte que celui qui a payé : le dessin y paraît
+      //    introuvable, et serait oublié à tort.
+      const livraison = autreCompte ? null : await debloquerEnAttente();
       if (livraison) {
         const { id, outcome } = livraison;
         if (outcome.ok && (await showArtwork(id))) return;
