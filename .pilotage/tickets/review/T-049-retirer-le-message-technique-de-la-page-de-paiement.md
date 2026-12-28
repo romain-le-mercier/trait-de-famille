@@ -83,4 +83,18 @@ Revue adversariale du 2026-12-28 (niveau léger, fiabilité seule, sans contre-e
 
 ## Validation PM
 
-*(rempli au passage en done/ ou au renvoi)*
+**VALIDÉ** — validé le 2026-12-28 par /valider (agent `valideur`). Le ticket reste en `review/` : passage en `done/`, merge, push et MEP reviennent au chef d'orchestre.
+
+**Critères rejoués** (build neuf d'une copie de `ticket/T-049`, navigateur à 390 px, session et appels de paiement simulés)
+- atteint — clé factice `sk_live_` : `GET /api/checkout` = `{"enabled":true,"mode":"live"}` ; ni « mode réel » ni « sk_test_ » sur `/debloquer` (anonyme, connecté, après annulation).
+- atteint — sans clé : carte « Paiement indisponible » sans `STRIPE_SECRET_KEY` ni « administres ».
+- atteint — aucun `sk_test_` / `STRIPE_SECRET_KEY` dans un texte affiché (seulement `process.env` dans des routes API ; rien dans `.next/static`).
+- atteint — bouton et `paiement-ouvert` inchangés ; clic simulé : `["paiement-ouvert",{"pack":"pack10"}]`.
+
+Typecheck et lint OK, tests 40 réussis / 6 ignorés, build réussi au second essai (le premier a échoué au chargement de la police Google `next/font`, cause non cherchée). Périmètre respecté.
+
+**Réserves du valideur**
+- Rien n'est déployé. La production répond toujours en mode `live` avec l'ancien code, d'après le ticket. Après la MEP, il reste à vérifier le bundle servi et à écrire la seconde ligne au journal.
+- Les deux défauts hérités sur `/merci` sont à qualifier par le PM. Rejoué avec un 501 simulé et aucun crédit, l'écran titre « Il manque le coloriage » au-dessus du message de vérification impossible. Un acheteur peut s'en inquiéter.
+- Sans clé et avec un dessin en attente, l'encart « après le paiement, tu reçois exactement celui-là » reste affiché au-dessus de « Paiement indisponible ».
+- Je n'ai pas vu à l'écran le message « moteur absent » de `/apercu` (sans photo, la page demande d'abord d'en ajouter une) ni l'ancien déblocage avec réseau coupé. Aucun des deux n'est un critère de fin.
