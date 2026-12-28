@@ -428,3 +428,8 @@ et lèvent un dénominateur faux.)*
 
 ### 2026-12-24 — héritage de T-048 (chef d'orchestre)
 - Fiche `/coloriages/animaux/ecureuil` : l'intro dit que la queue « se colorie d'un trait » (`src/lib/coloriages/themes.ts:371`), le dessin et le guide de l'Avent disent « mèche après mèche ». À corriger avec le prochain ticket qui touche ce fichier.
+
+### 2026-12-28 — verdicts de T-021 et T-026 (chef d'orchestre)
+- **T-021 atteint** (23 `photo-deposee` pour ≥ 10 visés), mais 15 le 11/12, presque toutes d'un seul compte : 16 dessins, 13 photos, 0 achat. **T-026 raté** (`creer-clique` de l'accueil 1 → 1) : accroche non reconduite, retirée par T-050.
+- **Le trou est au paiement** : du 30/11 au 27/12, 22 dessins générés, 0 `paiement-ouvert`. Cause plausible, non prouvée : le message technique de /debloquer (T-049), réparé le 28/12 avec T-051 à T-053.
+- **À relire le 2027-01-31** : `paiement-ouvert` et dessins par compte depuis le 28/12. Si au moins 5 personnes ont généré un dessin sans qu'aucune n'ouvre le paiement, passer le prix et la page /apercu au conseil.

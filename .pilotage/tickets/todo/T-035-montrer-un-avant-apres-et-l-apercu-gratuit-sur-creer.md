@@ -42,7 +42,7 @@ Ne pas promettre « sans compte » ni « sans inscription » sans avoir vérifi�
 
 ## Prérequis
 
-Aucun. **Gel des déploiements à la mi-décembre** : MEP avant le 12/12, sinon le pari perd sa fenêtre de Noël et attend le 06/01/2027.
+Aucun. **Échéances remplacées par le chef le 28/12** : le ticket n'a pas été pris avant Noël, le gel est passé, la MEP peut partir dès la validation. Le pari se juge sur les 28 jours qui suivent la MEP (≥ 50 %, avec au moins 20 `creer-clique`), le 2027-02-01. Toute date de décembre citée ailleurs dans ce ticket est caduque. Rien de « Noël » dans le texte ni l'image de l'exemple. Base relue du 30/11 au 27/12 : 40 `creer-clique`, 23 `photo-deposee`, dont 15 le même jour (11/12), presque toutes d'un seul compte ; sans ce jour, 8 dépôts.
 
 ## À consigner dans journal.md
 

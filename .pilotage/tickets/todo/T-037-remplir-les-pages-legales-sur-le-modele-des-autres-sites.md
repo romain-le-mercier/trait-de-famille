@@ -40,7 +40,7 @@ Remplacer chaque `[à compléter]` de `src/app/(legal)/{mentions-legales,cgv,con
 
 ## Prérequis
 
-Aucun : la réponse de Romain du 08/12 vaut accord sur la reprise des informations des autres sites. MEP avant le gel du 12/12 ; une obligation légale ne devrait pas attendre janvier : si elle le manque, le chef décide.
+Aucun : la réponse de Romain du 08/12 vaut accord sur la reprise des informations des autres sites. MEP dès la validation (gel du 12/12 passé ; relu le 28/12, les « à compléter » sont toujours servis en ligne) ; une obligation légale ne devrait pas attendre janvier : si elle le manque, le chef décide.
 
 ## À consigner dans journal.md
 
