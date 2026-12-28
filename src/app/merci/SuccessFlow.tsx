@@ -29,6 +29,9 @@ type Status = "working" | "ready" | "credits-only" | "unverified" | "error";
 // « carte » : posé par `BoutonCarte`, qui grise les autres boutons pendant.
 type Kind = "pdf" | "png" | "carte";
 
+/** Refus de la vérification que recharger la page ne lèvera pas. */
+const REFUS_DEFINITIFS = [400, 401, 403, 422];
+
 const PRINT_TIPS = [
   "Imprime en A4, à 100% (sans « ajuster à la page »)",
   "Un papier un peu épais (120 g+) évite que les feutres traversent",
@@ -46,6 +49,7 @@ export function SuccessFlow() {
 
   const [status, setStatus] = useState<Status>("working");
   const [message, setMessage] = useState<string | null>(null);
+  const [rechargeUtile, setRechargeUtile] = useState(true);
   const [progress, setProgress] = useState(0.05);
   const [thumbUrl, setThumbUrl] = useState<string | null>(null);
   const [artId, setArtId] = useState<string | null>(null);
@@ -81,6 +85,7 @@ export function SuccessFlow() {
             body: JSON.stringify({ sessionId }),
           });
           const data = await response.json().catch(() => null);
+          setRechargeUtile(!REFUS_DEFINITIFS.includes(response.status));
           if (response.ok && data?.paid) {
             paiementNonVerifie = false;
             useAppStore.getState().setCredits(Number(data.credits ?? 0));
@@ -113,12 +118,17 @@ export function SuccessFlow() {
       if (livraison) {
         const { id, outcome } = livraison;
         if (outcome.ok && (await showArtwork(id))) return;
-        if (!outcome.ok && outcome.reason === "error") {
+        if (
+          !outcome.ok &&
+          (outcome.reason === "error" || outcome.reason === "missing")
+        ) {
           // Le message de la route est plus juste que le nôtre : elle seule
           // sait si le crédit est parti. Ne rien affirmer à sa place.
           const echec =
-            outcome.message ??
-            "L'enregistrement a échoué. Ton crédit n'a pas été utilisé.";
+            outcome.reason === "missing"
+              ? "Le dessin que tu avais choisi n'est plus disponible. Aucun crédit n'a été utilisé pour lui."
+              : (outcome.message ??
+                "L'enregistrement a échoué. Ton crédit n'a pas été utilisé.");
           // Celui de la vérification du paiement, s'il y en a un, reste devant.
           setMessage((avant) => (avant ? `${avant} ${echec}` : echec));
         }
@@ -204,9 +214,11 @@ export function SuccessFlow() {
   if (status === "unverified") {
     return (
       <EcranSansDessin titre="On n'a pas pu confirmer ton paiement" message={message}>
-        {dessinGarde
-          ? "Ton dessin est gardé. Recharge la page un peu plus tard : dès que le paiement est confirmé, on le débloque."
-          : "Recharge la page un peu plus tard : dès que le paiement est confirmé, tes crédits s'ajoutent à ton compte."}
+        {!rechargeUtile
+          ? "Tes essais restent dans « Mes coloriages »."
+          : dessinGarde
+            ? "Ton dessin est gardé. Recharge la page un peu plus tard : dès que le paiement est confirmé, on le débloque."
+            : "Recharge la page un peu plus tard : dès que le paiement est confirmé, tes crédits s'ajoutent à ton compte."}
       </EcranSansDessin>
     );
   }

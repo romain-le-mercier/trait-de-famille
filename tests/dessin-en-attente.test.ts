@@ -49,13 +49,13 @@ afterEach(() => {
 });
 
 describe("dessin mis de côté avant le paiement (T-051)", () => {
-  it("sans crédit : gardé, aucun appel, puis livré quand le crédit arrive", async () => {
-    const appels = serveur(() => new Response("png"));
+  it("sans crédit : gardé, puis livré quand le crédit arrive", async () => {
+    serveur(() => Response.json({}, { status: 402 }));
     preparer({ credits: 0 });
-    expect(await debloquerEnAttente()).toBeNull();
+    expect((await debloquerEnAttente())?.outcome).toMatchObject({ ok: false, reason: "credits" });
     expect(enAttente()).toBe(ID);
-    expect(appels).toEqual([]);
 
+    const appels = serveur(() => new Response("png"));
     useAppStore.getState().setCredits(1);
     expect((await debloquerEnAttente())?.outcome.ok).toBe(true);
     expect(enAttente()).toBeNull();
@@ -83,7 +83,37 @@ describe("dessin mis de côté avant le paiement (T-051)", () => {
     expect(appels).toEqual([]);
   });
 
-  it.each([402, 404, 500])("chemin serveur, échec %i : gardé (route idempotente)", async (status) => {
+  it("solde affiché à zéro mais dessin déjà payé : resservi", async () => {
+    serveur(() => new Response("png"));
+    preparer({ credits: 0 });
+    expect((await debloquerEnAttente())?.outcome.ok).toBe(true);
+    expect(enAttente()).toBeNull();
+  });
+
+  it.each([404, 410])("chemin serveur, introuvable (%i) : oublié", async (status) => {
+    serveur(() => Response.json({}, { status }));
+    preparer();
+    expect((await debloquerEnAttente())?.outcome).toMatchObject({ ok: false, reason: "missing" });
+    expect(enAttente()).toBeNull();
+  });
+
+  it("débloqué depuis la galerie : n'attend plus", () => {
+    preparer();
+    useAppStore.getState().markUnlocked("autre");
+    expect(enAttente()).toBe(ID);
+    useAppStore.getState().markUnlocked(ID);
+    expect(enAttente()).toBeNull();
+  });
+
+  it("ancien chemin sans crédit : gardé, aucun débit tenté", async () => {
+    const appels = serveur(() => Response.json({}));
+    preparer({ ancien: true, credits: 0 });
+    expect(await debloquerEnAttente()).toBeNull();
+    expect(enAttente()).toBe(ID);
+    expect(appels).toEqual([]);
+  });
+
+  it.each([401, 402, 500])("chemin serveur, échec %i : gardé (route idempotente)", async (status) => {
     serveur(() => Response.json({}, { status }));
     preparer();
     expect((await debloquerEnAttente())?.outcome.ok).toBe(false);

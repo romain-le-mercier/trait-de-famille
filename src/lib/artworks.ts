@@ -134,8 +134,12 @@ export async function unlockArtwork(id: string): Promise<UnlockOutcome> {
 /**
  * Débloque l'essai mis de côté avant le paiement, s'il y a un crédit pour lui.
  *
- * Il n'est oublié qu'une fois débloqué, ou disparu de la galerie : tant que le
- * crédit n'est pas là, recharger la page doit pouvoir le livrer (T-051).
+ * Il n'est oublié qu'une fois débloqué ou introuvable : tant que le crédit
+ * n'est pas là, recharger la page doit pouvoir le livrer (T-051).
+ *
+ * Le solde affiché n'arbitre pas le chemin serveur : à zéro, le dessin peut
+ * être déjà payé (réponse perdue après le débit) ou le crédit déjà arrivé par
+ * le webhook. La route le sait, et refuse sans rien débiter sinon.
  *
  * Seule exception, l'ancien chemin local. `/api/credits/consume` débite à
  * chaque appel : si la réponse se perd, un second essai automatique pourrait
@@ -161,13 +165,13 @@ export async function debloquerEnAttente(): Promise<{
     setPendingUnlock(null);
     return { id, outcome: { ok: true, credits: account.credits } };
   }
-  if (account.credits <= 0) return null;
 
   const rejouable = Boolean(item.oeuvreId);
+  if (!rejouable && account.credits <= 0) return null;
   if (!rejouable) setPendingUnlock(null);
 
   const outcome = await unlockArtwork(id);
-  if (outcome.ok) {
+  if (outcome.ok || outcome.reason === "missing") {
     setPendingUnlock(null);
   } else if (
     !rejouable &&

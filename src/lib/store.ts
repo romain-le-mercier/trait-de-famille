@@ -167,6 +167,8 @@ export const useAppStore = create<AppState>()(
           items: s.items.map((item) =>
             item.id === id ? { ...item, unlocked: true } : item,
           ),
+          // Débloqué, d'où que ce soit : il n'attend plus de paiement.
+          pendingUnlockId: s.pendingUnlockId === id ? null : s.pendingUnlockId,
         })),
 
       removeItem: (id) =>
