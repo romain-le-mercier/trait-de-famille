@@ -80,4 +80,20 @@ Revue adversariale du 2026-12-28 (niveau léger, fiabilité seule, sans contre-e
 
 ## Validation PM
 
-*(rempli au passage en done/ ou au renvoi)*
+**VALIDÉ** — Validé le 2026-12-28 par /valider (commit rejoué : `c541056`). Le ticket reste en `review/` : passage en `done/`, merge et MEP au chef d'orchestre.
+
+Critères rejoués (Chromium à 390 px, build de la branche, Postgres et comptes jetables, vraies routes de déblocage ; vérification de paiement simulée sauf le 401 ; aucun appel à Stripe) :
+- [atteint] Attente de 4 jours, pack acheté sans choisir de dessin → solde 3 pour un pack simulé de 3, 0 appel de déblocage, aucune promesse sur `/debloquer`, « Tes crédits sont ajoutés ». Les 2 essais restent en galerie avec leur bouton « Débloquer ».
+- [atteint] Attente de 1 jour, même achat → dessin promis sur `/debloquer`, « C'est prêt ! », 1 appel, solde 2 sur 3, un seul essai débloqué.
+- [atteint] État v3 sans date → 2 dessins sur 2 conservés, dessin livré au retour, solde 2. La date posée au premier chargement est identique après rechargement. L'état v3 a été fabriqué à la main, pas produit par le build de `main`.
+- [atteint] 401 de la vraie route → lien `/connexion?next=%2Fmerci%3Fsession_id%3D…`, et Auth.js retient comme retour la même adresse avec son `session_id`. Après pose d'une session forgée, retour sur cette adresse : dessin livré, solde 2.
+- [NON VÉRIFIABLE] Connexion Google réelle, à l'intérieur du critère précédent → elle demande un vrai compte et de vrais identifiants. Le ticket déclare qu'elle n'est pas jouée.
+- [atteint] Coupure réseau, 501, 502, 402 puis rechargement → 4 sur 4 : « On n'a pas pu confirmer ton paiement » sans débit, date d'attente inchangée, puis « C'est prêt ! », solde 2.
+- [atteint] Typecheck, lint, tests, build → typecheck et lint sans erreur, 66 tests sur 66 (8 fichiers, avec `TEST_DATABASE_URL`), build terminé en code 0.
+
+Périmètre : respecté.
+
+Réserves du valideur (recopiées telles quelles) :
+- Le défaut hérité signalé par le dev est bien dans le code. Le bouton « Débloquer en HD — prix » de `src/app/apercu/PreviewFlow.tsx` (ligne 601) est un simple lien, sans `setPendingUnlock`. Je ne l'ai pas rejoué dans le navigateur. Il est à qualifier en priorité : après paiement, le dessin affiché ne serait pas livré, ou un autre dessin en attente serait débité à sa place.
+- Si l'attente expire entre `/debloquer` et `/merci`, le dessin promis n'est pas livré automatiquement. Aucun crédit n'est débité et le Retour dev le déclare.
+- La mise en production et la vérification en ligne restent à faire, avec la seconde ligne au journal.
