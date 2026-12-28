@@ -87,12 +87,6 @@ export function PaywallFlow() {
       // La sonde transmet en `keepalive` : l'événement part malgré la
       // redirection immédiate vers Stripe.
       suivre("paiement-ouvert", { pack: packId });
-      // La page vient de promettre ce dessin : son attente repart d'ici, pour
-      // qu'elle n'expire pas pendant le paiement (T-052).
-      if (dessinGarde) {
-        const { pendingUnlockId, setPendingUnlock } = useAppStore.getState();
-        setPendingUnlock(pendingUnlockId);
-      }
       window.location.href = data.url as string;
     } catch (caught) {
       // Nos erreurs sont des `Error` simples. Celles du navigateur (« Failed to

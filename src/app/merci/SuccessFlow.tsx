@@ -404,9 +404,9 @@ function EcranSansDessin({
           </p>
         )}
         {connexion ? (
-          <ButtonLink href={connexion} size="lg" className="mt-6">
+          <ButtonLink href={connexion} full size="lg" className="mt-6">
             <LogIn className="h-5 w-5" strokeWidth={2.2} />
-            Se connecter avec Google
+            Se connecter
           </ButtonLink>
         ) : (
           <BoutonCreer origine="autre" size="lg" className="mt-6">
