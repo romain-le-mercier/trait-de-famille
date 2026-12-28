@@ -69,3 +69,28 @@ Revue adversariale du 2026-12-28 (niveau léger, fiabilité, deux tours, sans co
 - Hérité, à qualifier (lu dans le code, pas rejoué) : un ancien dessin gardé seulement dans le navigateur et déjà payé peut être débité une seconde fois si on reclique sur « Débloquer en HD » avec des crédits (`src/lib/artworks.ts`, `unlockArtwork` ne regarde pas s'il est déjà payé). Population sans doute très petite, non mesurée.
 
 ## Validation PM
+
+Validé le 2026-12-28 par /valider : **VALIDÉ** (valideur, commit 26735ba). Reste en `review/`.
+
+Critères rejoués (builds de `main` et de `ticket/T-053` côte à côte, Chromium 390 px, Postgres jetable, vraie route de déblocage ; session, moteur de dessin et paiement simulés, aucun appel à Stripe) :
+
+- atteint : 0 crédit, paiement réussi. Avant : solde 3, 0 déblocage. Après : dessin affiché débloqué, solde 2, 1 appel, inchangé au rechargement.
+- atteint : autre dessin en attente depuis 1 jour. Avant : l'ancien débloqué et débité. Après : seul l'affiché, solde 2, date d'attente neuve.
+- atteint : `/debloquer` annonce que le dessin est gardé.
+- atteint : bouton inactif pendant la génération, après un changement de réglage, pendant la régénération et « Générer une autre version ».
+- atteint : `?v=` conservé jusqu'à `/merci` ; rien d'ajouté sans lui. Un premier passage a échoué dans le banc (page `/creer`, hors diff), réussi à la relance avec une attente.
+- atteint : non connecté, acheteur avec crédits, pack depuis les tarifs et le menu du compte : identiques avant et après.
+- atteint : `typecheck`, `lint`, `build` code 0 ; tests 66/66.
+- ajout de la revue rejoué : dessin déjà payé à 0 crédit → `/merci?id=…` (avant : `/debloquer`), l'autre attente garde sa place.
+
+Périmètre respecté.
+
+Réserves du valideur :
+
+- Si le navigateur refuse de garder le dessin, le bouton d'achat reste inactif sans explication, alors qu'avant il menait aux packs. C'est déclaré dans « Retour dev » (lu dans le code, pas rejoué).
+- Sur un dessin déjà payé, le bouton affiche encore « Débloquer en HD — prix » (déclaré).
+- Le second débit possible d'un ancien dessin local déjà payé reste à qualifier (hérité, non rejoué).
+- Rien n'est déployé. Stripe réel, son webhook et la connexion Google réelle n'ont pas été joués.
+- Deux conteneurs arrêtés, `t053-db` et `t053-ps`, traînent sur le poste. Je ne les ai pas créés et n'y ai pas touché.
+
+Note du dev sur la dernière réserve : ces deux conteneurs (images MariaDB et PrestaShop, créés le 25/12) ne viennent pas de ce ticket ; laissés en place.
