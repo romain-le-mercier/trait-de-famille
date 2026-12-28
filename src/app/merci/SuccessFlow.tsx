@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import {
@@ -17,7 +17,7 @@ import { GeneratingOverlay } from "@/components/flow/GeneratingOverlay";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { Card, Scribble } from "@/components/ui/Card";
 import { premiereFois, suivre } from "@/lib/analytics";
-import { reprendreOriginal, unlockArtwork } from "@/lib/artworks";
+import { debloquerEnAttente, reprendreOriginal } from "@/lib/artworks";
 import { downloadBlob, loadBitmap, slugDate } from "@/lib/image";
 import { buildColoringPdf } from "@/lib/pdf";
 import { useAccount, useAppStore, useHydrated } from "@/lib/store";
@@ -25,7 +25,7 @@ import { getArtworkHd, getArtworkThumb } from "@/lib/storage";
 import { BoutonCarte } from "@/components/BoutonCarte";
 import { BoutonCreer } from "@/components/BoutonCreer";
 
-type Status = "working" | "ready" | "credits-only" | "error";
+type Status = "working" | "ready" | "credits-only" | "unverified" | "error";
 // « carte » : posé par `BoutonCarte`, qui grise les autres boutons pendant.
 type Kind = "pdf" | "png" | "carte";
 
@@ -39,6 +39,10 @@ export function SuccessFlow() {
   const params = useSearchParams();
   const hydrated = useHydrated();
   const account = useAccount();
+
+  const dessinGarde = useAppStore((s) =>
+    s.items.some((item) => item.id === s.pendingUnlockId && !item.unlocked),
+  );
 
   const [status, setStatus] = useState<Status>("working");
   const [message, setMessage] = useState<string | null>(null);
@@ -64,10 +68,12 @@ export function SuccessFlow() {
 
     (async () => {
       const sessionId = params.get("session_id");
+      let paiementNonVerifie = false;
 
       // 1. Retour de Stripe : on vérifie le paiement, le serveur crédite.
       //    (Le webhook fait la même chose ; l'opération est idempotente.)
       if (sessionId) {
+        paiementNonVerifie = true;
         try {
           const response = await fetch("/api/checkout/verify", {
             method: "POST",
@@ -76,6 +82,7 @@ export function SuccessFlow() {
           });
           const data = await response.json().catch(() => null);
           if (response.ok && data?.paid) {
+            paiementNonVerifie = false;
             useAppStore.getState().setCredits(Number(data.credits ?? 0));
             if (premiereFois(`paiement:${sessionId}`)) suivre("paiement-reussi");
           } else if (response.status === 501) {
@@ -101,26 +108,27 @@ export function SuccessFlow() {
       // 3. L'essai mis de côté avant le paiement, et un crédit pour le
       //    couvrir : on le débloque. Rien n'est régénéré — on livre exactement
       //    l'image que l'utilisateur avait approuvée dans l'aperçu.
-      const pending = useAppStore.getState().pendingUnlockId;
-      if (pending) {
-        useAppStore.getState().setPendingUnlock(null);
-        const item = useAppStore.getState().items.find((i) => i.id === pending);
-
-        if (item?.unlocked && (await showArtwork(pending))) return;
-
-        if (item && useAppStore.getState().account.credits > 0) {
-          setProgress(0.4);
-          const outcome = await unlockArtwork(pending);
-          if (outcome.ok && (await showArtwork(pending))) return;
-          if (!outcome.ok && outcome.reason === "error") {
-            // Le message de la route est plus juste que le nôtre : elle seule
-            // sait si le crédit est parti. Ne rien affirmer à sa place.
-            setMessage(
-              outcome.message ??
-                "L'enregistrement a échoué. Ton crédit n'a pas été utilisé.",
-            );
-          }
+      setProgress(0.4);
+      const livraison = await debloquerEnAttente();
+      if (livraison) {
+        const { id, outcome } = livraison;
+        if (outcome.ok && (await showArtwork(id))) return;
+        if (!outcome.ok && outcome.reason === "error") {
+          // Le message de la route est plus juste que le nôtre : elle seule
+          // sait si le crédit est parti. Ne rien affirmer à sa place.
+          const echec =
+            outcome.message ??
+            "L'enregistrement a échoué. Ton crédit n'a pas été utilisé.";
+          // Celui de la vérification du paiement, s'il y en a un, reste devant.
+          setMessage((avant) => (avant ? `${avant} ${echec}` : echec));
         }
+      }
+
+      // Paiement non vérifié : on ne sait pas si les crédits sont arrivés, et
+      // un solde positif peut dater d'avant. N'affirmer ni l'un ni l'autre.
+      if (paiementNonVerifie) {
+        setStatus("unverified");
+        return;
       }
 
       setStatus(
@@ -193,37 +201,27 @@ export function SuccessFlow() {
     );
   }
 
+  if (status === "unverified") {
+    return (
+      <EcranSansDessin titre="On n'a pas pu confirmer ton paiement" message={message}>
+        {dessinGarde
+          ? "Ton dessin est gardé. Recharge la page un peu plus tard : dès que le paiement est confirmé, on le débloque."
+          : "Recharge la page un peu plus tard : dès que le paiement est confirmé, tes crédits s'ajoutent à ton compte."}
+      </EcranSansDessin>
+    );
+  }
+
   if (status === "credits-only" || status === "error") {
     const isCredits = status === "credits-only";
     return (
-      <div className="mx-auto max-w-lg text-center">
-        <Card className="p-8">
-          <h1 className="font-display text-3xl font-bold">
-            {isCredits ? "Tes crédits sont ajoutés 🎉" : "Il manque le coloriage"}
-          </h1>
-          <p className="mt-3 text-muted">
-            {isCredits
-              ? `Il te reste ${account.credits} ${account.credits > 1 ? "crédits" : "crédit"}. Débloque un de tes essais depuis « Mes coloriages », ou repars d'une nouvelle photo.`
-              : "On n'a pas retrouvé de coloriage à télécharger. Tes essais restent dans « Mes coloriages »."}
-          </p>
-          {message && (
-            <p className="mt-4 flex items-start gap-2 rounded-tile border-2 border-line bg-paper p-3 text-left text-sm">
-              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-tangerine" strokeWidth={2.2} />
-              {message}
-            </p>
-          )}
-          <BoutonCreer origine="autre" size="lg" className="mt-6">
-            <Palette className="h-5 w-5" strokeWidth={2.2} />
-            Créer mon coloriage
-          </BoutonCreer>
-          <Link
-            href="/mes-coloriages"
-            className="mt-4 block text-sm font-semibold text-grape underline decoration-2 underline-offset-4"
-          >
-            Voir mes coloriages
-          </Link>
-        </Card>
-      </div>
+      <EcranSansDessin
+        titre={isCredits ? "Tes crédits sont ajoutés 🎉" : "Il manque le coloriage"}
+        message={message}
+      >
+        {isCredits
+          ? `Il te reste ${account.credits} ${account.credits > 1 ? "crédits" : "crédit"}. Débloque un de tes essais depuis « Mes coloriages », ou repars d'une nouvelle photo.`
+          : "On n'a pas retrouvé de coloriage à télécharger. Tes essais restent dans « Mes coloriages »."}
+      </EcranSansDessin>
     );
   }
 
@@ -352,5 +350,41 @@ export function SuccessFlow() {
         </div>
       </div>
     </>
+  );
+}
+
+/** Retour de paiement sans dessin à montrer : un titre, une phrase, deux sorties. */
+function EcranSansDessin({
+  titre,
+  message,
+  children,
+}: {
+  titre: string;
+  message: string | null;
+  children: ReactNode;
+}) {
+  return (
+    <div className="mx-auto max-w-lg text-center">
+      <Card className="p-8">
+        <h1 className="font-display text-3xl font-bold">{titre}</h1>
+        <p className="mt-3 text-muted">{children}</p>
+        {message && (
+          <p className="mt-4 flex items-start gap-2 rounded-tile border-2 border-line bg-paper p-3 text-left text-sm">
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-tangerine" strokeWidth={2.2} />
+            {message}
+          </p>
+        )}
+        <BoutonCreer origine="autre" size="lg" className="mt-6">
+          <Palette className="h-5 w-5" strokeWidth={2.2} />
+          Créer mon coloriage
+        </BoutonCreer>
+        <Link
+          href="/mes-coloriages"
+          className="mt-4 block text-sm font-semibold text-grape underline decoration-2 underline-offset-4"
+        >
+          Voir mes coloriages
+        </Link>
+      </Card>
+    </div>
   );
 }

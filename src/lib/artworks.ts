@@ -132,6 +132,53 @@ export async function unlockArtwork(id: string): Promise<UnlockOutcome> {
 }
 
 /**
+ * Débloque l'essai mis de côté avant le paiement, s'il y a un crédit pour lui.
+ *
+ * Il n'est oublié qu'une fois débloqué, ou disparu de la galerie : tant que le
+ * crédit n'est pas là, recharger la page doit pouvoir le livrer (T-051).
+ *
+ * Seule exception, l'ancien chemin local. `/api/credits/consume` débite à
+ * chaque appel : si la réponse se perd, un second essai automatique pourrait
+ * prendre un second crédit. Le dessin est donc oublié avant l'appel, et remis
+ * de côté seulement si le serveur a répondu qu'il n'a rien débité.
+ *
+ * Renvoie `null` quand il n'y a rien à tenter.
+ */
+export async function debloquerEnAttente(): Promise<{
+  id: string;
+  outcome: UnlockOutcome;
+} | null> {
+  const { pendingUnlockId: id, items, account, setPendingUnlock } =
+    useAppStore.getState();
+  if (!id) return null;
+
+  const item = items.find((i) => i.id === id);
+  if (!item) {
+    setPendingUnlock(null);
+    return null;
+  }
+  if (item.unlocked) {
+    setPendingUnlock(null);
+    return { id, outcome: { ok: true, credits: account.credits } };
+  }
+  if (account.credits <= 0) return null;
+
+  const rejouable = Boolean(item.oeuvreId);
+  if (!rejouable) setPendingUnlock(null);
+
+  const outcome = await unlockArtwork(id);
+  if (outcome.ok) {
+    setPendingUnlock(null);
+  } else if (
+    !rejouable &&
+    (outcome.reason === "auth" || outcome.reason === "credits")
+  ) {
+    setPendingUnlock(id);
+  }
+  return { id, outcome };
+}
+
+/**
  * Chemin serveur : l'original n'a jamais quitté le volume.
  *
  * Tout l'ordre des opérations vit désormais dans la route — fichier lu avant
