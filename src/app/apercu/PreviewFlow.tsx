@@ -279,6 +279,16 @@ export function PreviewFlow() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [hydrated, wanted, draft?.photoKey, generating, unlocking]);
 
+  /**
+   * Part payer pour le dessin affiché. L'essai est gardé : après paiement, il
+   * est livré sans être redessiné.
+   */
+  const allerPayer = useCallback(() => {
+    if (!activeId) return;
+    useAppStore.getState().setPendingUnlock(activeId);
+    router.push(avecVariante("/debloquer", varianteDeLaPage()));
+  }, [activeId, router]);
+
   const unlock = useCallback(async () => {
     if (!activeId) return;
     if (!account.signedIn) {
@@ -301,9 +311,7 @@ export function PreviewFlow() {
       return;
     }
     if (outcome.reason === "credits") {
-      // L'essai est gardé : après paiement, il est livré sans être redessiné.
-      useAppStore.getState().setPendingUnlock(activeId);
-      router.push(avecVariante("/debloquer", varianteDeLaPage()));
+      allerPayer();
       return;
     }
 
@@ -311,7 +319,7 @@ export function PreviewFlow() {
     setError(
       outcome.message ?? "Le déblocage a échoué. Aucun crédit n'a été utilisé.",
     );
-  }, [activeId, account.signedIn, router]);
+  }, [activeId, account.signedIn, allerPayer, router]);
 
   if (!hydrated || !draft || !settings) {
     return (
@@ -598,10 +606,16 @@ export function PreviewFlow() {
               <p className="mt-1 text-sm text-muted">
                 PDF haute définition, format A4, sans filigrane.
               </p>
-              <ButtonLink href={avecVariante("/debloquer", variante)} full size="lg" className="mt-4">
+              <Button
+                full
+                size="lg"
+                className="mt-4"
+                onClick={allerPayer}
+                disabled={!canUnlock}
+              >
                 <Lock className="h-5 w-5" strokeWidth={2.2} />
                 Débloquer en HD — {soloPrice}
-              </ButtonLink>
+              </Button>
             </>
           )}
 
