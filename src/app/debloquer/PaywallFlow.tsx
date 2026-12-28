@@ -36,9 +36,10 @@ export function PaywallFlow() {
   const router = useRouter();
   const params = useSearchParams();
   const account = useAccount();
-  /** Un essai a été mis de côté : il sera livré tel quel après le paiement. */
-  const pending = useAppStore((s) => s.pendingUnlockId);
-  /** Il a pu être supprimé de la galerie depuis : ne pas le dire gardé. */
+  /**
+   * Un essai a été mis de côté : il sera livré tel quel après le paiement.
+   * Il a pu être supprimé de la galerie depuis : ne pas le dire gardé alors.
+   */
   const dessinGarde = useAppStore((s) =>
     s.items.some((item) => item.id === s.pendingUnlockId),
   );
@@ -118,7 +119,7 @@ export function PaywallFlow() {
             Paiement annulé — ton dessin t&apos;attend dans « Mes coloriages ».
           </p>
         ) : (
-          pending && (
+          dessinGarde && (
             <p className="mt-4 flex items-start gap-2 rounded-tile border-2 border-line bg-paper p-3 text-sm">
               <Info className="mt-0.5 h-4 w-4 shrink-0 text-grape" strokeWidth={2.2} />
               Le dessin que tu viens de choisir est gardé : après le paiement,
