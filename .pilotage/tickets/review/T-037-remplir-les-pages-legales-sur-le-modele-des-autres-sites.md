@@ -26,10 +26,10 @@ Remplacer chaque `[à compléter]` de `src/app/(legal)/{mentions-legales,cgv,con
 
 ## Critère de fin (vérifiable par le dev, seul)
 
-- [ ] `grep -rn "à compléter" src/app/\(legal\)` : 0 résultat.
-- [ ] Chaque valeur reprise cite sa source au Retour dev (fichier:ligne du site d'origine), une ligne par champ.
-- [ ] `grep -rn "contact@" src` : une seule définition de l'adresse, utilisée par `/contact`, `/cgv`, `/confidentialite`, `/mentions-legales`.
-- [ ] Après MEP et purge Cloudflare des 4 URL : `curl -s https://trait-de-famille.fr/<page> | grep -c "à compléter"` = 0 pour les quatre, et chacune répond 200.
+- [x] `grep -rn "à compléter" src/app/\(legal\)` : 0 résultat. → 0 le 29/12 ; HTML du build : 0 / 0 / 0 / 0 (en ligne le même jour, avant MEP : 16 / 4 / 10 / 2).
+- [x] Chaque valeur reprise cite sa source au Retour dev (fichier:ligne du site d'origine), une ligne par champ. → tableau du Retour dev.
+- [x] `grep -rn "contact@" src` : une seule définition de l'adresse, utilisée par `/contact`, `/cgv`, `/confidentialite`, `/mentions-legales`. → `src/lib/site.ts:15` seul ; lien `mailto:` présent dans le HTML des quatre pages.
+- [ ] Après MEP et purge Cloudflare des 4 URL : `curl -s https://trait-de-famille.fr/<page> | grep -c "à compléter"` = 0 pour les quatre, et chacune répond 200. → **à faire à la MEP**, invérifiable avant.
 
 ## Hors périmètre
 
@@ -58,7 +58,47 @@ On ne recopie jamais la valeur d'un secret en clair ; on nomme la variable. Voir
 
 ## Retour dev
 
-*(rempli par le dev, en doing/ ou review/ — fait, partiellement fait, bloqué, abandonné ; ce qui s'est révélé faux dans le ticket ; ce que le PM ne peut pas voir)*
+**Fait** (29/12/2026), commits `819dbec` et `ff88ac3`. Reste le dernier critère, qui ne se vérifie qu'après la MEP.
+Types, lint, 60 tests (6 ignorés) et build passent.
+
+### Sources
+
+MT = `mission-temoin`, `origin/main` ; P2T = `../plan2table/src/app/(marketing)/mentions-legales/page.tsx`.
+
+| Champ | Source |
+|---|---|
+| Raison sociale, SAS, capital (aussi vendeur des CGV) | MT `src/app/mentions-legales/page.tsx:17` ; P2T :47-54 |
+| SIREN | MT mentions :19 ; P2T :61 |
+| Siège | MT mentions :21 ; P2T :57-58 |
+| Directeur de la publication | MT mentions :27 ; P2T :64 |
+| Hébergeur OVH (adresse, 1007) | MT mentions :31 ; P2T :76-82 |
+| Cloudflare (adresse) | MT mentions :33 |
+| Google (API Gemini), hors UE | MT `src/app/confidentialite/page.tsx:134-135` ; modèle : `src/lib/server/litellm.ts:41` |
+| Photo et réglages transmis | `src/app/api/generate/route.ts:149-168` |
+| Base légale (exécution du service) | MT confidentialité :77-78 |
+| OVH (France), Cloudflare dans la confidentialité | MT confidentialité :130 et :138, adapté : ni Turnstile ni Brevo ici |
+| Umami sans cookie | MT confidentialité :149 ; script : `src/app/layout.tsx` (`analytics.lmphoenix.fr`) |
+| Responsable de traitement | l'éditeur, comme demandé par le ticket (MT nomme Romain Le Mercier en personne) |
+| Adresse de contact | le ticket, modèle MT mentions :23 |
+
+### Trous retirés faute de source, rien d'inventé
+
+- **N° de TVA intracommunautaire** et **RCS** : absents des deux sites. La ligne « SIREN / RCS » devient « SIREN ».
+- **Durée de conservation chez Google** et **engagement de non-réutilisation pour l'entraînement** : absents des deux sites.
+
+### À vérifier par le chef à la MEP
+
+1. **Envoi d'essai à `contact@trait-de-famille.fr`** : non vérifié. Les MX OVH répondent, cela ne prouve pas que la boîte existe. Sans elle, les demandes d'effacement et les réclamations se perdent.
+2. **Offre du compte Google derrière LiteLLM** : `.env.example` exige une offre qui ne réutilise pas les photos pour l'entraînement. Invisible depuis le dépôt, et la page dit que la photo « sert uniquement à produire ton coloriage ».
+3. **Date « 29 décembre 2026 »** en dur dans `confidentialite/page.tsx` : à ajuster si la MEP glisse.
+4. Cloudflare masque les adresses e-mail dans le HTML servi de missiontemoin.fr (`cdn-cgi/l/email-protection`). S'il fait pareil ici, un `curl` ne montrera pas l'adresse : contrôler le lien dans un navigateur.
+
+### Revue
+
+Revue adversariale du 2026-12-29 (niveau léger, `reviewer-fiabilite`) : 5 défauts rapportés, 1 retenu et corrigé (OVH et Cloudflare absents de la confidentialité), 3 mineurs ou à vérifier à la MEP (points 1 à 3), 1 hérité remonté au PM, 0 réfuté. Pas de second passage du reviewer après la correction ; types, lint, tests et build rejoués.
+
+- Hérité : les CGV disent les crédits « rattachés au navigateur utilisé lors de l'achat », alors qu'ils sont enregistrés par compte (`src/lib/server/accounts.ts`). Hors périmètre, à corriger par un ticket.
+- Remarqué en passant : la confidentialité ne parle pas de la connexion Google (données reçues, cookies de session). Hors périmètre.
 
 ## Validation PM
 
