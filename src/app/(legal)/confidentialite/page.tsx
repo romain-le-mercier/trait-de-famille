@@ -62,18 +62,19 @@ export default function ConfidentialitePage() {
       </p>
       <ul>
         <li>
-          La session de connexion (<code>authjs.session-token</code>) : te garde
+          La session de connexion (<code className="break-all">__Secure-authjs.session-token</code>) : te garde
           connecté. Elle dure 30 jours à partir de la connexion, ou jusqu&apos;à
           ta déconnexion.
         </li>
         <li>
-          <code>tdf_visiteur</code> : un numéro tiré au hasard, posé quand tu
+          <code className="break-all">tdf_visiteur</code> : un numéro tiré au hasard, posé quand tu
           demandes un aperçu ou débloques un coloriage, pour retrouver tes essais
           faits sans compte. Il dure un an.
         </li>
         <li>
           Des cookies de sécurité de la connexion
-          (<code>authjs.csrf-token</code>, <code>authjs.callback-url</code>),
+          (<code className="break-all">__Host-authjs.csrf-token</code>,{" "}
+          <code className="break-all">__Secure-authjs.callback-url</code>),
           effacés à la fermeture du navigateur, et d&apos;autres qui durent 15
           minutes au plus pendant l&apos;aller-retour vers Google.
         </li>
@@ -85,8 +86,9 @@ export default function ConfidentialitePage() {
         enregistrée telle quelle dans notre base de données, avec la date et le
         nombre d&apos;aperçus du jour. Elle sert uniquement à appliquer la limite
         quotidienne d&apos;aperçus gratuits. Elle est conservée au moins 7 jours,
-        puis effacée lors d&apos;un nettoyage automatique qui n&apos;a pas de
-        date fixe. Si tu es connecté, c&apos;est ton compte qui est compté, pas
+        puis effacée lors d&apos;un nettoyage automatique. Ce nettoyage n&apos;a
+        pas de date fixe : il se déclenche au hasard des demandes
+        d&apos;aperçu, et peut n&apos;arriver que plusieurs mois plus tard. Si tu es connecté, c&apos;est ton compte qui est compté, pas
         ton adresse IP. Base légale : notre intérêt légitime à éviter les abus.
       </p>
 
@@ -119,7 +121,10 @@ export default function ConfidentialitePage() {
 
       <h2>Paiement</h2>
       <p>
-        Les paiements sont traités par Stripe. Nous ne voyons ni ne stockons tes
+        Les paiements sont traités par Stripe. Quand tu cliques sur «&nbsp;Payer&nbsp;»,
+        nous lui transmettons l&apos;adresse e-mail et l&apos;identifiant Google
+        de ton compte, l&apos;offre choisie et la date de ton accord sur le droit
+        de rétractation, pour rattacher l&apos;achat à ton compte. Nous ne voyons ni ne stockons tes
         données bancaires. Stripe conserve les informations nécessaires à la
         transaction selon sa propre politique.
       </p>

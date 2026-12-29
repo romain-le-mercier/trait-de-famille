@@ -66,9 +66,10 @@ export default function CgvPage() {
       <h2>Droit de rétractation</h2>
       <p>
         Pour un achat à distance, la loi donne 14 jours pour se rétracter. Elle
-        prévoit une exception pour un contenu numérique fourni tout de suite, si
-        l&apos;acheteur l&apos;a demandé et a reconnu perdre ce droit (article
-        L221-28, 13° du Code de la consommation).
+        prévoit une exception pour un contenu numérique fourni tout de suite, aux
+        conditions de l&apos;article L221-28, 13° du Code de la consommation :
+        l&apos;acheteur doit notamment l&apos;avoir demandé et avoir reconnu
+        qu&apos;il perd ce droit.
       </p>
       <p>
         C&apos;est pourquoi, avant le paiement, nous te demandons de cocher cette
