@@ -91,4 +91,26 @@ Hérité : les informations de L221-5 manquantes, décrites plus haut.
 
 ## Validation PM
 
-*(rempli au passage en done/)*
+Validé le 2026-12-29 par /valider : **VALIDÉ** (code de `ticket/T-056`, commit `949f1e9`). Le ticket reste en `review/` :
+passage en `done/`, merge, push et MEP reviennent au chef d'orchestre. Rien n'est déployé, aucun e-mail réel n'est parti.
+
+Critères rejoués par le valideur (copie de la branche, Postgres jetable, 7 migrations) :
+- [atteint] Un seul message par paiement, même avec deux appels du webhook : `vitest run` 93 sur 93, dont les 14 de `confirmation-achat.test.ts`.
+- [atteint] Envoi en échec : trois pannes (Brevo refuse, ne répond pas, clé absente), crédits accordés, adresse ni au journal ni dans la trace d'erreur, renvoi réussi.
+- [atteint] Rejeu au démarrage : sur un vrai `next start` sans clé, `[confirmation] 1 en attente : BREVO_API_KEY est absente.`
+- [atteint] Rendu du message : régénéré depuis le code, identique à `.pilotage/preuves/T-056/rendu-message.txt` aux espaces insécables près ; tous les éléments listés y sont.
+- [atteint] Achat sans date d'accord : les deux tests passent, le message ne parle pas de rétractation.
+- [atteint] Confidentialité : la page servie en local nomme « Brevo (France) » ; la production pas encore.
+- [atteint] Typecheck, lint et build : code 0.
+- [NON VÉRIFIABLE] Envoi réel, réception, variables dans Coolify, domaine authentifié chez Brevo : console ou envoi réel requis.
+- [NON VÉRIFIABLE] Texte de loi lu par le dev : Légifrance répond 403 ; sources de remplacement non relues.
+
+Périmètre : respecté.
+
+Réserves du valideur :
+- **Avant la mise en production** : poser `BREVO_API_KEY` et `EMAIL_EXPEDITEUR`, authentifier le domaine, autoriser l'IP du serveur, puis constater un envoi d'essai « delivered ».
+- **Adresse de contact** : le dev signale que `contact@trait-de-famille.fr` refusait le courrier le 29/12. C'est le contact et l'adresse de réponse du message.
+- **Conformité encore incomplète** : selon le dev, L221-13 exige aussi les informations de L221-5 et le formulaire type de rétractation, absents du message et des CGV. Le PM doit le reprendre ; l'obligation n'est pas soldée par ce ticket.
+- **Achat du 29/11** : il a plus de 14 jours, le rejeu automatique ne lui enverra donc rien.
+- **Clé d'idempotence Brevo** : la réponse `duplicate_parameter` n'est testée que contre une simulation.
+- **Date de la page confidentialité** : à vérifier si la mise en production a lieu après le 29/12.
