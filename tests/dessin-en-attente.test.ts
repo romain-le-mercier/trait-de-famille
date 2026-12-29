@@ -26,7 +26,7 @@ vi.mock("@/lib/storage", () => ({
   saveThumb: async () => {},
 }));
 
-import { debloquerEnAttente, unlockArtwork } from "@/lib/artworks";
+import { debloquerEnAttente, saveTest, unlockArtwork } from "@/lib/artworks";
 import { DEFAULT_SETTINGS } from "@/lib/lineart/types";
 import { dessinEnAttente, useAppStore } from "@/lib/store";
 
@@ -171,6 +171,47 @@ describe("ancien dessin local : un seul débit (T-054)", () => {
     expect(await unlockArtwork(ID)).toEqual({ ok: true, credits: 1 });
     expect(await unlockArtwork(ID)).toEqual({ ok: true, credits: 1 });
     expect(appels).toEqual(["/api/credits/consume"]);
+  });
+
+  it("deux appels qui se chevauchent : un seul débit", async () => {
+    const appels = serveur(() => Response.json({ credits: 1, debitId: "d" }));
+    preparer({ ancien: true, credits: 2 });
+    const issues = await Promise.all([unlockArtwork(ID), unlockArtwork(ID)]);
+    expect(issues).toEqual([{ ok: true, credits: 1 }, { ok: true, credits: 1 }]);
+    expect(appels).toEqual(["/api/credits/consume"]);
+  });
+
+  it("un refus n'empêche pas de réessayer", async () => {
+    serveur(() => Response.json({}, { status: 402 }));
+    preparer({ ancien: true });
+    expect((await unlockArtwork(ID)).ok).toBe(false);
+    serveur(() => Response.json({ credits: 0, debitId: "d" }));
+    expect((await unlockArtwork(ID)).ok).toBe(true);
+  });
+
+  it("payé dans un autre onglet : aucun débit, marqué ici aussi", async () => {
+    const appels = serveur(() => Response.json({ credits: 0, debitId: "d" }));
+    preparer({ ancien: true, credits: 2 });
+    vi.stubGlobal("localStorage", { getItem: (k: string) => memoire.get(k) ?? null });
+    const { items } = useAppStore.getState();
+    memoire.set(CLE, JSON.stringify({ version: 4, state: { items: items.map((i) => ({ ...i, unlocked: true })) } }));
+    expect((await unlockArtwork(ID)).ok).toBe(true);
+    expect(appels).toEqual([]);
+    expect(useAppStore.getState().items[0].unlocked).toBe(true);
+  });
+});
+
+describe("dessin refusé par le navigateur (T-054)", () => {
+  it("localStorage plein : non gardé, sans erreur ni reste en galerie", async () => {
+    preparer({ present: false });
+    const plein = vi.spyOn(memoire, "set").mockImplementationOnce(() => {
+      throw new DOMException("plein", "QuotaExceededError");
+    });
+    expect(
+      await saveTest({ photoKey: "q", fileName: "f.jpg", settings: DEFAULT_SETTINGS, master: new Blob(["x"]), oeuvreId: "o" }),
+    ).toBeNull();
+    expect(plein).toHaveBeenCalled();
+    expect(useAppStore.getState().items).toEqual([]);
   });
 });
 

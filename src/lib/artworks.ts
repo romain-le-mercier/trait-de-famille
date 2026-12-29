@@ -1,7 +1,13 @@
 import { suivre } from "./analytics";
 import { settingsKey, type LineArtSettings } from "./lineart/types";
 import { packageArtwork } from "./produce";
-import { attenteExpiree, makeId, useAppStore, type GalleryItem } from "./store";
+import {
+  attenteExpiree,
+  makeId,
+  payeDansUnAutreOnglet,
+  useAppStore,
+  type GalleryItem,
+} from "./store";
 import { deleteArtwork, getArtworkHd, saveArtwork, saveThumb } from "./storage";
 
 /**
@@ -56,15 +62,22 @@ export async function saveTest(params: {
   const previous = findTest(photoKey, settings);
   if (previous && !previous.unlocked) await forget(previous.id);
 
-  useAppStore.getState().upsertItem({
-    id,
-    photoKey,
-    fileName,
-    settings,
-    createdAt: Date.now(),
-    unlocked: false,
-    oeuvreId,
-  });
+  try {
+    useAppStore.getState().upsertItem({
+      id,
+      photoKey,
+      fileName,
+      settings,
+      createdAt: Date.now(),
+      unlocked: false,
+      oeuvreId,
+    });
+  } catch (error) {
+    // L'image a tenu, pas sa fiche (localStorage plein) : même issue.
+    console.warn("[galerie] dessin non conservé", error);
+    await forget(id).catch(() => {});
+    return null;
+  }
 
   await evictOldTests();
   return id;
@@ -116,6 +129,9 @@ export type UnlockOutcome =
   | { ok: true; credits: number }
   | { ok: false; reason: "auth" | "credits" | "missing" | "error"; message?: string };
 
+/** Déblocages locaux en cours : un second clic attend le premier. */
+const enCours = new Map<string, Promise<UnlockOutcome>>();
+
 /**
  * Dépense un crédit et transforme un essai en coloriage livrable.
  *
@@ -126,14 +142,24 @@ export type UnlockOutcome =
  * redessiner, et ce n'est pas un déploiement qui va reprendre la promesse.
  *
  * L'ancien chemin débite à chaque appel, sans savoir pour quel dessin : un
- * dessin déjà payé s'arrête donc ici (T-054).
+ * dessin déjà payé, ou en train de l'être, s'arrête donc ici (T-054).
  */
 export async function unlockArtwork(id: string): Promise<UnlockOutcome> {
   const { items, account } = useAppStore.getState();
   const item = items.find((i) => i.id === id);
   if (item?.oeuvreId) return debloquerSurServeur(id, item.oeuvreId);
   if (item?.unlocked) return { ok: true, credits: account.credits };
-  return debloquerEnLocal(id);
+  if (item && payeDansUnAutreOnglet(id)) {
+    useAppStore.getState().markUnlocked(id);
+    const { credits } = await useAppStore.getState().refreshAccount();
+    return { ok: true, credits };
+  }
+
+  const dejaLance = enCours.get(id);
+  if (dejaLance) return dejaLance;
+  const deblocage = debloquerEnLocal(id).finally(() => enCours.delete(id));
+  enCours.set(id, deblocage);
+  return deblocage;
 }
 
 /**

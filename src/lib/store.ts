@@ -117,6 +117,8 @@ interface AppState {
 type LegacyItem = Omit<GalleryItem, "photoKey" | "unlocked"> &
   Partial<Pick<GalleryItem, "photoKey" | "unlocked">> & { draftId?: string };
 
+const CLE_STOCKAGE = "trait-de-famille";
+
 export const useAppStore = create<AppState>()(
   persist(
     (set, get) => ({
@@ -191,7 +193,7 @@ export const useAppStore = create<AppState>()(
         set({ pendingUnlockId: id, pendingUnlockAt: id ? depuis : null }),
     }),
     {
-      name: "trait-de-famille",
+      name: CLE_STOCKAGE,
       version: 4,
       // Le solde de crédits vient du serveur : rien de sensible en localStorage.
       partialize: (state) => ({
@@ -246,6 +248,22 @@ export const useAppStore = create<AppState>()(
     },
   ),
 );
+
+/**
+ * Ce dessin a-t-il été payé dans un autre onglet ? La mémoire de celui-ci ne le
+ * sait pas. On ne relit que ça : recharger tout l'état changerait aussi le
+ * brouillon, sous une photo déjà affichée (T-054).
+ */
+export function payeDansUnAutreOnglet(id: string): boolean {
+  try {
+    const { state } = JSON.parse(localStorage.getItem(CLE_STOCKAGE) ?? "{}");
+    return Boolean(
+      state?.items?.some((item: GalleryItem) => item.id === id && item.unlocked),
+    );
+  } catch {
+    return false;
+  }
+}
 
 /** Vrai si la mise de côté est trop vieille pour valoir encore. */
 export function attenteExpiree(depuis: number | null): boolean {
