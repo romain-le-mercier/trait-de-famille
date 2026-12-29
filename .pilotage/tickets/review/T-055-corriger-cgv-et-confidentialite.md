@@ -84,3 +84,26 @@ Niveau complet au lieu de léger : le diff touche le paiement, le SQL et les don
 - La case ajoute une étape : `paiement-ouvert` avant MEP = 0 sur 28 jours (Umami, 1 874 visites). Aucune comparaison avant/après n'aura de sens à ce volume.
 
 ## Validation PM
+
+Validé le 2026-12-29 par /valider. Verdict : **VALIDÉ**. Le ticket reste en `review/` (passage en `done/`, merge, push et MEP au chef d'orchestre).
+
+**Critères rejoués**
+- [atteint] « rattachés au navigateur » absent de `src/` : `grep -rn "rattachés au navigateur" src/` ne rend rien (code 1). Le HTML du build dit « rattachés au compte Google ».
+- [atteint] La confidentialité nomme la connexion Google, les cookies et l'adresse IP, avec leurs durées : les trois sections sont dans `confidentialite.html` après build.
+  - Les sources citées concordent : `@auth/core` 0.41.3 (`init.js:38`, `cookie.js:84` et `:94`), `visiteur.ts` et `quotas.ts:105` et `:108`.
+  - La session n'est pas prolongée par les visites : aucun `SessionProvider`, `useSession` ni middleware dans `src/`.
+  - En ligne, `GET /api/auth/csrf` pose bien `csrf-token` et `callback-url` sans durée.
+- [atteint] Aucun paiement sans la case, y compris par appel direct : le test passe (400, Stripe jamais appelé). `api/checkout/route.ts` est le seul endroit de `src/` qui crée une session de paiement.
+- [atteint] Case cochée, le paiement s'ouvre et la date se retrouve avec l'achat : Postgres 16 jetable, migrations 001 à 006 appliquées, 79 tests sur 79, par le retour client comme par le webhook. Sans base : 69 passés, 10 sautés.
+- [atteint] Types, lint, tests et build : code 0 pour les quatre. « Dernière mise à jour : 29 décembre 2026 » figure sur les deux pages.
+
+**Périmètre** : Respecté. Les 4 commits ne touchent ni aux prix, ni à la durée des coloriages, ni au hachage des IP, ni à la TVA ou au RCS. Les passages ajoutés au-delà des cinq points (envoi à Stripe, date de l'accord dans le compte) découlent de la case demandée au point 5.
+
+**Trace** : Retour dev : rempli (`partiel`) · Revue adversariale : datée le 2026-12-29 · Journal : lignes présentes (`pris`, `livré (partiel)`). `paiement-ouvert` à 0 sur 28 jours, pour 1 874 visites et 24 `apercu-vu` : retrouvé avec `umami-digest.js`.
+
+**Réserves**
+- Rien n'est en production, donc « 5 → 0 » n'est vrai que dans le build. La mise en production reste à vérifier en ligne.
+- Les dates sont écrites en dur : si la mise en production n'a pas lieu le 29/12, les trois dates signalées dans le Retour dev sont à changer.
+- D1 (aucune confirmation de l'accord envoyée à l'acheteur) et D2 (crédits non utilisés) restent ouverts. Ils touchent au légal et il leur faut une suite (ticket, conseil ou `a-faire-romain.md`). Je n'ai pas vérifié la directive citée.
+- Le décompte de la revue dans le Retour dev ne tombe pas juste (« 0 retenu à corriger » mais « 2 mineurs corrigés », pour 5 défauts distincts). Sans effet sur le verdict.
+- Je n'ai pas rejoué le parcours en navigateur mobile. Le test vérifie seulement le rendu initial : case décochée et bouton inactif.
