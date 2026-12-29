@@ -30,6 +30,11 @@ export default function ConfidentialitePage() {
         européenne, notamment aux États-Unis. Base légale : l&apos;exécution du
         service que tu demandes en envoyant ta photo.
       </p>
+      <p>
+        Le serveur et la base de données sont hébergés par OVH (France). Le site
+        est servi au travers du réseau de Cloudflare, par lequel passe aussi ta
+        photo quand tu l&apos;envoies.
+      </p>
 
       <h2>Tes coloriages et tes crédits</h2>
       <p>
