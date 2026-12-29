@@ -250,19 +250,35 @@ export const useAppStore = create<AppState>()(
 );
 
 /**
- * Ce dessin a-t-il été payé dans un autre onglet ? La mémoire de celui-ci ne le
- * sait pas. On ne relit que ça : recharger tout l'état changerait aussi le
- * brouillon, sous une photo déjà affichée (T-054).
+ * Reprend les dessins payés dans un autre onglet. La mémoire de celui-ci les
+ * ignore, et sa prochaine écriture les remettrait tous en essai (T-054).
+ *
+ * On ne relit que ça : recharger tout l'état changerait aussi le brouillon,
+ * sous une photo déjà affichée.
  */
-export function payeDansUnAutreOnglet(id: string): boolean {
+export function reprendrePayes() {
+  let payes: Set<string>;
   try {
     const { state } = JSON.parse(localStorage.getItem(CLE_STOCKAGE) ?? "{}");
-    return Boolean(
-      state?.items?.some((item: GalleryItem) => item.id === id && item.unlocked),
-    );
+    const gardes: GalleryItem[] = state?.items ?? [];
+    payes = new Set(gardes.filter((item) => item.unlocked).map((item) => item.id));
   } catch {
-    return false;
+    return;
   }
+  const { items } = useAppStore.getState();
+  // Sans changement, ne rien écrire : les onglets se répondraient sans fin.
+  if (!items.some((item) => !item.unlocked && payes.has(item.id))) return;
+  useAppStore.setState({
+    items: items.map((item) =>
+      payes.has(item.id) ? { ...item, unlocked: true } : item,
+    ),
+  });
+}
+
+if (typeof window !== "undefined") {
+  window.addEventListener?.("storage", (event) => {
+    if (event.key === CLE_STOCKAGE) reprendrePayes();
+  });
 }
 
 /** Vrai si la mise de côté est trop vieille pour valoir encore. */

@@ -4,7 +4,7 @@ import { packageArtwork } from "./produce";
 import {
   attenteExpiree,
   makeId,
-  payeDansUnAutreOnglet,
+  reprendrePayes,
   useAppStore,
   type GalleryItem,
 } from "./store";
@@ -145,21 +145,31 @@ const enCours = new Map<string, Promise<UnlockOutcome>>();
  * dessin déjà payé, ou en train de l'être, s'arrête donc ici (T-054).
  */
 export async function unlockArtwork(id: string): Promise<UnlockOutcome> {
-  const { items, account } = useAppStore.getState();
-  const item = items.find((i) => i.id === id);
+  const item = useAppStore.getState().items.find((i) => i.id === id);
   if (item?.oeuvreId) return debloquerSurServeur(id, item.oeuvreId);
-  if (item?.unlocked) return { ok: true, credits: account.credits };
-  if (item && payeDansUnAutreOnglet(id)) {
-    useAppStore.getState().markUnlocked(id);
-    const { credits } = await useAppStore.getState().refreshAccount();
-    return { ok: true, credits };
-  }
 
   const dejaLance = enCours.get(id);
   if (dejaLance) return dejaLance;
-  const deblocage = debloquerEnLocal(id).finally(() => enCours.delete(id));
+  const deblocage = seulOnglet(id, async () => {
+    reprendrePayes();
+    const { items, account } = useAppStore.getState();
+    if (items.some((i) => i.id === id && i.unlocked)) {
+      return { ok: true, credits: account.credits };
+    }
+    return debloquerEnLocal(id);
+  }).finally(() => enCours.delete(id));
   enCours.set(id, deblocage);
   return deblocage;
+}
+
+/** Un même dessin ne se débloque que dans un onglet à la fois. */
+async function seulOnglet(
+  id: string,
+  action: () => Promise<UnlockOutcome>,
+): Promise<UnlockOutcome> {
+  // Absent des vieux navigateurs : reste la garde de cet onglet.
+  if (typeof navigator === "undefined" || !navigator.locks) return action();
+  return navigator.locks.request(`deblocage:${id}`, action);
 }
 
 /**

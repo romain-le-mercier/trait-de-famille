@@ -189,15 +189,17 @@ describe("ancien dessin local : un seul débit (T-054)", () => {
     expect((await unlockArtwork(ID)).ok).toBe(true);
   });
 
-  it("payé dans un autre onglet : aucun débit, marqué ici aussi", async () => {
+  it("payés dans un autre onglet : aucun débit, ni pour l'un ni pour l'autre", async () => {
     const appels = serveur(() => Response.json({ credits: 0, debitId: "d" }));
     preparer({ ancien: true, credits: 2 });
+    const [un] = useAppStore.getState().items;
+    const items = [un, { ...un, id: "essai-2" }];
+    useAppStore.setState({ items });
     vi.stubGlobal("localStorage", { getItem: (k: string) => memoire.get(k) ?? null });
-    const { items } = useAppStore.getState();
     memoire.set(CLE, JSON.stringify({ version: 4, state: { items: items.map((i) => ({ ...i, unlocked: true })) } }));
-    expect((await unlockArtwork(ID)).ok).toBe(true);
+    expect(await unlockArtwork(ID)).toEqual({ ok: true, credits: 2 });
+    expect(await unlockArtwork("essai-2")).toEqual({ ok: true, credits: 2 });
     expect(appels).toEqual([]);
-    expect(useAppStore.getState().items[0].unlocked).toBe(true);
   });
 });
 
