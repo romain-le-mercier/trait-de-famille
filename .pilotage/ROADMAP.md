@@ -433,3 +433,5 @@ et lèvent un dénominateur faux.)*
 - **T-021 atteint** (23 `photo-deposee` pour ≥ 10 visés), mais 15 le 11/12, presque toutes d'un seul compte : 16 dessins, 13 photos, 0 achat. **T-026 raté** (`creer-clique` de l'accueil 1 → 1) : accroche non reconduite, retirée par T-050.
 - **Le trou est au paiement** : du 30/11 au 27/12, 22 dessins générés, 0 `paiement-ouvert`. Cause plausible, non prouvée : le message technique de /debloquer (T-049), réparé le 28/12 avec T-051 à T-053.
 - **À relire le 2027-01-31** : `paiement-ouvert` et dessins par compte depuis le 28/12. Si au moins 5 personnes ont généré un dessin sans qu'aucune n'ouvre le paiement, passer le prix et la page /apercu au conseil.
+
+**2026-12-29 — hérité de T-056, sans ticket** (constat du dev, à relire avant d'écrire) : l'article L221-13, alinéa 1, demande aussi sur support durable toutes les informations de L221-5 (garanties légales, médiateur) et le formulaire type de rétractation ; ni l'e-mail de T-056 ni les CGV ne les contiennent. À traiter quand Romain aura donné le médiateur, avec sa réponse sur le remboursement.
