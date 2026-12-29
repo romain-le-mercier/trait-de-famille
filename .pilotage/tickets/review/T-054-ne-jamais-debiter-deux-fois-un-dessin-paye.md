@@ -26,10 +26,14 @@ Trois restes de T-053, relevés dans son Retour dev et relus dans le code par le
 
 ## Critère de fin (vérifiable par le dev, seul)
 
-- [ ] Rejoué en local : dessin sans `oeuvreId`, déjà payé, 2 crédits, clic sur le bouton de `/apercu` → 0 appel à `/api/credits/consume`, solde 2, arrivée sur `/merci?id=…`. Le même rejeu sur `main` débite 1.
-- [ ] Un ancien dessin local **non** payé se débloque toujours pour 1 crédit.
-- [ ] Dessin déjà payé affiché sur `/apercu` : aucun prix sur le bouton, à 0 et à 2 crédits.
-- [ ] Stockage refusé (simulé) : le message s'affiche à 390 px, sans décaler le bouton hors de l'écran.
+- [x] Rejoué en local : dessin sans `oeuvreId`, déjà payé, 2 crédits, clic sur le bouton de `/apercu` → 0 appel à `/api/credits/consume`, solde 2, arrivée sur `/merci?id=…`. Le même rejeu sur `main` débite 1.
+  → Chromium, build de production, Postgres jetable. Branche : 0 appel, solde 2, `/merci?id=vieux`. `main` : 1 appel, solde 1.
+- [x] Un ancien dessin local **non** payé se débloque toujours pour 1 crédit.
+  → 1 appel, solde 2 → 1. Deux onglets cliqués ensemble : 1 débit (2 sur `main`).
+- [x] Dessin déjà payé affiché sur `/apercu` : aucun prix sur le bouton, à 0 et à 2 crédits.
+  → « Ouvrir mon fichier » dans les deux cas (sur `main`, « Débloquer en HD — 2,99 € » à 0 crédit).
+- [x] Stockage refusé (simulé) : le message s'affiche à 390 px, sans décaler le bouton hors de l'écran.
+  → Écriture IndexedDB des dessins refusée. Message visible sous le bouton (bouton x 40 à 350, y 488 à 544 ; message y 556 à 704), largeur de page 390, capture relue.
 
 ## Hors périmètre
 
@@ -73,7 +77,24 @@ l'historique git de lui-même** — c'est une décision de Romain, pas un geste 
 
 ## Retour dev
 
-*(rempli par le dev, en doing/ ou review/ — fait, partiellement fait, bloqué, abandonné ; ce qui s'est révélé faux dans le ticket ; ce que le PM ne peut pas voir)*
+**État : fait.** Commits `8d7a610`, `1df8a5c`, `9246abe`, `c9b747d`. Typecheck, eslint et build verts ; tests : 80 passés, 20 ignorés.
+
+- `unlockArtwork` : un ancien dessin déjà payé rend un succès sans appel. Deux clics ou deux onglets simultanés ne font qu'un débit (verrou du navigateur ; sur un navigateur sans `navigator.locks`, seule la garde de l'onglet joue).
+- `/apercu` : carte « Ce dessin est déjà à toi », bouton « Ouvrir mon fichier », sans prix.
+- Dessin non gardé (IndexedDB ou localStorage plein) : message sous le bouton, qui dit pourquoi et quoi faire.
+- Valeur remplacée : crédits débités au rejeu d'un dessin déjà payé, 1 → 0.
+
+Revue adversariale du 2026-12-29 (niveau léger, comme l'indique le ticket : reviewer-fiabilite seul, recontrôle après correction) : 4 défauts rapportés, 3 corrigés, 0 retenu restant, 1 hérité remonté au PM. Le bloquant venait de cette branche : un onglet resté ouvert réécrivait la galerie avec une liste périmée. Corrigé, testé et rejoué.
+
+À noter, le niveau léger exclut en principe les tickets qui touchent au paiement ; celui-ci y touche côté navigateur. J'ai suivi le ticket.
+
+Mineur, non corrigé : si un onglet garde le verrou sur une requête sans réponse, l'autre attend sans délai limite (lu dans le code, non reproduit).
+
+Hérités, pour le PM :
+- Ancien dessin local, réseau coupé ou onglet fermé entre le débit et son enregistrement : recliquer débite un second crédit. Il faudrait que `/api/credits/consume` connaisse le dessin (route hors périmètre).
+- Deux onglets ouverts : une action dans l'onglet périmé réécrit la galerie avec sa liste, et un dessin ajouté dans l'autre peut en disparaître.
+
+Pas testé : un vrai compte Google, un vrai navigateur en navigation privée, Safari.
 
 ## Validation PM
 
