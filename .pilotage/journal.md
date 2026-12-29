@@ -167,3 +167,4 @@ Ce que personne d'autre ne peut relever : la date exacte de mise en production, 
 | 2026-12-28 | T-053 | en prod | 0113202 | 5 pages en 200 ; `/apercu` servi avec le nouveau code (dessin déjà débloqué → `/merci?id=`) | 2 builds échoués sur Google Fonts (adresses de police sans extension, aléatoire), le 3e est passé à 04:08 ; Cloudflare purgé ; paiement Stripe réel non joué ; suite : T-054 |
 | 2026-12-29 | T-037 | pris | | | |
 | 2026-12-29 | T-037 | livré (fait) | ff88ac3 | `[à compléter]` servis : 16 / 4 / 10 / 2 (en ligne, 29/12) → 0 / 0 / 0 / 0 (HTML du build) | non déployé, MEP à dater ; contact@trait-de-famille.fr : envoi d'essai non vérifié ; offre du compte Google (non-réutilisation des photos) à vérifier ; TVA et RCS retirés faute de source |
+| 2026-12-29 | T-037 | validé | 1f09b78 | — | dernier critère (0 en ligne) après MEP ; boîte contact@ à tester ; médiateur de la consommation et téléphone éditeur absents ; mettre main à jour avant merge |

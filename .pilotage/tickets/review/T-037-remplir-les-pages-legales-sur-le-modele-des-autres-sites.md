@@ -102,4 +102,26 @@ Revue adversariale du 2026-12-29 (niveau léger, `reviewer-fiabilite`) : 5 défa
 
 ## Validation PM
 
-*(rempli par pm-lead au passage en done/ ou au renvoi en todo/)*
+Validé le 2026-12-29 par /valider : **VALIDÉ** (livraison avant MEP ; le dernier critère reste ouvert). Reste en review/.
+
+Critères rejoués sur une copie de `ticket/T-037` (1f09b78), construite et servie en local :
+
+- **atteint** : `grep -rn "à compléter" 'src/app/(legal)'` = 0 ; les quatre pages répondent 200 avec 0 occurrence. En ligne avant MEP : 16 / 4 / 10 / 2.
+- **atteint** : les lignes citées dans `mission-temoin` et `plan2table` relues, valeurs identiques ; TVA et RCS absents des `src` des deux dépôts.
+- **atteint** : `contact@` défini seulement dans `src/lib/site.ts:15`, lien `mailto:` sur les quatre pages.
+- **NON VÉRIFIABLE** : 0 en ligne et 200 après MEP et purge Cloudflare (MEP pas faite).
+- **atteint** : `tsc --noEmit`, lint, 60 tests (6 ignorés), build.
+
+Périmètre respecté ; sections T-024 et T-030 non modifiées.
+
+Réserves du valideur :
+
+- **Boîte `contact@trait-de-famille.fr`** : son existence n'est pas vérifiée. Les MX OVH répondent, mais un envoi d'essai reste à faire à la MEP. Sans boîte, les réclamations et les demandes d'effacement se perdent.
+- **Offre Google derrière LiteLLM** : la non-réutilisation des photos pour l'entraînement ne se vérifie pas depuis le dépôt. La page n'en dit rien et affirme que la photo « sert uniquement à produire ton coloriage ».
+- **Manques légaux qui restent après T-037** : les CGV ne nomment aucun médiateur de la consommation, et les mentions n'ont ni téléphone de l'éditeur, ni TVA, ni RCS.
+  - Le Retour dev signale la TVA et le RCS, pas le médiateur ni le téléphone.
+  - T-055 ne couvre pas le médiateur ni le téléphone, et met TVA et RCS hors périmètre.
+  - `_pilotage/a-faire-romain.md` (vers la ligne 771) relève déjà ce manque sur un autre site de la société. À porter au même endroit pour celui-ci.
+- **Textes encore faux ou incomplets** : « crédits rattachés au navigateur », rien sur la connexion Google ni les cookies. T-055, présent sur `origin/main`, les reprend.
+- **Avant le merge** : le `main` local a un commit de retard sur `origin/main` (547ae44, ajout du ticket T-055). Le mettre à jour d'abord.
+- **À la MEP** : ajuster la date « 29 décembre 2026 » si la MEP glisse. Cloudflare peut masquer l'adresse dans le HTML servi ; un `curl` qui ne la montre pas ne prouve rien, vérifier le lien dans un navigateur.
