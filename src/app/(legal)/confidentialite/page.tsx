@@ -88,14 +88,14 @@ export default function ConfidentialitePage() {
         quotidienne d&apos;aperçus gratuits. Elle est conservée au moins 7 jours,
         puis effacée lors d&apos;un nettoyage automatique. Ce nettoyage n&apos;a
         pas de date fixe : il se déclenche au hasard des demandes
-        d&apos;aperçu, et peut n&apos;arriver que plusieurs mois plus tard. Si tu es connecté, c&apos;est ton compte qui est compté, pas
+        d&apos;aperçu, et peut n&apos;arriver que plusieurs mois plus tard, parfois plus d&apos;un an. Si tu es connecté, c&apos;est ton compte qui est compté, pas
         ton adresse IP. Base légale : notre intérêt légitime à éviter les abus.
       </p>
 
       <h2>Tes coloriages et tes crédits</h2>
       <p>
         Ton solde de crédits est enregistré dans ton compte, sur nos serveurs,
-        avec ton historique d&apos;achats et, pour chaque achat, la date de ton
+        avec ton historique d&apos;achats et, pour chaque achat fait depuis le 29 décembre 2026, la date de ton
         accord sur le droit de rétractation. Les coloriages créés depuis le 13
         septembre 2026 y sont aussi conservés : le fichier sur l&apos;espace de
         stockage de notre hébergeur, et sa fiche dans notre base de données (à
