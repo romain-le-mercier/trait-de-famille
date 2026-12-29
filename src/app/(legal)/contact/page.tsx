@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { FAQ_ITEMS } from "@/components/marketing/Faq";
 import { Accordion } from "@/components/ui/Accordion";
 import { BoutonCreer } from "@/components/BoutonCreer";
+import { LienContact } from "@/components/LienContact";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -13,8 +14,8 @@ export default function ContactPage() {
     <>
       <h1 className="font-display text-3xl font-bold">Une question ?</h1>
       <p>
-        Écris-nous à [à compléter : adresse de contact]. On répond en général
-        dans la journée, en semaine.
+        Écris-nous à <LienContact />. On répond en général dans la journée, en
+        semaine.
       </p>
       <p>
         Avant ça, la réponse est peut-être juste en dessous.

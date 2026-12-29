@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { LienContact } from "@/components/LienContact";
 
 export const metadata: Metadata = {
   title: "Mentions légales",
@@ -12,17 +13,28 @@ export default function MentionsLegalesPage() {
 
       <h2>Éditeur du site</h2>
       <ul>
-        <li>Raison sociale : [à compléter]</li>
-        <li>Forme juridique et capital : [à compléter]</li>
-        <li>Siège social : [à compléter]</li>
-        <li>SIREN / RCS : [à compléter]</li>
-        <li>N° TVA intracommunautaire : [à compléter]</li>
-        <li>Responsable de la publication : [à compléter]</li>
-        <li>Contact : [à compléter]</li>
+        <li>Raison sociale : LM Phoenix</li>
+        <li>
+          Forme juridique et capital : société par actions simplifiée (SAS) au
+          capital de 1&nbsp;000&nbsp;€
+        </li>
+        <li>Siège social : 4 rue de l&apos;Imprimerie, 05000 Gap, France</li>
+        <li>SIREN : 892&nbsp;345&nbsp;604</li>
+        <li>Directeur de la publication : Romain Le Mercier</li>
+        <li>
+          Contact : <LienContact />
+        </li>
       </ul>
 
       <h2>Hébergement</h2>
-      <p>[à compléter : nom et adresse de l&apos;hébergeur.]</p>
+      <p>
+        Hébergeur du serveur : OVH SAS, 2 rue Kellermann, 59100 Roubaix, France
+        (téléphone : 1007).
+      </p>
+      <p>
+        Le site est servi au travers du réseau de Cloudflare, Inc., 101 Townsend
+        St, San Francisco, CA 94107, États-Unis.
+      </p>
 
       <h2>Propriété intellectuelle</h2>
       <p>

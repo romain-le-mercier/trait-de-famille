@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { LienContact } from "@/components/LienContact";
 
 export const metadata: Metadata = {
   title: "Confidentialité",
@@ -23,10 +25,10 @@ export default function ConfidentialitePage() {
         d&apos;images.
       </p>
       <p>
-        [à compléter avant mise en ligne : nom du prestataire, base légale,
-        localisation du traitement, durée de conservation, engagement de
-        non-réutilisation pour l&apos;entraînement de modèles, et sous-traitants
-        éventuels.]
+        Ce prestataire est Google (API Gemini) : il reçoit ta photo et les
+        réglages choisis. Ces données peuvent être traitées hors de l&apos;Union
+        européenne, notamment aux États-Unis. Base légale : l&apos;exécution du
+        service que tu demandes en envoyant ta photo.
       </p>
 
       <h2>Tes coloriages et tes crédits</h2>
@@ -64,8 +66,8 @@ export default function ConfidentialitePage() {
 
       <h2>Mesure d&apos;audience</h2>
       <p>
-        [à compléter : indiquer ici l&apos;outil de mesure utilisé, ou préciser
-        qu&apos;aucun traceur n&apos;est déposé.]
+        La mesure d&apos;audience (Umami, hébergé par nous) ne dépose aucun
+        cookie et ne suit personne d&apos;un site à l&apos;autre.
       </p>
 
       <h2>Journal technique des erreurs</h2>
@@ -83,11 +85,15 @@ export default function ConfidentialitePage() {
       <h2>Tes droits</h2>
       <p>
         Tu peux demander l&apos;accès, la rectification ou l&apos;effacement des
-        données te concernant à [à compléter : adresse de contact].
+        données te concernant à <LienContact />.
       </p>
       <p className="text-sm">
-        Dernière mise à jour : [à compléter]. Responsable de traitement : [à
-        compléter].
+        Dernière mise à jour : 29 décembre 2026. Responsable de traitement : LM
+        Phoenix, éditeur du site (voir les{" "}
+        <Link href="/mentions-legales" className="underline hover:text-grape">
+          mentions légales
+        </Link>
+        ).
       </p>
     </>
   );

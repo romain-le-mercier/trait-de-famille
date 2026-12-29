@@ -11,6 +11,9 @@ export const SITE_URL = (
 
 export const SITE_NAME = "Trait de Famille";
 
+/** Adresse de contact publique, affichée par les quatre pages légales. */
+export const EMAIL_CONTACT = "contact@trait-de-famille.fr";
+
 /** URL absolue à partir d'un chemin interne. */
 export function absoluteUrl(path: string): string {
   return `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { LienContact } from "@/components/LienContact";
 import { formatPrice, PACKS } from "@/lib/pricing";
 
 export const metadata: Metadata = {
@@ -14,7 +16,13 @@ export default function CgvPage() {
       </h1>
       <p>
         Ces conditions s&apos;appliquent à toute commande passée sur Trait de
-        Famille. Vendeur : [à compléter].
+        Famille. Vendeur : LM Phoenix, SAS au capital de 1&nbsp;000&nbsp;€, SIREN
+        892&nbsp;345&nbsp;604, 4 rue de l&apos;Imprimerie, 05000 Gap, France
+        (voir les{" "}
+        <Link href="/mentions-legales" className="underline hover:text-grape">
+          mentions légales
+        </Link>
+        ).
       </p>
 
       <h2>Le service</h2>
@@ -62,8 +70,8 @@ export default function CgvPage() {
 
       <h2>Réclamation</h2>
       <p>
-        Un rendu qui ne convient pas ? Écris à [à compléter : adresse de
-        contact], on regarde au cas par cas.
+        Un rendu qui ne convient pas ? Écris à <LienContact />, on
+        regarde au cas par cas.
       </p>
     </>
   );
