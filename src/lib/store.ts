@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { create } from "zustand";
-import { persist } from "zustand/middleware";
+import { createJSONStorage, persist } from "zustand/middleware";
 import { DEFAULT_SETTINGS, type LineArtSettings } from "./lineart/types";
 
 export interface Draft {
@@ -119,6 +119,9 @@ type LegacyItem = Omit<GalleryItem, "photoKey" | "unlocked"> &
 
 const CLE_STOCKAGE = "trait-de-famille";
 
+/** Vrai le temps d'une mise à jour qui ne doit pas atteindre le disque. */
+let sansEcrire = false;
+
 export const useAppStore = create<AppState>()(
   persist(
     (set, get) => ({
@@ -195,6 +198,16 @@ export const useAppStore = create<AppState>()(
     {
       name: CLE_STOCKAGE,
       version: 4,
+      storage: createJSONStorage(() => {
+        const disque = window.localStorage;
+        return {
+          getItem: (cle) => disque.getItem(cle),
+          setItem: (cle, valeur) => {
+            if (!sansEcrire) disque.setItem(cle, valeur);
+          },
+          removeItem: (cle) => disque.removeItem(cle),
+        };
+      }),
       // Le solde de crédits vient du serveur : rien de sensible en localStorage.
       partialize: (state) => ({
         items: state.items,
@@ -254,7 +267,8 @@ export const useAppStore = create<AppState>()(
  * ignore, et sa prochaine écriture les remettrait tous en essai (T-054).
  *
  * On ne relit que ça : recharger tout l'état changerait aussi le brouillon,
- * sous une photo déjà affichée.
+ * sous une photo déjà affichée. Et on n'écrit rien : la mémoire de cet onglet
+ * est peut-être périmée, elle effacerait les dessins ajoutés par l'autre.
  */
 export function reprendrePayes() {
   let payes: Set<string>;
@@ -266,13 +280,17 @@ export function reprendrePayes() {
     return;
   }
   const { items } = useAppStore.getState();
-  // Sans changement, ne rien écrire : les onglets se répondraient sans fin.
   if (!items.some((item) => !item.unlocked && payes.has(item.id))) return;
-  useAppStore.setState({
-    items: items.map((item) =>
-      payes.has(item.id) ? { ...item, unlocked: true } : item,
-    ),
-  });
+  sansEcrire = true;
+  try {
+    useAppStore.setState({
+      items: items.map((item) =>
+        payes.has(item.id) ? { ...item, unlocked: true } : item,
+      ),
+    });
+  } finally {
+    sansEcrire = false;
+  }
 }
 
 if (typeof window !== "undefined") {

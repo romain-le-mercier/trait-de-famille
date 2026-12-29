@@ -433,7 +433,7 @@ export function PreviewFlow() {
           <Info className="mt-0.5 h-4 w-4 shrink-0 text-grape" strokeWidth={2.2} />
           {WATERMARK_PREVIEW
             ? dejaPaye
-              ? "Ce dessin est à toi, sans filigrane. Tu le retrouves aussi dans « Mes coloriages »."
+              ? "Ce dessin est à toi. Tu le retrouves aussi dans « Mes coloriages »."
               : nonGarde
                 ? "Aperçu avec filigrane. Il n'a pas pu être gardé dans « Mes coloriages »."
                 : "Aperçu avec filigrane. Il est gardé dans « Mes coloriages » : tu peux le débloquer plus tard, sans le redessiner."

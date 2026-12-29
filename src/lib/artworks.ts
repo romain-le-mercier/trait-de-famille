@@ -157,7 +157,14 @@ export async function unlockArtwork(id: string): Promise<UnlockOutcome> {
       return { ok: true, credits: account.credits };
     }
     return debloquerEnLocal(id);
-  }).finally(() => enCours.delete(id));
+  })
+    // Verrou refusé par le navigateur : le dire, plutôt qu'attendre sans fin.
+    .catch((): UnlockOutcome => ({
+      ok: false,
+      reason: "error",
+      message: "Le déblocage a échoué. Vérifie ton solde avant de réessayer.",
+    }))
+    .finally(() => enCours.delete(id));
   enCours.set(id, deblocage);
   return deblocage;
 }

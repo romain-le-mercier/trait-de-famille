@@ -196,9 +196,23 @@ describe("ancien dessin local : un seul débit (T-054)", () => {
     const items = [un, { ...un, id: "essai-2" }];
     useAppStore.setState({ items });
     vi.stubGlobal("localStorage", { getItem: (k: string) => memoire.get(k) ?? null });
-    memoire.set(CLE, JSON.stringify({ version: 4, state: { items: items.map((i) => ({ ...i, unlocked: true })) } }));
+    // L'autre onglet a aussi ajouté un dessin que celui-ci ne connaît pas.
+    const disque = JSON.stringify({
+      version: 4,
+      state: { items: [...items, { ...un, id: "ailleurs" }].map((i) => ({ ...i, unlocked: true })) },
+    });
+    memoire.set(CLE, disque);
     expect(await unlockArtwork(ID)).toEqual({ ok: true, credits: 2 });
     expect(await unlockArtwork("essai-2")).toEqual({ ok: true, credits: 2 });
+    expect(appels).toEqual([]);
+    expect(memoire.get(CLE)).toBe(disque);
+  });
+
+  it("verrou refusé par le navigateur : une erreur, pas une attente sans fin", async () => {
+    const appels = serveur(() => Response.json({ credits: 1, debitId: "d" }));
+    preparer({ ancien: true, credits: 2 });
+    vi.stubGlobal("navigator", { locks: { request: async () => { throw new Error("refusé"); } } });
+    expect(await unlockArtwork(ID)).toMatchObject({ ok: false, reason: "error" });
     expect(appels).toEqual([]);
   });
 });
