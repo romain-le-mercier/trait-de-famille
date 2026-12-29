@@ -129,6 +129,18 @@ export default function ConfidentialitePage() {
         transaction selon sa propre politique.
       </p>
 
+      <h2>E-mail de confirmation d&apos;achat</h2>
+      <p>
+        Après un paiement, nous t&apos;envoyons un e-mail de confirmation à
+        l&apos;adresse de ton compte. Il part par Brevo (France), notre
+        prestataire d&apos;envoi, qui reçoit ton adresse e-mail et le contenu du
+        message : l&apos;offre achetée, le prix, la date et, s&apos;il y en a un,
+        ton accord sur le droit de rétractation. La date d&apos;envoi est
+        enregistrée avec ton achat. Base légale : notre obligation de te
+        confirmer ta commande. Nous n&apos;utilisons pas cette adresse pour
+        t&apos;envoyer de la publicité.
+      </p>
+
       <h2>Mesure d&apos;audience</h2>
       <p>
         La mesure d&apos;audience (Umami, hébergé par nous) ne dépose aucun

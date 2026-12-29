@@ -17,7 +17,8 @@ export type Zone =
   | "quota"
   | "checkout"
   | "checkout-verify"
-  | "debloquer";
+  | "debloquer"
+  | "confirmation";
 
 export function signaler(error: unknown, zone: Zone): void {
   Sentry.captureException(error, { tags: { zone } });

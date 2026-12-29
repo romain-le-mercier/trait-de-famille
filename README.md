@@ -45,6 +45,8 @@ indispensable**, le reste dépend de ce que tu veux tester.
 | `ADMIN_EMAILS` | Adresses autorisées sur `/admin` | L'administration répond 404 pour tout le monde |
 | `STRIPE_SECRET_KEY` | Active le Checkout Stripe | L'écran de déblocage annonce « Paiement indisponible » |
 | `STRIPE_WEBHOOK_SECRET` | Signature du webhook | Aucun compte n'est crédité après paiement |
+| `BREVO_API_KEY` | Envoi de la confirmation d'achat (Brevo) | L'achat est crédité, mais l'acheteur ne reçoit pas sa confirmation (obligatoire) ; elle repart au démarrage suivant la pose de la clé, dans les 14 jours |
+| `EMAIL_EXPEDITEUR` | Expéditeur de la confirmation, `Nom <adresse>`, sur un domaine authentifié chez Brevo | `contact@trait-de-famille.fr` |
 
 Aucune clé publiable Stripe (`pk_...`) n'est nécessaire : le paiement passe par
 une redirection côté serveur.

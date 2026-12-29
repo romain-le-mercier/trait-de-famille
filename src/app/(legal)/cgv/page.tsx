@@ -3,6 +3,7 @@ import Link from "next/link";
 import { LienContact } from "@/components/LienContact";
 import { formatPrice, PACKS } from "@/lib/pricing";
 import { ACCORD_RETRACTATION } from "@/lib/retractation";
+import { VENDEUR } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "CGV",
@@ -17,9 +18,7 @@ export default function CgvPage() {
       </h1>
       <p>
         Ces conditions s&apos;appliquent à toute commande passée sur Trait de
-        Famille. Vendeur : LM Phoenix, SAS au capital de 1&nbsp;000&nbsp;€, SIREN
-        892&nbsp;345&nbsp;604, 4 rue de l&apos;Imprimerie, 05000 Gap, France
-        (voir les{" "}
+        Famille. Vendeur : {VENDEUR} (voir les{" "}
         <Link href="/mentions-legales" className="underline hover:text-grape">
           mentions légales
         </Link>

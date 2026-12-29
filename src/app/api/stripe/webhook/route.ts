@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import Stripe from "stripe";
 import { getPack } from "@/lib/pricing";
 import { grantCredits } from "@/lib/server/accounts";
+import { confirmerAchat } from "@/lib/server/confirmation";
 import { lireAccordRetractation } from "@/lib/server/paiement";
 
 /**
@@ -73,6 +74,10 @@ export async function POST(request: Request) {
       amount: checkout.amount_total ?? pack?.amount ?? 0,
       accordRetractationLe: lireAccordRetractation(checkout.metadata),
     });
+
+    // T-056 : une seule fois par achat, même si Stripe rappelle. Sans attendre :
+    // un e-mail en panne ne doit pas faire échouer le webhook.
+    void confirmerAchat(checkout.id);
 
     console.log(
       "[webhook] paiement confirmé",

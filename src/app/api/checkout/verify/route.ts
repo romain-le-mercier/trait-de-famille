@@ -3,6 +3,7 @@ import Stripe from "stripe";
 import { auth } from "@/auth";
 import { getPack } from "@/lib/pricing";
 import { grantCredits } from "@/lib/server/accounts";
+import { confirmerAchat } from "@/lib/server/confirmation";
 import { lireAccordRetractation } from "@/lib/server/paiement";
 import { signaler } from "@/lib/server/signaler";
 
@@ -82,6 +83,9 @@ export async function POST(request: Request) {
       amount: checkout.amount_total ?? pack?.amount ?? 0,
       accordRetractationLe: lireAccordRetractation(checkout.metadata),
     });
+
+    // T-056 : sans attendre, l'e-mail ne doit pas retarder la livraison.
+    void confirmerAchat(sessionId);
 
     return NextResponse.json({
       paid: true,

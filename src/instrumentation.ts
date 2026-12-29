@@ -75,6 +75,18 @@ export async function register() {
         `pour qu'elle soit déduite de NEXT_PUBLIC_SITE_URL.`,
     );
   }
+
+  /**
+   * Confirmations d'achat restées en échec (T-056) : au démarrage, donc dès
+   * qu'une clé manquante est posée et l'application redéployée, puis toutes les
+   * 6 heures. Le test sur le runtime est répété sous cette forme pour que
+   * webpack écarte l'import (Postgres) du bundle edge.
+   */
+  if (process.env.NEXT_RUNTIME === "nodejs") {
+    const { rejouerConfirmations } = await import("@/lib/server/confirmation");
+    void rejouerConfirmations();
+    setInterval(() => void rejouerConfirmations(), 6 * 60 * 60 * 1000).unref();
+  }
 }
 
 /**
