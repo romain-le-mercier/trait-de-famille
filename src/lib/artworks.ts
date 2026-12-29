@@ -124,10 +124,15 @@ export type UnlockOutcome =
  * n'était jamais arrivé ici avant. Les anciens ont leur fichier en local et
  * gardent l'ancien chemin — on avait promis de pouvoir payer plus tard sans
  * redessiner, et ce n'est pas un déploiement qui va reprendre la promesse.
+ *
+ * L'ancien chemin débite à chaque appel, sans savoir pour quel dessin : un
+ * dessin déjà payé s'arrête donc ici (T-054).
  */
 export async function unlockArtwork(id: string): Promise<UnlockOutcome> {
-  const item = useAppStore.getState().items.find((i) => i.id === id);
+  const { items, account } = useAppStore.getState();
+  const item = items.find((i) => i.id === id);
   if (item?.oeuvreId) return debloquerSurServeur(id, item.oeuvreId);
+  if (item?.unlocked) return { ok: true, credits: account.credits };
   return debloquerEnLocal(id);
 }
 

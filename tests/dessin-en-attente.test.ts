@@ -26,7 +26,7 @@ vi.mock("@/lib/storage", () => ({
   saveThumb: async () => {},
 }));
 
-import { debloquerEnAttente } from "@/lib/artworks";
+import { debloquerEnAttente, unlockArtwork } from "@/lib/artworks";
 import { DEFAULT_SETTINGS } from "@/lib/lineart/types";
 import { dessinEnAttente, useAppStore } from "@/lib/store";
 
@@ -153,6 +153,24 @@ describe("dessin mis de côté avant le paiement (T-051)", () => {
     preparer({ ancien: true });
     await debloquerEnAttente();
     expect(enAttente()).toBe(ID);
+  });
+});
+
+describe("ancien dessin local : un seul débit (T-054)", () => {
+  it("déjà payé : succès, aucun appel, solde inchangé", async () => {
+    const appels = serveur(() => Response.json({ credits: 1, debitId: "d" }));
+    preparer({ ancien: true, unlocked: true, credits: 2 });
+    expect(await unlockArtwork(ID)).toEqual({ ok: true, credits: 2 });
+    expect(appels).toEqual([]);
+    expect(useAppStore.getState().account.credits).toBe(2);
+  });
+
+  it("non payé : débité une fois, le second clic ne débite plus", async () => {
+    const appels = serveur(() => Response.json({ credits: 1, debitId: "d" }));
+    preparer({ ancien: true, credits: 2 });
+    expect(await unlockArtwork(ID)).toEqual({ ok: true, credits: 1 });
+    expect(await unlockArtwork(ID)).toEqual({ ok: true, credits: 1 });
+    expect(appels).toEqual(["/api/credits/consume"]);
   });
 });
 

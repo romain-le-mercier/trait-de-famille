@@ -6,6 +6,7 @@ import Link from "next/link";
 import {
   AlertTriangle,
   Crop,
+  Download,
   Info,
   Lock,
   LogIn,
@@ -282,18 +283,10 @@ export function PreviewFlow() {
   /**
    * Part payer pour le dessin affiché. L'essai est gardé : après paiement, il
    * est livré sans être redessiné.
-   *
-   * Un dessin déjà payé, réaffiché ici, ne se revend pas : on mène à son
-   * fichier, et celui qui attendait un paiement garde sa place.
    */
   const allerPayer = useCallback(() => {
     if (!activeId) return;
-    const { items, setPendingUnlock } = useAppStore.getState();
-    if (items.find((item) => item.id === activeId)?.unlocked) {
-      router.push(`/merci?id=${activeId}`);
-      return;
-    }
-    setPendingUnlock(activeId);
+    useAppStore.getState().setPendingUnlock(activeId);
     router.push(avecVariante("/debloquer", varianteDeLaPage()));
   }, [activeId, router]);
 
@@ -345,6 +338,13 @@ export function PreviewFlow() {
   const neverGenerated = activeKey === null;
   const busy = generating || unlocking;
   const canUnlock = Boolean(activeId) && !stale && !busy;
+  // Un dessin déjà payé, réaffiché ici, ne se revend pas : on mène à son
+  // fichier. Pas pendant le déblocage : la carte changerait juste avant de
+  // quitter la page.
+  const dejaPaye =
+    !unlocking && items.some((item) => item.id === activeId && item.unlocked);
+  // Affiché mais refusé par le navigateur (voir `show`) : rien à débloquer.
+  const nonGarde = !neverGenerated && activeId === null && !stale && !busy;
 
   return (
     <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[1.4fr_1fr]">
@@ -432,7 +432,11 @@ export function PreviewFlow() {
         <p className="mt-3 flex items-start gap-2 rounded-tile border-2 border-line bg-paper p-3 text-sm text-muted">
           <Info className="mt-0.5 h-4 w-4 shrink-0 text-grape" strokeWidth={2.2} />
           {WATERMARK_PREVIEW
-            ? "Aperçu avec filigrane. Il est gardé dans « Mes coloriages » : tu peux le débloquer plus tard, sans le redessiner."
+            ? dejaPaye
+              ? "Ce dessin est à toi, sans filigrane. Tu le retrouves aussi dans « Mes coloriages »."
+              : nonGarde
+                ? "Aperçu avec filigrane. Il n'a pas pu être gardé dans « Mes coloriages »."
+                : "Aperçu avec filigrane. Il est gardé dans « Mes coloriages » : tu peux le débloquer plus tard, sans le redessiner."
             : "Filigrane désactivé (mode test) : clic droit sur l'image pour l'enregistrer."}
         </p>
 
@@ -568,7 +572,26 @@ export function PreviewFlow() {
         </Card>
 
         <Card tone="grape" className="border-4 p-5">
-          {!account.signedIn ? (
+          {dejaPaye ? (
+            <>
+              <p className="font-display text-lg font-bold">
+                Ce dessin est déjà à toi
+              </p>
+              <p className="mt-1 text-sm text-muted">
+                PDF haute définition, format A4, sans filigrane.
+              </p>
+              <Button
+                full
+                size="lg"
+                className="mt-4"
+                onClick={() => router.push(`/merci?id=${activeId}`)}
+                disabled={busy}
+              >
+                <Download className="h-5 w-5" strokeWidth={2.2} />
+                Ouvrir mon fichier
+              </Button>
+            </>
+          ) : !account.signedIn ? (
             <>
               <p className="font-display text-lg font-bold">
                 Débloque la version imprimable
@@ -625,6 +648,19 @@ export function PreviewFlow() {
                 Débloquer en HD — {soloPrice}
               </Button>
             </>
+          )}
+
+          {/* Sous le bouton : le message ne le déplace pas. */}
+          {nonGarde && (
+            <p
+              role="alert"
+              className="mt-3 flex items-start gap-2 rounded-tile border-2 border-error bg-white p-3 text-sm font-semibold"
+            >
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-error" strokeWidth={2.2} />
+              Achat impossible : ton navigateur n&apos;a pas pu garder ce dessin
+              (mémoire pleine ou navigation privée). Supprime d&apos;anciens
+              essais, ou rouvre le site hors navigation privée, puis regénère-le.
+            </p>
           )}
 
           {/* T-027 : la carte à plier, dite là où l'on décide de payer. */}
