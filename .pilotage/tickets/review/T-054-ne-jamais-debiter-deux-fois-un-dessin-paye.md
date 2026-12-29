@@ -98,5 +98,21 @@ Pas testé : un vrai compte Google, un vrai navigateur en navigation privée, Sa
 
 ## Validation PM
 
-*(rempli par pm-lead au passage en done/ ou au renvoi en todo/)*
+**VALIDÉ** — Validé le 2026-12-29 par /valider (agent `valideur`). Reste en `review/` : passage en `done/`, merge, push et MEP reviennent au chef d'orchestre.
+
+Critères rejoués (builds de production de `main` et de la branche, Chromium à 390 px, Postgres jetable, sessions forgées en local, requêtes externes coupées) :
+
+- Atteint — ancien dessin déjà payé, 2 crédits : branche 0 appel à `/api/credits/consume`, solde 2, `/merci?id=vieux` ; `main` 1 appel, solde 1.
+- Atteint — ancien dessin non payé : 1 appel, solde 2 → 1. Deux onglets cliqués ensemble : 1 débit sur la branche, 2 sur `main`.
+- Atteint — aucun prix sur un dessin déjà payé : « Ouvrir mon fichier » à 0 et à 2 crédits (`main` : « Débloquer en HD — 2,99 € » à 0 crédit).
+- Atteint — stockage refusé à 390 px (IndexedDB puis `localStorage`) : message sous le bouton, bouton inactif, largeur de page 390. Il faut faire défiler pour les voir, comme sur `main`.
+- Atteint — `tsc` et `eslint` en 0, 80 tests passés et 20 ignorés, `/apercu` servi en 200.
+- Non vérifiable — date et commit de MEP : la mise en production n'a pas eu lieu.
+
+Périmètre respecté.
+
+Réserves du valideur :
+- Un ancien dessin peut encore être débité deux fois si le réseau coupe ou si l'onglet se ferme entre le débit et son enregistrement. Le dev le déclare ; le corriger demande de modifier la route, hors périmètre. Le titre « ne jamais débiter deux fois » n'est donc pas tenu dans ce cas.
+- Le ticket demandait une revue « léger » alors qu'il touche au débit de crédits. Le dev le signale.
+- Non testé, par le dev comme par moi : vrai compte Google, vraie navigation privée, Safari.
 
