@@ -26,6 +26,7 @@ import {
   PACKS,
   unitPrice,
 } from "@/lib/pricing";
+import { ACCORD_RETRACTATION } from "@/lib/retractation";
 import { dessinEnAttente, useAccount, useAppStore } from "@/lib/store";
 
 interface StripeStatus {
@@ -49,6 +50,8 @@ export function PaywallFlow() {
   const [stripe, setStripe] = useState<StripeStatus | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  /** T-055 : jamais cochée d'avance, redemandée à chaque passage. */
+  const [accord, setAccord] = useState(false);
 
   useEffect(() => {
     fetch("/api/checkout")
@@ -66,7 +69,11 @@ export function PaywallFlow() {
       const response = await fetch("/api/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(variante ? { packId, variante } : { packId }),
+        body: JSON.stringify({
+          packId,
+          accordRetractation: accord,
+          ...(variante ? { variante } : {}),
+        }),
       });
       const data = await response.json().catch(() => null);
 
@@ -228,12 +235,29 @@ export function PaywallFlow() {
           </Card>
         ) : (
           <>
+            <label className="mt-6 flex cursor-pointer items-start gap-3 text-sm">
+              <input
+                type="checkbox"
+                checked={accord}
+                onChange={(event) => setAccord(event.target.checked)}
+                disabled={busy}
+                className="mt-0.5 h-5 w-5 shrink-0 accent-grape"
+              />
+              <span>{ACCORD_RETRACTATION}</span>
+            </label>
+            {!accord && (
+              <p id="accord-requis" className="mt-3 text-sm text-muted">
+                Coche cette case pour pouvoir payer.
+              </p>
+            )}
+
             <Button
               full
               size="lg"
-              className="mt-6"
+              className="mt-4"
               onClick={pay}
-              disabled={busy || !stripe}
+              disabled={busy || !stripe || !accord}
+              aria-describedby={accord ? undefined : "accord-requis"}
             >
               <Lock className="h-5 w-5" strokeWidth={2.2} />
               {busy

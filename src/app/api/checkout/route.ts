@@ -3,7 +3,7 @@ import Stripe from "stripe";
 import { auth, authConfigured } from "@/auth";
 import { avecVariante, estVariante } from "@/lib/abEncart";
 import { getPack } from "@/lib/pricing";
-import { paiementOuvert } from "@/lib/server/paiement";
+import { CLE_ACCORD_RETRACTATION, paiementOuvert } from "@/lib/server/paiement";
 import { signaler } from "@/lib/server/signaler";
 
 /** Indique au client si le paiement réel et le SSO sont configurés. */
@@ -33,6 +33,18 @@ export async function POST(request: Request) {
     return NextResponse.json(
       { message: "Connecte-toi pour acheter des crédits.", needsAuth: true },
       { status: 401 },
+    );
+  }
+
+  // T-055 : pas de paiement sans l'accord exprès sur la rétractation. Contrôlé
+  // ici et pas seulement par la case : un appel direct doit échouer aussi.
+  if (body?.accordRetractation !== true) {
+    return NextResponse.json(
+      {
+        message:
+          "Coche la case sur le droit de rétractation avant de payer. Si tu ne la vois pas, recharge la page.",
+      },
+      { status: 400 },
     );
   }
 
@@ -80,6 +92,8 @@ export async function POST(request: Request) {
         packId: pack.id,
         credits: String(pack.credits),
         userId: session.user.id,
+        // L'heure du serveur, pas celle que le client prétendrait.
+        [CLE_ACCORD_RETRACTATION]: new Date().toISOString(),
       },
       allow_promotion_codes: true,
       success_url: `${origin}${avecVariante("/merci?session_id={CHECKOUT_SESSION_ID}", variante)}`,

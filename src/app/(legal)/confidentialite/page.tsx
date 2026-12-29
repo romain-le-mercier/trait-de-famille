@@ -36,10 +36,65 @@ export default function ConfidentialitePage() {
         photo quand tu l&apos;envoies.
       </p>
 
+      <h2>Connexion avec Google</h2>
+      <p>
+        L&apos;aperçu se fait sans compte. Pour acheter, tu te connectes avec
+        Google, qui nous transmet ton identifiant Google, ton adresse e-mail, ton
+        nom et l&apos;adresse de ta photo de profil. Nous ne recevons pas ton mot
+        de passe.
+      </p>
+      <p>
+        L&apos;identifiant, l&apos;e-mail et le nom sont enregistrés dans notre
+        base de données : ils servent à reconnaître ton compte pour y rattacher
+        tes crédits, tes achats et tes coloriages. Après un achat, l&apos;e-mail
+        et le nom peuvent être remplacés par ceux que tu as donnés à Stripe,
+        jusqu&apos;à ta visite suivante. La photo de profil n&apos;est pas
+        enregistrée dans notre base : son adresse reste dans le cookie de
+        connexion, pour l&apos;afficher dans le menu. Ton compte est conservé
+        sans limite de durée, jusqu&apos;à ce que tu demandes son effacement.
+      </p>
+
+      <h2>Cookies</h2>
+      <p>
+        Le site ne pose que des cookies techniques, nécessaires à son
+        fonctionnement. Aucun ne sert à la publicité ni à la mesure
+        d&apos;audience.
+      </p>
+      <ul>
+        <li>
+          La session de connexion (<code>authjs.session-token</code>) : te garde
+          connecté. Elle dure 30 jours à partir de la connexion, ou jusqu&apos;à
+          ta déconnexion.
+        </li>
+        <li>
+          <code>tdf_visiteur</code> : un numéro tiré au hasard, posé quand tu
+          demandes un aperçu ou débloques un coloriage, pour retrouver tes essais
+          faits sans compte. Il dure un an.
+        </li>
+        <li>
+          Des cookies de sécurité de la connexion
+          (<code>authjs.csrf-token</code>, <code>authjs.callback-url</code>),
+          effacés à la fermeture du navigateur, et d&apos;autres qui durent 15
+          minutes au plus pendant l&apos;aller-retour vers Google.
+        </li>
+      </ul>
+
+      <h2>Adresse IP</h2>
+      <p>
+        Quand tu demandes un aperçu sans être connecté, ton adresse IP est
+        enregistrée telle quelle dans notre base de données, avec la date et le
+        nombre d&apos;aperçus du jour. Elle sert uniquement à appliquer la limite
+        quotidienne d&apos;aperçus gratuits. Elle est conservée au moins 7 jours,
+        puis effacée lors d&apos;un nettoyage automatique qui n&apos;a pas de
+        date fixe. Si tu es connecté, c&apos;est ton compte qui est compté, pas
+        ton adresse IP. Base légale : notre intérêt légitime à éviter les abus.
+      </p>
+
       <h2>Tes coloriages et tes crédits</h2>
       <p>
         Ton solde de crédits est enregistré dans ton compte, sur nos serveurs,
-        avec ton historique d&apos;achats. Les coloriages créés depuis le 13
+        avec ton historique d&apos;achats et, pour chaque achat, la date de ton
+        accord sur le droit de rétractation. Les coloriages créés depuis le 13
         septembre 2026 y sont aussi conservés : le fichier sur l&apos;espace de
         stockage de notre hébergeur, et sa fiche dans notre base de données (à
         qui il appartient, s&apos;il est débloqué, sa date, le nom du fichier

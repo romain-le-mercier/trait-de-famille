@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import Stripe from "stripe";
 import { getPack } from "@/lib/pricing";
 import { grantCredits } from "@/lib/server/accounts";
+import { lireAccordRetractation } from "@/lib/server/paiement";
 
 /**
  * Webhook Stripe — la source de vérité du paiement.
@@ -70,6 +71,7 @@ export async function POST(request: Request) {
       packId,
       credits,
       amount: checkout.amount_total ?? pack?.amount ?? 0,
+      accordRetractationLe: lireAccordRetractation(checkout.metadata),
     });
 
     console.log(

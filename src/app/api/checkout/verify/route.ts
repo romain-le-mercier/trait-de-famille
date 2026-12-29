@@ -3,6 +3,7 @@ import Stripe from "stripe";
 import { auth } from "@/auth";
 import { getPack } from "@/lib/pricing";
 import { grantCredits } from "@/lib/server/accounts";
+import { lireAccordRetractation } from "@/lib/server/paiement";
 import { signaler } from "@/lib/server/signaler";
 
 /**
@@ -79,6 +80,7 @@ export async function POST(request: Request) {
       packId,
       credits,
       amount: checkout.amount_total ?? pack?.amount ?? 0,
+      accordRetractationLe: lireAccordRetractation(checkout.metadata),
     });
 
     return NextResponse.json({

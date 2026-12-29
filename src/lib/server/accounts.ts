@@ -114,6 +114,8 @@ export interface GrantInput {
   packId: string;
   credits: number;
   amount: number;
+  /** Accord de rétractation donné avant le paiement (T-055), `null` si absent. */
+  accordRetractationLe: Date | null;
 }
 
 export interface GrantResult {
@@ -136,10 +138,17 @@ export async function grantCredits(input: GrantInput): Promise<GrantResult> {
     // Si la session est déjà enregistrée, rien n'est inséré : c'est là que se
     // joue l'idempotence, sans lecture préalable ni verrou applicatif.
     const inserted = await client.query(
-      `INSERT INTO purchases (stripe_session_id, account_id, pack_id, credits, amount)
-       VALUES ($1, $2, $3, $4, $5)
+      `INSERT INTO purchases (stripe_session_id, account_id, pack_id, credits, amount, accord_retractation_le)
+       VALUES ($1, $2, $3, $4, $5, $6)
        ON CONFLICT (stripe_session_id) DO NOTHING`,
-      [input.sessionId, input.identity.id, input.packId, input.credits, input.amount],
+      [
+        input.sessionId,
+        input.identity.id,
+        input.packId,
+        input.credits,
+        input.amount,
+        input.accordRetractationLe,
+      ],
     );
 
     if (inserted.rowCount === 0) {
