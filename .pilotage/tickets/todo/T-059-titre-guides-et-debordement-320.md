@@ -5,7 +5,7 @@
 | Projet | `trait-de-famille` |
 | Type | **obligation (défaut d'affichage)** |
 | Chantier roadmap | qualité des pages |
-| KPI visé | `h1` de `/guides` : 0 → 1 ; débordement horizontal à 320 px : 48 px → 0 |
+| KPI visé | `h1` de `/guides` : 0 → 1 ; débordement horizontal à 320 px : 48 px → 0 ; décalage (CLS) de `/` à 1024 px en 4G lente : 0,07-0,10 → < 0,05 |
 | Créé le | 2026-12-30 par le chef d'orchestre |
 | Estimation | < 1 jour |
 | Niveau de revue | léger |
@@ -14,16 +14,20 @@
 
 Relevés par le dev de T-058 le 2026-12-30 : à 320 px de large, la page défile sur le côté (55 px avant T-058, 48 après). `/guides` n'a pas de `h1`, son titre est un `h2`.
 
+Mesuré en ligne après la MEP de T-058 (chef, 2026-12-30, 1024 × 768, 150 ms, 200 Ko/s, trois mesures) : à l'arrivée des polices, le visuel de l'accueil (`Hero.tsx`) descend de 24 px, CLS de 0,07 à 0,10. Rien de tel à 390 et 1440 px.
+
 ## Quoi
 
 - Passer le titre de `/guides` en `h1`, sans changer son allure.
 - Trouver l'élément qui déborde à 320 px et le corriger.
+- Supprimer le saut du visuel de l'accueil à 1024 px quand les polices arrivent.
 - Vérifier les autres gabarits publics sur ces deux points ; corriger s'ils ont le même défaut.
 
 ## Critère de fin (vérifiable par le dev, seul)
 
 - [ ] Un seul `h1` sur chaque gabarit public (liste des adresses dans le Retour dev).
 - [ ] À 320 px, `scrollWidth` = largeur de l'écran sur `/`, `/creer`, `/guides`, un guide et un coloriage, polices chargées.
+- [ ] CLS de `/` à 1024 × 768 en 4G lente (150 ms, 200 Ko/s) < 0,05 sur trois mesures, et pas plus haut qu'avant à 390 et 1440 px.
 - [ ] À 390 et 1440 px, captures avant et après sans autre changement.
 
 ## Hors périmètre
