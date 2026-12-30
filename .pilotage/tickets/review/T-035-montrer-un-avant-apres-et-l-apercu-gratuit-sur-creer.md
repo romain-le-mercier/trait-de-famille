@@ -27,11 +27,11 @@ Ne pas promettre « sans compte » ni « sans inscription » sans avoir vérifi�
 
 ## Critère de fin (vérifiable par le dev, seul)
 
-- [ ] En local, capture de `/creer` à 390 px et 1280 px : la paire avant / après et la ligne « aperçu gratuit » sont au-dessus de la zone de dépôt ; à 390 px, la zone de dépôt (ou son bouton) reste visible sans défiler **ou** le dev donne la hauteur en px où elle commence (avant / après).
-- [ ] `document.documentElement.scrollWidth` = 390 à 390 px (pas de débordement horizontal).
-- [ ] Les deux `<img>` ont un `alt` descriptif (repris de l'accueil) et un `sizes` qui ne demande pas plus de ~800 px de large à 390 px (relevé de l'URL `/_next/image` servie).
-- [ ] Après MEP : `curl -s https://trait-de-famille.fr/creer` contient le texte de réassurance et le nom de fichier de l'exemple (`grep -c`), le tout dans le HTML servi, pas seulement après hydratation.
-- [ ] Le paramètre `?v=` de l'A/B (T-031) survit toujours de `/creer` à `/apercu` (test existant vert ou contrôle à la main consigné).
+- [x] En local, capture de `/creer` à 390 px et 1280 px : la paire avant / après et la ligne « aperçu gratuit » sont au-dessus de la zone de dépôt ; à 390 px, la zone de dépôt (ou son bouton) reste visible sans défiler **ou** le dev donne la hauteur en px où elle commence (avant / après). — Build de production local, Chromium headless. À 390×844, la zone de dépôt commence à 482 px (308 avant) et finit à 742 px : entière sans défiler. À 1280×800 : 509 → 769 px (288 → 548 avant). Captures : `.pilotage/preuves/T-035/{avant,apres}-{390,1280}.png`.
+- [x] `document.documentElement.scrollWidth` = 390 à 390 px (pas de débordement horizontal). — 390 à 390 px ; aussi 320 à 320 px.
+- [x] Les deux `<img>` ont un `alt` descriptif (repris de l'accueil) et un `sizes` qui ne demande pas plus de ~800 px de large à 390 px (relevé de l'URL `/_next/image` servie). — `alt` identiques à ceux de `marketing/Examples.tsx`. À 390 px et densité 3, les deux URL servies sont en `w=640` (`/_next/image?url=%2Fexemples%2Fjardin-chien-photo.jpg&w=640&q=75`, idem `-trait.jpg`) ; `w=256` à 1280 px.
+- [ ] Après MEP : `curl -s https://trait-de-famille.fr/creer` contient le texte de réassurance et le nom de fichier de l'exemple (`grep -c`), le tout dans le HTML servi, pas seulement après hydratation. — **Reste ouvert jusqu'à la MEP.** En local, dans le HTML servi par `next start` (`curl`, sans JavaScript) : `grep -c` = 1 pour « L'aperçu est gratuit. Tu ne paies que si le dessin te plaît. » (l'apostrophe y est échappée : chercher « Tu ne paies que si le dessin te plaît »), 1 pour `jardin-chien-photo.jpg`.
+- [x] Le paramètre `?v=` de l'A/B (T-031) survit toujours de `/creer` à `/apercu` (test existant vert ou contrôle à la main consigné). — Parcours réel dans Chromium (photo déposée, clic sur « Transformer ma photo ») : A-P, A-S, B-P, B-S arrivent toutes sur `/apercu?v=` avec la même cellule ; sans `v` ou avec une valeur inconnue, `/apercu` nu. Tests A/B existants verts.
 
 ## Hors périmètre
 
@@ -60,7 +60,20 @@ On ne recopie jamais la valeur d'un secret en clair ; on nomme la variable. Voir
 
 ## Retour dev
 
-*(rempli par le dev, en doing/ ou review/ — fait, partiellement fait, bloqué, abandonné ; ce qui s'est révélé faux dans le ticket ; ce que le PM ne peut pas voir)*
+**État : fait** (2026-12-30), commits `f411cb1` et `da3c3d2`, un seul fichier de code : `src/app/creer/UploadFlow.tsx`. Pas en ligne : le critère 4 se rejoue après la MEP.
+
+- **Posé** : la paire `jardin-chien` (photo, dessin) côte à côte, puis « L'aperçu est gratuit. Tu ne paies que si le dessin te plaît. », mot pour mot de `marketing/FinalCta.tsx`. Aucun prix ajouté, aucun texte de Noël ajouté.
+- **L'exemple et la promesse disparaissent dès qu'une photo est déposée.** Sinon ils poussaient « Transformer ma photo » hors de l'écran à 390×844 : haut du bouton à 784 px avant le ticket, 958 px au premier jet, 776 px maintenant (`apres-390-photo.png`).
+- **« Sans compte » : non posé.** Ce serait vrai pour l'aperçu (`src/app/api/generate/route.ts`, `identifier()` puis quota anonyme ; `src/lib/server/visiteur.ts`, propriétaire `anon:<jeton>`), mais l'achat demande un compte : à côté de « tu ne paies que si », la mention prêterait à confusion.
+- **Contrôles** : build, eslint et tsc à 0 ; vitest 81 passés, 20 ignorés. CLS à 390 px : 0 avant et après ; à 1280 px : 0,0013 avant et après.
+- **Limite** : sur un téléphone à écran court (320×640), la zone de dépôt commence à 459 px et finit à 719 : son bas demande de défiler.
+
+Revue adversariale du 2026-12-30 (niveau léger, `reviewer-fiabilite`, 2 tours) : 3 défauts rapportés, 1 retenu et corrigé (bouton hors écran), 0 mineur noté, 2 remontés au PM, 0 réfuté. Second tour : aucun défaut.
+
+**À régler par le PM avant de juger le pari (hors code) :**
+1. **Le ratio peut mentir.** `photo-deposee` part à chaque fichier accepté et `conversions.js` additionne des occurrences : un visiteur qui change trois fois de photo compte trois dépôts pour un clic, et une arrivée directe sur `/creer` compte un dépôt sans clic. C'est le cas du 11/12 (15 dépôts, presque tous d'un compte). Compter plutôt les sessions ayant `creer-clique` puis `photo-deposee`, sans nos essais, et fixer la règle avant la MEP.
+2. **Pas de mesure posée** : `_pilotage/tests-mesures.json` n'a pas de clé `trait-de-famille T-035` ; le 2027-02-01, le test sortira « à juger sans mesure ».
+3. **Baseline à relire le jour de la MEP** (14 j et 28 j, demandée par « À consigner ») : non relevée ici, elle dépend de cette date. T-058 (polices), validé et pas encore en ligne au dernier relevé du journal, change l'allure de `/creer` au même moment : à dater pour lire le pari.
 
 ## Validation PM
 
