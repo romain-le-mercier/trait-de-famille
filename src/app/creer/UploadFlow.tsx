@@ -124,25 +124,31 @@ export function UploadFlow() {
         </p>
         <p className="mt-1 text-sm font-semibold">{LIGNE_CARTE_NOEL}</p>
 
-        <div className="mt-4 grid grid-cols-2 gap-3">
-          {EXEMPLE.map((image) => (
-            <figure key={image.src}>
-              <Image
-                src={image.src}
-                alt={image.alt}
-                width={1264}
-                height={843}
-                sizes="(min-width: 640px) 250px, 40vw"
-                priority
-                className="aspect-[3/2] w-full rounded-tile border-2 border-ink bg-white object-cover"
-              />
-              <figcaption className="mt-1 text-center text-xs font-semibold text-muted">
-                {image.legende}
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-        <p className="mt-2 text-sm font-semibold">{PROMESSE}</p>
+        {/* Une photo déposée, l'exemple a fait son travail : il s'efface pour ne
+            pas pousser « Transformer ma photo » hors de l'écran d'un mobile. */}
+        {!picked && (
+          <>
+            <div className="mt-4 grid grid-cols-2 gap-3">
+              {EXEMPLE.map((image) => (
+                <figure key={image.src}>
+                  <Image
+                    src={image.src}
+                    alt={image.alt}
+                    width={1264}
+                    height={843}
+                    sizes="(min-width: 640px) 250px, 40vw"
+                    priority
+                    className="aspect-[3/2] w-full rounded-tile border-2 border-ink bg-white object-cover"
+                  />
+                  <figcaption className="mt-1 text-center text-xs font-semibold text-muted">
+                    {image.legende}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+            <p className="mt-2 text-sm font-semibold">{PROMESSE}</p>
+          </>
+        )}
 
         <div className="mt-4">
           <Dropzone
