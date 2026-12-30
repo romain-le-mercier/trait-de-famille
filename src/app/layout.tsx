@@ -53,6 +53,9 @@ const caveat = localFont({
   ],
   variable: "--font-caveat",
   display: "swap",
+  // Deux annotations sur tout le site (accueil, /merci) : le navigateur la
+  // demande quand il en a besoin, les autres pages ne paient pas ses 73 Ko.
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -90,10 +93,15 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="fr" data-scroll-behavior="smooth">
-      <body
-        className={`${baloo.variable} ${nunito.variable} ${caveat.variable} bg-canvas text-ink`}
-      >
+    // Les variables de police vont sur <html>, pas sur <body> : `@theme`
+    // (globals.css) les lit depuis `:root`, qui ne voit pas celles de ses
+    // enfants. Sur <body>, tout le site sortait en police système (T-058).
+    <html
+      lang="fr"
+      data-scroll-behavior="smooth"
+      className={`${baloo.variable} ${nunito.variable} ${caveat.variable}`}
+    >
+      <body className="bg-canvas text-ink">
         {children}
         {MESURE_AUDIENCE && (
           <Script

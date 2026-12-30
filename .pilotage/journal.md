@@ -185,3 +185,4 @@ Ce que personne d'autre ne peut relever : la date exacte de mise en production, 
 | 2026-12-30 | T-057 | livré (fait) | d8e7a69 | dépendance du build à Google Fonts : 12 résolutions → 0 | Polices préchargées 138 576 octets avant et après, CLS de / à 390 px 0,00195 avant et après. Pas encore en ligne. Bug antérieur trouvé : les trois polices ne s'appliquent nulle part, voir Retour dev |
 | 2026-12-30 | T-057 | validé | d8e7a69 | — | Reste en review/. Les trois polices ne s'affichent pas en production (vérifié en ligne, défaut antérieur, à ticketer ; mesurer le CLS à la correction). MEP à faire |
 | 2026-12-30 | T-057 | en prod | 2643cec | builds nécessaires pour la MEP : 4 (T-054, 3 échecs Google Fonts) → 1 | vérifié en ligne : `/`, `/debloquer`, sitemap en 200, les 3 woff2 préchargés servis par le site (138 576 octets), aucun appel à Google Fonts dans la page. Affichage réel des polices : T-058 |
+| 2026-12-30 | T-058 | pris | | | |

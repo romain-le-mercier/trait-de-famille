@@ -61,10 +61,13 @@ export function Hero({ noel }: { noel?: ReactNode }) {
 
           <h1 className="font-display text-4xl leading-[1.08] font-bold tracking-tight sm:text-5xl lg:text-6xl">
             Transforme tes photos en{" "}
+            {/* Baloo coupe déjà ici sur grand écran ; la police de repli, plus
+                étroite, tenait sur deux lignes et la colonne sautait (T-058). */}
+            <br className="hidden lg:block" />
             <span className="relative whitespace-nowrap">
               coloriages
               <svg
-                className="absolute -bottom-2 left-0 h-3 w-full text-tangerine"
+                className="absolute bottom-[0.15em] left-0 h-3 w-full text-tangerine"
                 viewBox="0 0 200 12"
                 preserveAspectRatio="none"
                 aria-hidden="true"
