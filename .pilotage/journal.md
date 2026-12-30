@@ -187,3 +187,4 @@ Ce que personne d'autre ne peut relever : la date exacte de mise en production, 
 | 2026-12-30 | T-057 | en prod | 2643cec | builds nécessaires pour la MEP : 4 (T-054, 3 échecs Google Fonts) → 1 | vérifié en ligne : `/`, `/debloquer`, sitemap en 200, les 3 woff2 préchargés servis par le site (138 576 octets), aucun appel à Google Fonts dans la page. Affichage réel des polices : T-058 |
 | 2026-12-30 | T-058 | pris | | | |
 | 2026-12-30 | T-058 | livré (fait) | 281bc08 | polices appliquées à l'écran : 0 → 3 | CLS à 390 px (4G lente) : / 0,0020 → 0,0023, /creer 0,0035 → 0,0032. À 1024 px en 4G lente, / monte à 0,126 (liste de Noël). Pas encore en ligne. L'allure du site change le jour de la MEP : à dater pour lire les tests en cours |
+| 2026-12-30 | T-058 | validé | 281bc08 | — | Reste en review/. CLS de / à 1024 px en 4G lente : 0,0012 → 0,094 (dev : 0,126), peut dépasser 0,1 en production, à remesurer après la MEP. Caveat sur /merci non confirmé. Pas en ligne |

@@ -97,5 +97,19 @@ Revue adversariale du 2026-12-30 (niveau léger, reviewer-fiabilite seul) : 0 d�
 
 ## Validation PM
 
-*(rempli par pm-lead au passage en done/ ou au renvoi en todo/)*
+Validé le 2026-12-30 par /valider : **VALIDÉ**. Le ticket reste en `review/`.
+
+Critères rejoués (builds de production de `main` et de la branche, Chromium, base Postgres jetable) :
+
+- **Polices** : atteint. `h1` en Baloo 2, texte en Nunito Sans, manuscrit en Caveat sur l'accueil, les trois `loaded` sur `/` (avant : aucune). Les autres pages chargent Baloo et Nunito. Caveat sur `/merci` n'est pas confirmé : la visite sans identifiant de coloriage n'affichait aucun élément manuscrit.
+- **Captures 390 et 1440 px** : atteint. Défilement horizontal 0 partout, aucun texte coupé détecté ; six pages regardées à l'œil à chaque largeur.
+- **CLS mobile ≤ 0,1** (390 px, 4G lente, 3 essais) : atteint. `/` 0,0020 → 0,0033 (le dev annonçait 0,0023) ; `/creer` 0,0035 → 0,0032.
+- **Test de garde** : atteint. Passe sur la branche, échoue sur `main` (`expected [] to include 'pose--font-baloo'`).
+
+Aussi retrouvés : vitest 81 passés et 20 ignorés ; `tsc`, `eslint`, build à 0 ; polices sur `/creer` 135 → 63 Ko ; débord à 320 px 55 → 48 px. Périmètre respecté.
+
+Réserves du valideur :
+
+- **CLS à 1024 px en 4G lente sur `/`** : je mesure 0,0012 avant et 0,094 après, sur 3 essais identiques. Le dev annonce 0,126 ; la liste de Noël venant de la base, la valeur dépend des données. En production elle peut dépasser 0,1, à remesurer après la MEP.
+- **Pas en ligne** : sur `https://trait-de-famille.fr/`, les variables de police sont encore sur `<body>`. Le relevé des polices en ligne et la date de MEP restent à consigner au journal.
 
