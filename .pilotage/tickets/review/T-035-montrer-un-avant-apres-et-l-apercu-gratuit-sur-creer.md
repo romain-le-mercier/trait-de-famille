@@ -77,4 +77,19 @@ Revue adversariale du 2026-12-30 (niveau léger, `reviewer-fiabilite`, 2 tours) 
 
 ## Validation PM
 
-*(rempli par pm-lead au passage en done/ ou au renvoi en todo/)*
+**VALIDÉ** — Validé le 2026-12-30 par /valider (agent valideur). Le ticket reste en review/.
+
+Critères rejoués (build de production de `ticket/T-035`, Chromium headless) :
+- 1 atteint : à 390×844, zone de dépôt de 482 à 742 px, entière sans défiler ; à 1280×800, 509 → 769 px. Les valeurs « avant » (308 et 288 px) n'ont pas été remesurées.
+- 2 atteint : `scrollWidth` 390 à 390 px, 320 à 320 px.
+- 3 atteint : `alt` identiques à `marketing/Examples.tsx` ; `w=640` à 390 px densité 3, `w=256` à 1280 px.
+- 4 NON VÉRIFIABLE : MEP non faite (0 occurrence en ligne, attendu) ; en local, `grep -c` = 1 pour la promesse et pour `jardin-chien-photo.jpg`. À rejouer en ligne après la MEP.
+- 5 atteint : A-P, A-S, B-P, B-S conservées jusqu'à `/apercu?v=` ; sans `v` ou `v=zz`, `/apercu` nu. Vitest 81 passés, 20 ignorés ; build, tsc, eslint à 0.
+- Périmètre respecté.
+
+Réserves du valideur :
+- **Points 1 et 2 « à régler par le PM » : déjà traités.** `_pilotage/tests.md` compte désormais par sessions (départ 7 / 35, soit 20 %, visé 35 % du 31/12 au 27/01), et `_pilotage/tests-mesures.json` a la clé `trait-de-famille T-035`. Le « ≥ 50 % » en tête du ticket est donc périmé. Je n'ai pas exécuté la commande de mesure.
+- **Dates de la mesure** : la fenêtre commence le 31/12 en dur. Si la MEP glisse, il faut décaler `--depuis`.
+- **Baseline à consigner** : `creer-clique` et `photo-deposee` sur 14 j et 28 j restent à relever le jour de la MEP.
+- **T-058 (polices)** : `origin/main` porte le commit `280f073` « T-058 en prod », alors que le Retour dev et le journal de la branche le disent pas encore en ligne. Sa date de MEP compte pour lire le pari.
+- **Merge** : la branche part de `5ecea32`, un commit derrière `origin/main`. La fusion simulée avec `git merge-tree` passe sans conflit.
