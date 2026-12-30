@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { AlertTriangle, Lightbulb, Lock, Wand2 } from "lucide-react";
 import { Dropzone } from "@/components/flow/Dropzone";
@@ -25,6 +26,27 @@ const TIPS = [
   "Une lumière du jour, sans contre-jour",
   "Un arrière-plan pas trop chargé",
 ];
+
+/**
+ * La preuve et la promesse, là où la décision se prend (T-035) : beaucoup de
+ * visiteurs arrivent d'une fiche coloriage sans avoir vu l'accueil. Paire et
+ * textes alternatifs repris de `marketing/Examples.tsx`.
+ */
+const EXEMPLE = [
+  {
+    src: "/exemples/jardin-chien-photo.jpg",
+    alt: "Une mère, sa fille et leur colley assis dans l'herbe",
+    legende: "La photo",
+  },
+  {
+    src: "/exemples/jardin-chien-trait.jpg",
+    alt: "Une mère, sa fille et leur colley assis dans l'herbe, en dessin au trait à colorier",
+    legende: "Le coloriage",
+  },
+];
+
+/** Mot pour mot la promesse de l'accueil (`marketing/FinalCta.tsx`). */
+const PROMESSE = "L'aperçu est gratuit. Tu ne paies que si le dessin te plaît.";
 
 export function UploadFlow() {
   const router = useRouter();
@@ -102,7 +124,27 @@ export function UploadFlow() {
         </p>
         <p className="mt-1 text-sm font-semibold">{LIGNE_CARTE_NOEL}</p>
 
-        <div className="mt-6">
+        <div className="mt-4 grid grid-cols-2 gap-3">
+          {EXEMPLE.map((image) => (
+            <figure key={image.src}>
+              <Image
+                src={image.src}
+                alt={image.alt}
+                width={1264}
+                height={843}
+                sizes="(min-width: 640px) 250px, 40vw"
+                priority
+                className="aspect-[3/2] w-full rounded-tile border-2 border-ink bg-white object-cover"
+              />
+              <figcaption className="mt-1 text-center text-xs font-semibold text-muted">
+                {image.legende}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+        <p className="mt-2 text-sm font-semibold">{PROMESSE}</p>
+
+        <div className="mt-4">
           <Dropzone
             onFile={handleFile}
             onError={setError}
