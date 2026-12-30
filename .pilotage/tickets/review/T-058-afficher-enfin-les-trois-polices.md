@@ -26,10 +26,14 @@ Cause : `globals.css` déclare `--font-sans: var(--font-nunito)…` sur `:root`,
 
 ## Critère de fin (vérifiable par le dev, seul)
 
-- [ ] Dans Chromium, `h1` en Baloo 2, texte en Nunito Sans, écriture manuscrite en Caveat là où le code la prévoit ; polices à l'état `loaded`.
-- [ ] Captures avant/après en 390 px et 1440 px : accueil, `/creer`, `/apercu`, `/debloquer`, une fiche ou galerie, une page légale. Aucun texte coupé, aucun défilement horizontal.
-- [ ] CLS de l'accueil et de `/creer` inférieur ou égal à 0,1 sur mobile, avant et après notés.
-- [ ] Un test échoue si les variables quittent l'élément qui les rend visibles de `:root`.
+- [x] Dans Chromium, `h1` en Baloo 2, texte en Nunito Sans, écriture manuscrite en Caveat là où le code la prévoit ; polices à l'état `loaded`.
+  → Build de production local, Chromium (Playwright) : `h1` en baloo, texte en nunito, manuscrit en caveat sur `/` et `/merci` ; les trois à l'état `loaded`. Avant : police système partout, aucune chargée.
+- [x] Captures avant/après en 390 px et 1440 px : accueil, `/creer`, `/apercu`, `/debloquer`, une fiche ou galerie, une page légale. Aucun texte coupé, aucun défilement horizontal.
+  → 18 pages et 4 états du parcours (photo choisie, aperçu dessiné, galerie pleine, merci), avant et après, 390 et 1440 px : débord 0, aucun texte coupé nouveau. Captures : `/home/romain/.cache/claude-tmp/claude-1000/s/760370618968/scratchpad/capfin/{avant,apres}/` (dossier temporaire ; `/apercu` sans dessin dans `/home/romain/.cache/claude-tmp/claude-1000/s/760370618968/scratchpad/cap/`).
+- [x] CLS de l'accueil et de `/creer` inférieur ou égal à 0,1 sur mobile, avant et après notés.
+  → 390 px, 4G lente, pire de 3 essais : `/` 0,0020 → 0,0023 ; `/creer` 0,0035 → 0,0032.
+- [x] Un test échoue si les variables quittent l'élément qui les rend visibles de `:root`.
+  → `tests/polices.test.ts` : passe sur la branche, échoue avec le `layout.tsx` de main (`expected [] to include 'pose--font-baloo'`).
 
 ## Hors périmètre
 
@@ -73,7 +77,23 @@ l'historique git de lui-même** — c'est une décision de Romain, pas un geste 
 
 ## Retour dev
 
-*(rempli par le dev, en doing/ ou review/ — fait, partiellement fait, bloqué, abandonné ; ce qui s'est révélé faux dans le ticket ; ce que le PM ne peut pas voir)*
+**Fait** (2026-12-30, commit `281bc08`), pas encore en ligne.
+
+- **Correction** : les trois variables passent de `<body>` à `<html>` (`layout.tsx`).
+- **Préchargement** : Caveat ne sert que sur `/` et `/merci`, elle n'est plus préchargée. Polices téléchargées : 135 → 63 Ko sur les autres pages ; l'accueil reste à 135 Ko, il l'utilise.
+- **Ce qui cassait, corrigé dans `Hero.tsx`** : le trait orange sous « coloriages » se décollait du mot ; à 1440 px le titre passait de 2 à 3 lignes au chargement de Baloo (CLS 0,093 en 4G lente), la coupe est maintenant fixée sur grand écran : 0,0016.
+- Vérifications : vitest 81 passés, 20 ignorés (ils demandent `TEST_DATABASE_URL`, sans rapport avec les polices) ; tsc, eslint et build à 0.
+
+Revue adversariale du 2026-12-30 (niveau léger, reviewer-fiabilite seul) : 0 défaut rapporté, 0 retenu.
+
+**Reste connu, non corrigé**
+- Accueil à 1024 px en 4G lente : CLS 0,126 dans 2 essais sur 3 (0,0012 avant ; 0,0011 en connexion rapide). La liste des liens de Noël prend deux lignes de plus au chargement de la police et décale la carte. Hors critère (mobile).
+
+**Antérieur, pour le PM**
+- À 320 px de large, un défilement horizontal existe déjà : 55 px avant, 48 après.
+- `/guides` n'a pas de `h1` : son titre est un `h2`.
+
+**Après la MEP** : relever les polices en ligne avec `~/data/polices-en-ligne.js` et l'écrire au journal. L'allure de tout le site change ce jour-là : à garder en tête pour lire les tests en cours.
 
 ## Validation PM
 
