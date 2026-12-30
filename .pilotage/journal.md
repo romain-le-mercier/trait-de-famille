@@ -183,3 +183,4 @@ Ce que personne d'autre ne peut relever : la date exacte de mise en production, 
 | 2026-12-29 | T-054 | en prod | 3fb3803 | crédits débités au rejeu d'un ancien dessin déjà payé : 1 → 0 | 08:51, au 4e build (3 échecs sur Google Fonts, voir T-057). Vérifié en ligne : 6 pages à 200, « Ouvrir mon fichier » et le verrou présents dans le code servi à /apercu. Pas rejoué avec un vrai compte |
 | 2026-12-30 | T-057 | pris | | | |
 | 2026-12-30 | T-057 | livré (fait) | d8e7a69 | dépendance du build à Google Fonts : 12 résolutions → 0 | Polices préchargées 138 576 octets avant et après, CLS de / à 390 px 0,00195 avant et après. Pas encore en ligne. Bug antérieur trouvé : les trois polices ne s'appliquent nulle part, voir Retour dev |
+| 2026-12-30 | T-057 | validé | d8e7a69 | — | Reste en review/. Les trois polices ne s'affichent pas en production (vérifié en ligne, défaut antérieur, à ticketer ; mesurer le CLS à la correction). MEP à faire |

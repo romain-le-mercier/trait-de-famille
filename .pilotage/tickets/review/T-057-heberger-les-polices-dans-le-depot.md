@@ -86,4 +86,29 @@ Revue adversariale du 2026-12-30 (niveau léger, `reviewer-fiabilite`) : 1 défa
 
 ## Validation PM
 
-*(rempli au passage en done/ ou au renvoi en todo/)*
+**VALIDÉ** — Validé le 2026-12-30 par /valider (agent `valideur`). Reste en `review/` : passage en `done/`, merge, push et MEP au chef d'orchestre.
+
+**Critères rejoués**
+- [atteint] Plus de `next/font/google` dans `src` : `grep -rn "next/font/google" src` ne renvoie rien (code 1).
+- [atteint] Build sans Google : build de production dans un conteneur `node:22.14.0`, les deux domaines Google pointés vers 127.0.0.1.
+  - La branche sort en 0, et elle passe aussi sans aucun réseau (`--network none`).
+  - Le témoin `main`, avec le même détournement, sort en 1 (`Failed to fetch` sur les trois familles).
+  - Je n'ai pas recompté les « 12 résolutions » annoncées.
+- [atteint] Polices et captures sur `/`, `/creer`, `/apercu` et `/coloriages/animaux/chat`, à 390 et 1280 px :
+  - Les woff2 viennent du serveur du site.
+  - Les captures pleine page de `main` et de la branche sont identiques à l'octet, polices telles quelles comme appliquées en simulation.
+  - La sonde accents, « œ » et « € » donne 28 glyphes sur 28 en police web, aux 9 graisses.
+  - « Partout où elles l'étaient » veut bien dire nulle part, sur `main` comme sur la branche (voir Réserves).
+  - `/apercu` a été rejoué sans photo déposée.
+- [atteint] Poids préchargé sur `/` : 138 576 octets avant et après. Les trois fichiers du dépôt ont la même empreinte SHA-256 que ceux que le build de `main` télécharge chez Google.
+- [atteint] CLS de `/` à 390 px : 0,00172 avant et après. Le dev annonce 0,00195, et l'absence de hausse est confirmée. Je n'ai pas rejoué le cas des polices retardées de 1,2 s.
+- [atteint] Licences : les trois fichiers `LICENCE-*.txt` (OFL) sont à côté des woff2 dans `assets/polices/`.
+
+**Périmètre** : respecté. Les deux commits de la branche touchent `src/app/layout.tsx`, `assets/polices/`, le ticket et deux lignes du journal. Ni police, ni graisse, ni taille, ni version de Next ne changent.
+
+**Réserves du valideur**
+- **Les trois polices ne s'affichent pas en production.** Je l'ai vérifié dans un navigateur sur `https://trait-de-famille.fr` (`/`, `/creer`, `/apercu`, aux deux largeurs). Le texte sort en police système et 138 576 octets sont téléchargés pour rien. Le défaut existait avant ce ticket et le dev le déclare : il mérite son propre ticket.
+- **Ce ticket de correction devra mesurer le CLS.** Les polices de repli changent avec la branche (Nunito : `size-adjust` 101,39 % devient 98,13 %).
+  - En simulation, j'ai relevé jusqu'à 0,024 à 390 px et 0,145 à 1280 px sur `/`, à l'identique sur `main` et sur la branche.
+  - Ma simulation applique les polices après le chargement, ce qui provoque lui-même un décalage. Ces chiffres ne prédisent donc pas le CLS réel après correction.
+- **La mise en production reste à faire.** La date, le commit vérifié en ligne et le nombre de builds sont à consigner au journal à ce moment-là.
