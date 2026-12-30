@@ -181,3 +181,4 @@ Ce que personne d'autre ne peut relever : la date exacte de mise en production, 
 | 2026-12-29 | T-054 | livré (fait) | c9b747d | crédits débités au rejeu d'un ancien dessin déjà payé : 1 → 0 | Rejoué en local sous Chromium contre `main`. Deux onglets simultanés : 2 débits → 1. Pas encore en ligne |
 | 2026-12-29 | T-054 | validé | c9b747d | — | Reste en review/. Double débit encore possible si réseau coupé ou onglet fermé entre débit et enregistrement (route hors périmètre). Non testé : vrai compte Google, navigation privée réelle, Safari |
 | 2026-12-29 | T-054 | en prod | 3fb3803 | crédits débités au rejeu d'un ancien dessin déjà payé : 1 → 0 | 08:51, au 4e build (3 échecs sur Google Fonts, voir T-057). Vérifié en ligne : 6 pages à 200, « Ouvrir mon fichier » et le verrou présents dans le code servi à /apercu. Pas rejoué avec un vrai compte |
+| 2026-12-30 | T-057 | pris | | | |

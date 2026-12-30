@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Baloo_2, Caveat, Nunito_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import Script from "next/script";
 import "./globals.css";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
@@ -15,23 +15,42 @@ import { SITE_NAME, SITE_URL } from "@/lib/site";
  */
 const MESURE_AUDIENCE = !SITE_URL.includes("localhost");
 
-const baloo = Baloo_2({
-  subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
+/**
+ * Polices versionnées, et non chargées par la variante Google de `next/font` :
+ * elle interroge Google à chaque build, et une réponse qu'elle ne sait pas lire
+ * suffisait à bloquer une mise en ligne (T-054 : trois builds perdus sur quatre).
+ *
+ * Ce sont les sous-ensembles latins de Google Fonts, à l'octet près, sous
+ * licence OFL (assets/polices/LICENCE-*.txt). Chaque fichier est variable : le
+ * même sert toutes les graisses. On les déclare quand même une par une, car une
+ * plage (« 500 700 ») rendrait des graisses intermédiaires jamais dessinées ici.
+ */
+const baloo = localFont({
+  src: [
+    { path: "../../assets/polices/Baloo2-latin.woff2", weight: "500" },
+    { path: "../../assets/polices/Baloo2-latin.woff2", weight: "600" },
+    { path: "../../assets/polices/Baloo2-latin.woff2", weight: "700" },
+    { path: "../../assets/polices/Baloo2-latin.woff2", weight: "800" },
+  ],
   variable: "--font-baloo",
   display: "swap",
 });
 
-const nunito = Nunito_Sans({
-  subsets: ["latin"],
-  weight: ["400", "600", "700"],
+const nunito = localFont({
+  src: [
+    { path: "../../assets/polices/NunitoSans-latin.woff2", weight: "400" },
+    { path: "../../assets/polices/NunitoSans-latin.woff2", weight: "600" },
+    { path: "../../assets/polices/NunitoSans-latin.woff2", weight: "700" },
+  ],
   variable: "--font-nunito",
   display: "swap",
 });
 
-const caveat = Caveat({
-  subsets: ["latin"],
-  weight: ["500", "700"],
+const caveat = localFont({
+  src: [
+    { path: "../../assets/polices/Caveat-latin.woff2", weight: "500" },
+    { path: "../../assets/polices/Caveat-latin.woff2", weight: "700" },
+  ],
   variable: "--font-caveat",
   display: "swap",
 });
